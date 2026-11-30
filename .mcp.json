@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sender": {
+      "type": "http",
+      "url": "https://mcp.sender.net/mcp"
+    }
+  }
+}

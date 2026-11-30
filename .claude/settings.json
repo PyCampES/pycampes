@@ -7,8 +7,15 @@
       "Bash(node docs/forms/api.mjs update *)",
       "Bash(npm run emails:schedule -- --apply*)",
       "Bash(node docs/emails/schedule.mjs --apply*)"
+    ],
+    "deny": [
+      "mcp__sender__create_subscriber",
+      "mcp__sender__update_subscriber",
+      "mcp__sender__subscribe_subscribers",
+      "mcp__sender__unsubscribe_subscribers"
     ]
   },
+  "enabledMcpjsonServers": ["sender"],
   "hooks": {
     "PreToolUse": [
       {
@@ -18,6 +25,16 @@
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/confirm-writes.sh\"",
             "statusMessage": "Comprobando si el comando cambia Sender o Google..."
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__sender__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/confirm-sender-mcp.sh\"",
+            "statusMessage": "Comprobando si la herramienta cambia Sender..."
           }
         ]
       }
