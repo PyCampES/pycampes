@@ -4,23 +4,23 @@ Los emails que envían los workflows de Sender se escriben aquí, en Markdown, y
 
 Qué hacer en cada momento de la edición, en orden: [`docs/checklist-edicion.md`](../checklist-edicion.md).
 
-| Archivo                          | Qué es                                                                                                                                                               |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`content/`](content/)           | Un email por archivo: un encabezado entre líneas `---` y, debajo, el texto en Markdown. Ver [El encabezado de cada email](#el-encabezado-de-cada-email).             |
-| [`edition.toml`](edition.toml)   | Datos de la edición (año, fechas, lugar, precio, enlaces). En los textos se usan como `${price}`, `${dates}`, etc.                                                   |
-| [`template.mjml`](template.mjml) | Diseño común en [MJML](https://documentation.mjml.io/): cabecera con el logo, estilos y pie.                                                                         |
-| [`build.mjs`](build.mjs)         | Genera el HTML.                                                                                                                                                      |
-| `html/`                          | Resultado: el HTML que se pega en Sender. Lo genera `npm run emails` y **no se guarda en el repositorio** (está en `.gitignore`): se genera cada vez que hace falta. |
+| Archivo                          | Qué es                                                                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`content/`](content/)           | Un email por archivo: un encabezado entre líneas `---` y, debajo, el texto en Markdown. Ver [El encabezado de cada email](#el-encabezado-de-cada-email).            |
+| [`edition.toml`](edition.toml)   | Datos de la edición (año, fechas, lugar, precio, enlaces). En los textos se usan como `${price}`, `${dates}`, etc.                                                  |
+| [`template.mjml`](template.mjml) | Diseño común en [MJML](https://documentation.mjml.io/): cabecera con el logo, estilos y pie.                                                                        |
+| [`build.mjs`](build.mjs)         | Genera el HTML.                                                                                                                                                     |
+| `html/`                          | Resultado: el HTML que se sube a Sender. Lo genera `npm run emails` y **no se guarda en el repositorio** (está en `.gitignore`): se genera cada vez que hace falta. |
 
 ## El encabezado de cada email
 
 Está agrupado en tres bloques, separados por una línea en blanco y un comentario `#`:
 
-| Bloque                              | Campos                                                                                                                                                                                                   | Dónde se usa                                                                                                         |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Lo que ve quien recibe el email** | `subject` (asunto), `preheader` (texto de vista previa en la bandeja de entrada), `reason` (motivo del pie, encima de «Darme de baja»), `image` (opcional: imagen antes del título, de `public/emails/`) | En el email. En los workflows, Sender usa el asunto que se escribe en el paso del workflow: hay que copiarlo a mano. |
-| **Cuándo y a quién se envía**       | `audience` (grupo o segmento de Sender), `days_before_event` o `days_after_event`, `send_time`                                                                                                           | Solo en las campañas (01 a 03d y 10 a 16); lo usa `npm run emails:schedule`. No aparece en el email.                 |
-| **Documentación interna**           | `workflow`, `trigger`                                                                                                                                                                                    | Solo para el equipo: en qué workflow se pega el email y cuándo se envía. No aparece en el email.                     |
+| Bloque                              | Campos                                                                                                                                                                                                   | Dónde se usa                                                                                                       |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Lo que ve quien recibe el email** | `subject` (asunto), `preheader` (texto de vista previa en la bandeja de entrada), `reason` (motivo del pie, encima de «Darme de baja»), `image` (opcional: imagen antes del título, de `public/emails/`) | En el email. En los workflows, el asunto y el preheader se guardan en el paso del workflow y se suben con el HTML. |
+| **Cuándo y a quién se envía**       | `audience` (grupo o segmento de Sender), `days_before_event` o `days_after_event`, `send_time`                                                                                                           | Solo en las campañas (01 a 03d y 10 a 16); lo usa `npm run emails:schedule`. No aparece en el email.               |
+| **Documentación interna**           | `workflow`, `trigger`                                                                                                                                                                                    | Solo para el equipo: en qué workflow va el email y cuándo se envía. No aparece en el email.                        |
 
 Los valores van entre comillas y pueden usar datos de `edition.toml`, como `${year}`.
 
@@ -35,24 +35,24 @@ Los valores van entre comillas y pueden usar datos de `edition.toml`, como `${ye
 
    Avisa si queda algún dato `POR DEFINIR` en `edition.toml`. Para ver todos los emails en el navegador, abre `html/index.html`: es solo local, no se publica.
 
-3. En Sender, abre el paso del workflow que envía ese email, elige _Custom HTML_ y pega el contenido del archivo recién generado en `html/`. Si cambiaste el asunto, cámbialo también ahí.
+3. Si es un email de workflow (00 y 04 a 09), súbelo a Sender con el MCP (ver [Cambiar un workflow con el MCP](#cambiar-un-workflow-con-el-mcp)). Si es una campaña, ver [Campañas](#campañas).
 
 Convenciones del texto:
 
 - Una línea con solo `[[Texto del botón]](https://...)` se convierte en un botón.
 - Una cita (`> ...`) se muestra como un recuadro destacado. Se usa para el cupón.
-- Las etiquetas de Sender se escriben tal cual: `{{cupon}}` (el cupón de cada persona), `{{firstname}}`, etc.
+- Las etiquetas de Sender se escriben tal cual, en sintaxis Liquid: `{{cupon}}` (el cupón de cada persona), `{{firstname}}`, etc. No uses la sintaxis antigua `{$cupon}`: el MCP la guarda sin convertir.
 - Un texto que solo debe aparecer cuando ciertos datos de `edition.toml` ya están definidos va entre `<!-- if dates venue -->` y `<!-- endif -->`, con una alternativa opcional tras `<!-- else -->`. Por ejemplo, la bienvenida muestra las fechas y el lugar de la próxima edición cuando están definidos, y si no, el texto genérico.
 
 Las imágenes están en [`public/emails/`](../../public/emails/) y la web las publica en `https://pycamp.es/<año>/emails/`.
 
-Los emails de los **workflows** (00 y 04 a 09) hay que pegarlos a mano en Sender: su API permite cambiar el asunto, pero no el contenido de un email ya creado (lo probamos en noviembre de 2026). Las **campañas** (01 a 03d y 10 a 16) sí se suben solas, con `npm run emails:schedule` (ver más abajo).
+Los emails de los **workflows** (00 y 04 a 09) se suben con el MCP de Sender, desde Claude Code (ver [Workflows](#workflows)). Las **campañas** (01 a 03d y 10 a 16) se suben con `npm run emails:schedule` (ver [Campañas](#campañas)).
 
 ## Cuando se confirmen las fechas de la edición
 
 1. Completa los datos `POR DEFINIR` de `edition.toml`.
 2. `npm run emails` para regenerar el HTML.
-3. En Sender, pega el HTML nuevo en cada email de los workflows: `00-bienvenida` (pasa a mostrar las fechas y el lugar) y los de _Inscritos sin pagar_ y _Pagados_.
+3. Sube con el MCP el HTML nuevo de los emails de los workflows: `00-bienvenida` (pasa a mostrar las fechas y el lugar) y los de _Inscritos sin pagar_ y _Pagados_ (ver [Cambiar un workflow con el MCP](#cambiar-un-workflow-con-el-mcp)).
 4. Crea en Sender el segmento de quienes no se inscribieron (ver [Journey «No inscritos»](#journey-no-inscritos-03a-a-03d)).
 5. `npm run emails:schedule -- --apply`: crea en Sender las campañas manuales como borradores y programa las demás, siempre que sus datos ya estén completos.
 6. Revisa en Sender el borrador del anuncio `01-anuncio-fecha-y-lugar` y envíalo (_Send_) a la Newsletter. Se envía una sola vez por edición.
@@ -69,7 +69,25 @@ Los emails de los **workflows** (00 y 04 a 09) hay que pegarlos a mano en Sender
 
 ## Workflows
 
-Los workflows se crean a mano en Sender (_Automation_): su API no permite crearlos ni editarlos.
+Los workflows se crean y se cambian con el [MCP de Sender](https://www.sender.net/help/sender-mcp-ai/) desde Claude Code. Se le pide en lenguaje normal, por ejemplo «crea el workflow _Pagados_ como dice el README» o «sube `04-haz-el-pago` a _Inscritos sin pagar_», y Claude lo hace con las herramientas de Sender. La API REST de Sender (la que usa `npm run emails:schedule`) no sirve para esto: con ella los workflows solo se pueden leer.
+
+- **Conexión:** el servidor está en [`.mcp.json`](../../.mcp.json). La primera vez, en Claude Code, escribe `/mcp`, elige **sender** e inicia sesión en Sender en el navegador. No usa `SENDER_NET_API_TOKEN`.
+- **Cada cambio pide confirmación:** el hook [`confirm-sender-mcp.sh`](../../.claude/hooks/confirm-sender-mcp.sh) pregunta antes de cualquier herramienta que no sea de lectura. Las que tocan suscriptores están bloqueadas en [`.claude/settings.json`](../../.claude/settings.json).
+- **Un workflow nuevo se crea como borrador.** Se activa aparte, después de [probarlo](#probar-un-email-antes-de-activarlo).
+- **El MCP no puede borrar un workflow**, solo sus pasos. Un workflow que sobre se borra a mano en _Automation_.
+- Todos los emails salen de `PyCamp España <newsletter@pycamp.es>`, con el `subject` y el `preheader` del encabezado de su archivo en `content/`.
+
+### Cambiar un workflow con el MCP
+
+Un workflow activo no se puede cambiar: hay que desactivarlo, cambiarlo y volver a activarlo. Para subir un email:
+
+1. `npm run emails` para regenerar el HTML.
+2. Pide a Claude Code que suba `html/<email>.html` al paso de su workflow, junto con el asunto y el preheader del encabezado. Si el workflow está activo, lo desactiva, cambia el email y lo reactiva; cada uno de esos pasos pide tu confirmación.
+3. Revisa el email en Sender (_Automation_, abre el paso del workflow).
+
+Mientras un workflow está desactivado **no entra nadie nuevo**. Quien ya estaba dentro sigue en el mismo punto cuando se reactiva, pero quien se apunta a la Newsletter o cambia de Estado en ese rato no recibe nada. Por eso los tres pasos se hacen seguidos, y en _Inscritos sin pagar_ y _Pagados_, sin cambiar el Estado de nadie mientras tanto.
+
+Sin Claude Code también se puede hacer a mano: abre el paso del workflow en Sender, elige _Custom HTML_ y pega el contenido del archivo.
 
 ### Bienvenida (activo)
 

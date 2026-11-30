@@ -1,0 +1,17 @@
+# Instrucciones para asistentes de IA
+
+Web de PyCamp España (React + Vite, publicada con Read the Docs) y, en [`docs/`](docs/), todo lo que se usa para organizar cada edición: emails de Sender.net, formularios de Google Forms y la guía del equipo organizador.
+
+## Preparar una edición
+
+Sigue [`docs/checklist-edicion.md`](docs/checklist-edicion.md) en orden. Antes de empezar, pregunta en qué paso está la edición: no lo deduzcas solo de `edition.toml`. Al terminar, di qué pasos quedan a mano para una persona.
+
+## Reglas
+
+- **Sender.net y Google Forms: un sí explícito por cada cambio.** Antes de `npm run emails:schedule -- --apply`, `npm run forms:api -- update` o cualquier llamada a sus APIs que cree, cambie, programe, envíe o borre algo, ejecuta la versión sin aplicar, enseña el resultado y pregunta. Un sí vale para ese cambio, no para los siguientes. Lo mismo con el MCP de Sender: antes de crear, cambiar, activar o desactivar un workflow, o de borrar uno de sus pasos, di qué vas a cambiar y pregunta. Leer (GET, `sync`, `status`, `forms:check`, `emails:schedule` sin `--apply`, y las herramientas `list_*`, `get_*` y `validate_*` del MCP) no necesita permiso. Los hooks [`.claude/hooks/confirm-writes.sh`](.claude/hooks/confirm-writes.sh) y [`.claude/hooks/confirm-sender-mcp.sh`](.claude/hooks/confirm-sender-mcp.sh) piden confirmación en Claude Code, pero la regla vale igual sin ellos.
+- **Nunca envíes una campaña** ni añadas o cambies suscriptores en Sender: eso lo hace una persona. El MCP tiene herramientas para cambiar suscriptores; están bloqueadas en [`.claude/settings.json`](.claude/settings.json) y no se usan.
+- **Workflows de Sender con el MCP**: el workflow se crea según [`docs/emails/README.md`](docs/emails/README.md#workflows) y el email se sube con el HTML de `npm run emails`. Un workflow activo se desactiva solo el rato justo para cambiarlo, y luego se reactiva: mientras está desactivado no entra nadie nuevo.
+- **Solo los formularios de la edición actual**: los de la carpeta de Drive de `drive_folder` en [`docs/emails/edition.toml`](docs/emails/edition.toml). Los de años anteriores no se tocan.
+- **Los datos de la edición se cambian en `edition.toml`**, no en los textos de los emails o formularios.
+- **Textos sin «vosotros»**: en la web, los emails y los formularios no se usa «os», «vuestro», «digáis», etc. Se usa «tú» o una frase impersonal.
+- Después de cambiar [`docs/guia-organizadores-pycamp.md`](docs/guia-organizadores-pycamp.md), regenera el PDF (el comando está al final de la guía).

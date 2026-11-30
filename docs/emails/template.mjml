@@ -6,7 +6,7 @@
     ${images_url}                       -> public URL of public/emails/
     the CONTENT comment in the body     -> the email body (content/*.md)
 
-  Sender tags (such as {{cupon}} or {$unsubscribe_link}) are left as they are:
+  Sender tags (Liquid, such as {{cupon}} or {{ unsubscribe_link }}) are left as they are:
   Sender replaces them when it sends each email.
   MJML docs: https://documentation.mjml.io/
 -->
@@ -74,7 +74,7 @@
         </mj-social>
         <mj-text color="#eaeced" font-size="13px" align="center" css-class="footer">
           ${reason}<br />
-          <a href="{$unsubscribe_link}" style="color: #eaeced">Darme de baja</a>
+          <a href="{{ unsubscribe_link }}" style="color: #eaeced">Darme de baja</a>
         </mj-text>
       </mj-column>
     </mj-section>
