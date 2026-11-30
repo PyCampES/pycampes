@@ -89,16 +89,20 @@ Mientras un workflow está desactivado **no entra nadie nuevo**. Quien ya estaba
 
 Sin Claude Code también se puede hacer a mano: abre el paso del workflow en Sender, elige _Custom HTML_ y pega el contenido del archivo.
 
+Los dos workflows de la inscripción se disparan con cualquier cambio del campo **Estado** y se pueden repetir (_any time_). El primer paso comprueba el valor nuevo: si no es el suyo, la persona sale sin recibir nada. Así, si alguien deja vencer la reserva y vuelve a pasar a `Inscrito`, empieza otra vez.
+
 ### Bienvenida (activo)
+
+Workflow `Newsletter` (`bY6W7p`).
 
 - **Disparador:** _Subscriber joins a group_ → **Newsletter**.
 - **Email:** `00-bienvenida`.
 
 ### Inscritos sin pagar
 
-Plazo total para comprar la entrada: 7 días (3 + 3 + 1). Si cambia, actualiza también los días en `edition.toml`.
+Workflow `eX6QrA`, en borrador hasta abrir la inscripción. Plazo total para comprar la entrada: 7 días (3 + 3 + 1). Si cambia, actualiza también los días en `edition.toml`.
 
-1. **Disparador:** _Subscriber field updated_ → **Estado** es igual a `Inscrito`.
+1. **Disparador:** _Subscriber field updated_ → **Estado**. **Condición:** ¿Estado es igual a `Inscrito`? **No** → fin.
 2. **Email:** `04-haz-el-pago`.
 3. **Espera:** 3 días.
 4. **Condición:** ¿Estado es igual a `Pagado`? **Sí** → fin. **No** → sigue.
@@ -113,12 +117,13 @@ Plazo total para comprar la entrada: 7 días (3 + 3 + 1). Si cambia, actualiza t
 
 ### Pagados
 
-1. **Disparador:** _Subscriber field updated_ → **Estado** es igual a `Pagado`.
-2. **Email:** `08-plaza-confirmada`.
-3. **Espera:** 1 día.
-4. **Email:** `09-grupo-telegram`.
+Workflow `bY67yn`, en borrador hasta abrir la inscripción.
 
-Además, conviene añadir a cada persona que paga al grupo **Asistentes AAAA**, que se usa para los emails previos al evento (¿Qué llevo?, PyBus, etc.) y para la preventa del año siguiente.
+1. **Disparador:** _Subscriber field updated_ → **Estado**. **Condición:** ¿Estado es igual a `Pagado`? **No** → fin.
+2. **Acción:** _Copy to group_ → **Asistentes AAAA**. Ese grupo se usa para los emails previos al evento (¿Qué llevo?, PyBus, etc.) y para la preventa del año siguiente. Cada año hay que cambiar esta acción al grupo nuevo. No uses _Move to group_: saca a la persona de todos sus otros grupos, Newsletter incluido.
+3. **Email:** `08-plaza-confirmada`.
+4. **Espera:** 1 día.
+5. **Email:** `09-grupo-telegram`.
 
 ## Campañas
 
@@ -143,7 +148,7 @@ Las campañas son los emails que no dependen de cada persona sino de la edición
 
 - **Las manuales** (sin fecha en su encabezado) se crean como **borrador**: se revisan en Sender y se envían con _Send_ cuando toca.
 - **Las demás** se programan solas: el momento sale de su encabezado (`days_before_event` o `days_after_event` y `send_time`) y de `event_start` y `event_end` de `edition.toml`.
-- Las que van a **Asistentes AAAA** necesitan que, al marcar a alguien como `Pagado`, se le añada a ese grupo.
+- Las que van a **Asistentes AAAA** llegan a quien está en ese grupo: el workflow _Pagados_ añade a cada persona al marcarla como `Pagado`.
 - `audience` puede tener varios grupos o segmentos separados por comas. La preventa usa `previous_attendees_groups` de `edition.toml`: al cerrar cada edición, añade ahí su grupo.
 - Las campañas de inscripción (02 y 03) no se crean hasta que `registration_form_url` esté definido. Si `scholarships_form_url` está definido, muestran también el botón de becas.
 
@@ -180,7 +185,7 @@ Se hace a mano en el panel de Sender (_Subscribers_), persona por persona:
 2. Búscala en Sender. Si no está, créala con su email (y su nombre, si lo tienes) y guárdala **sin** rellenar el Estado.
 3. Rellena su **Cupón** con un código de pretix sin usar y su **Año** con el de la edición. **Guarda.**
 4. Edítala otra vez y cambia su **Estado** a `Inscrito`. **Guarda.** → empieza el workflow _Inscritos sin pagar_ y le llega «Haz el pago» con su código.
-5. Cuando su compra aparezca en pretix, cambia su **Estado** a `Pagado` y añádela al grupo **Asistentes AAAA** → sale del workflow anterior y empieza _Pagados_.
+5. Cuando su compra aparezca en pretix, cambia su **Estado** a `Pagado` → sale del workflow anterior y empieza _Pagados_, que la añade al grupo **Asistentes AAAA**.
 
 Por qué en dos pasos (3 y 4): el workflow se dispara cuando el Estado _cambia_. Si el cupón se carga después, el email sale con el código vacío; y si se crea la persona ya con el Estado puesto, puede que Sender no lo cuente como un cambio y no se envíe nada.
 
