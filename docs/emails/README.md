@@ -164,7 +164,7 @@ npm run emails:schedule -- --apply   # crea el anuncio como borrador y programa 
 
 ### Journey «No inscritos» (03a a 03d)
 
-Después de la apertura (`03`), a quien está en la Newsletter y todavía no se inscribió le llegan cuatro emails más, uno cada 15 días: testimonios, proyectos y fotos, dudas frecuentes y, por último, el cierre de la inscripción (`registration_deadline` de `edition.toml`). Es el journey que diseñamos con Olga en FigJam (_Pycamp - Flows_).
+Después de la apertura (`03`), a quien está en la Newsletter y todavía no se inscribió le llegan cuatro emails más, uno cada 15 días: testimonios, proyectos y fotos, dudas frecuentes y, por último, el aviso de últimas plazas. La inscripción no tiene fecha de cierre: sigue abierta mientras haya plazas. Es el journey que diseñamos con Olga en FigJam (_Pycamp - Flows_).
 
 Se envían a un **segmento** de Sender, no a un grupo, porque tienen que dejar fuera a quien se va inscribiendo. Antes de ejecutar `npm run emails:schedule -- --apply`, créalo a mano en Sender (_Subscribers → Segments_):
 

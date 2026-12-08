@@ -27,6 +27,12 @@ Para comprar tu entrada:
 
 [[Comprar mi entrada]](${pretix_url})
 
+<!-- if support_price -->
+
+**¿Puedes aportar un poco más?** En la tienda verás dos entradas: la normal, de ${price}, y la **entrada de apoyo**, de ${support_price}. Las dos incluyen exactamente lo mismo. Si puedes elegir la de apoyo, nos ayudas a cubrir los gastos del PyCamp y a que pueda venir más gente. Si no, elige la normal con total tranquilidad: para eso está. 💚
+
+<!-- endif -->
+
 Tienes **${payment_days} días** para completar la compra. Pasado ese plazo, la plaza se libera para la siguiente persona en la lista de espera.
 
 **Datos del PyCamp ${year}**

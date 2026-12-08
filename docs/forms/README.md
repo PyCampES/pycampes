@@ -1,6 +1,6 @@
 # Formularios de Google Forms
 
-Los textos de los formularios (inscripción, becas, pre-inscripción, proyectos y feedback) se guardan aquí, con los datos de la edición tomados del mismo [`edition.toml`](../emails/edition.toml) que usan los emails. Estos archivos mandan: se cambian aquí y `npm run forms:api -- sync` actualiza el formulario de Google Forms con la API. Lo único que sigue siendo a mano en la web de Google Forms es el mensaje al enviar, el de formulario cerrado, las preguntas de subir archivo y las imágenes.
+Los textos de los formularios (inscripción, becas, proyectos y feedback) se guardan aquí, con los datos de la edición tomados del mismo [`edition.toml`](../emails/edition.toml) que usan los emails. Estos archivos mandan: se cambian aquí y `npm run forms:api -- sync` actualiza el formulario de Google Forms con la API. Lo único que sigue siendo a mano en la web de Google Forms es el mensaje al enviar, el de formulario cerrado, las preguntas de subir archivo, las imágenes y la **negrita**: la API escribe texto plano, así que cada título o descripción que cambia pierde el formato. `sync` dice cuáles.
 
 Qué hacer en cada momento de la edición, en orden: [`docs/checklist-edicion.md`](../checklist-edicion.md).
 
@@ -12,14 +12,12 @@ Qué hacer en cada momento de la edición, en orden: [`docs/checklist-edicion.md
 | [`sync.mjs`](sync.mjs)   | Compara un archivo de `content/` con el formulario y calcula los cambios para la API.                                         |
 | `build/`                 | Resultado: `<nombre>.md` con los textos para copiar y, al comparar, `<nombre>.live.md` con lo publicado. No se guarda en git. |
 
-| Formulario                                                                 | Cuándo se usa                                                     |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| [`preinscripcion.md`](content/preinscripcion.md)                           | Solo 2027, plan A: pre-inscripción al puente de mayo (01a y 01b). |
-| [`preinscripcion-semana-santa.md`](content/preinscripcion-semana-santa.md) | Solo 2027, plan B: pre-inscripción a Semana Santa (01d y 01e).    |
-| [`inscripcion.md`](content/inscripcion.md)                                 | Inscripción (`registration_form_url`).                            |
-| [`beca-diversidad.md`](content/beca-diversidad.md)                         | Becas de diversidad (`scholarships_form_url`).                    |
-| [`proyectos.md`](content/proyectos.md)                                     | Propuestas de proyectos (`projects_form_url`).                    |
-| [`feedback.md`](content/feedback.md)                                       | Encuesta después del evento (`survey_url`).                       |
+| Formulario                                         | Cuándo se usa                                  |
+| -------------------------------------------------- | ---------------------------------------------- |
+| [`inscripcion.md`](content/inscripcion.md)         | Inscripción (`registration_form_url`).         |
+| [`beca-diversidad.md`](content/beca-diversidad.md) | Becas de diversidad (`scholarships_form_url`). |
+| [`proyectos.md`](content/proyectos.md)             | Propuestas de proyectos (`projects_form_url`). |
+| [`feedback.md`](content/feedback.md)               | Encuesta después del evento (`survey_url`).    |
 
 ## Cambiar un formulario
 
