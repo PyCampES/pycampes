@@ -90,7 +90,7 @@ Además de lo que dice la [guía](guia-organizadores-pycamp.md) en _Cierre de ca
 - [ ] `edition.toml`: añade **Asistentes \<año\>** a `previous_attendees_groups`.
 - [ ] Sender: vacía el campo **Estado** de todo el mundo. Si no, el segmento «No inscritos» del año siguiente deja fuera a quien vino este año.
 - [ ] Web: crea la rama `<año>` desde `main` y actívala en Read the Docs (`pycamp.es/<año>/`). `main` pasa a ser la edición siguiente.
-- [ ] Añade el proyecto ganador a la página de ediciones anteriores.
+- [ ] Añade a la página de ediciones anteriores ([`PreviousEditions.jsx`](../src/pages/PreviousEditions/PreviousEditions.jsx)) el proyecto ganador y la edición, con su álbum de fotos (el mismo enlace de `photos_url`).
 - [ ] Revisa esta checklist: si algo cambió este año, actualízala.
 
 ## Si lo hace una IA

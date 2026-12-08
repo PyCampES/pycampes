@@ -84,8 +84,10 @@ pybus_return_date = "domingo 28 de marzo"
 pybus_return_time = "17:00"
 
 # Después del evento.
-photos_url = "POR DEFINIR"
-survey_url = "POR DEFINIR"
+# Enlace para compartir el álbum de Google Fotos (photos.app.goo.gl/...), no el
+# de photos.google.com/album/..., que solo abre quien creó el álbum.
+photos_url = "https://photos.app.goo.gl/qxhiecB8RuWrS5tp6"
+survey_url = "https://forms.gle/oXuqDk6PZK5sJr1U6"
 
 # Camisetas (campaña 10): enlace al producto en pretix.eu, precio y fecha
 # límite para pedirlas.
