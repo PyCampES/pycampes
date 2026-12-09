@@ -34,7 +34,7 @@ function Event() {
     "Semana Santa, de jueves por la mañana a domingo por la tarde. 4 días intensivos de código y comunidad en un entorno natural.";
   const venue = "Masia Can Masriera, Barcelona";
   const venueMapsUrl =
-    "https://www.google.com/maps/search/?api=1&query=Can+Masriera+Sant+Andreu+de+Llavaneres";
+    "https://maps.app.goo.gl/HvQUf43ZA9qbURm38";
   const venueDescription =
     "Una masía en Sant Andreu de Llavaneres (Maresme), a menos de una hora de Barcelona, con todas las comodidades para trabajar y descansar.";
   const pybusFrom = "Barcelona (Estació de França)";
@@ -183,6 +183,10 @@ function Event() {
                 <p className="price-label">Precio por persona</p>
                 <p className="price-amount">{price}</p>
                 <p className="price-note">Plazas limitadas a 30 personas</p>
+                <p className="price-note">
+                  Evento sin ánimo de lucro: el precio cubre solo lo que
+                  cuesta organizarlo
+                </p>
               </div>
             )}
           </div>

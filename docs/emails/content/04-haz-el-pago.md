@@ -27,6 +27,8 @@ Para comprar tu entrada:
 
 [[Comprar mi entrada]](${pretix_url})
 
+PyCamp es un evento sin ánimo de lucro: el precio de la entrada cubre solo lo que cuesta organizarlo.
+
 <!-- if support_price -->
 
 **¿Puedes aportar un poco más?** En la tienda verás dos entradas: la normal, de ${price}, y la **entrada de apoyo**, de ${support_price}. Las dos incluyen exactamente lo mismo. Si puedes elegir la de apoyo, nos ayudas a cubrir los gastos del PyCamp y a que pueda venir más gente. Si no, elige la normal con total tranquilidad: para eso está. 💚

@@ -23,7 +23,7 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 >
 > 3. Compra gestionada por Python España.
 > La venta de entradas la gestiona la Asociación Python España, que se encarga de la gestión administrativa. Desde que te llega el código, tienes ${payment_days} días para comprar tu entrada: si no, la plaza pasa a la siguiente persona de la lista de espera.
-> PyCamp es un evento sin fines de lucro: el importe de la entrada se destina únicamente a cubrir los costes de organización.
+> PyCamp es un evento sin ánimo de lucro: el importe de la entrada se destina únicamente a cubrir los costes de organización.
 >
 > 4. Confirmación de plaza / lista de espera.
 > Al comprar tu entrada, recibirás un email de confirmación con tu plaza asignada. Enviamos códigos hasta completar las ${max_attendees} plazas. Si ya no quedan, tu inscripción pasa a la lista de espera y te mantendremos al tanto si se libera una plaza o hay novedades.

@@ -371,8 +371,9 @@ function Faqs() {
           La entrada incluye el alojamiento durante los 4 días y 3 noches,
           pensión completa (desayuno, comida, merienda y cena), el PyBus de ida
           y vuelta, la conexión a internet y el uso de todos los espacios del
-          venue. El precio y el detalle de cada edición están en la página del{" "}
-          <Link to="/event">próximo PyCamp</Link>.
+          venue. PyCamp es un evento sin ánimo de lucro: el precio cubre solo lo
+          que cuesta organizarlo. El precio y el detalle de cada edición están
+          en la página del <Link to="/event">próximo PyCamp</Link>.
         </p>
       ),
     },

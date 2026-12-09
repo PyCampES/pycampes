@@ -13,7 +13,7 @@ drive_folder = "10G2ER-vNniYRiOMUyIyvRi6MMAhgrdfk"
 dates = "del jueves 25 al domingo 28 de marzo de 2027"
 venue = "Masia Can Masriera (Sant Andreu de Llavaneres, Barcelona)"
 # Enlace a Google Maps del venue (lo usan los formularios de inscripción y becas).
-venue_maps_url = "https://www.google.com/maps/search/?api=1&query=Can+Masriera+Sant+Andreu+de+Llavaneres"
+venue_maps_url = "https://maps.app.goo.gl/HvQUf43ZA9qbURm38"
 # Precio que se muestra en la web, los emails y los formularios: uno solo.
 # En pretix se pueden comprar dos entradas iguales a distinto precio (la más
 # cara es para quien puede apoyar al evento con un poco más).
@@ -92,5 +92,5 @@ survey_url = "https://forms.gle/oXuqDk6PZK5sJr1U6"
 # Camisetas (campaña 10): enlace al producto en pretix.eu, precio y fecha
 # límite para pedirlas.
 tshirts_url = "POR DEFINIR"
-tshirts_price = "POR DEFINIR (ej. 10 €)"
+tshirts_price = "20 €"
 tshirts_deadline = "POR DEFINIR (ej. 12 de marzo)"
