@@ -69,6 +69,15 @@ function Navbar() {
           </li>
           <li>
             <Link
+              to="/faqs"
+              className={`navbar-link ${isActive("/faqs") ? "active" : ""}`}
+              onClick={closeMenu}
+            >
+              Preguntas frecuentes
+            </Link>
+          </li>
+          <li>
+            <Link
               to="/diversity"
               className={`navbar-link ${isActive("/diversity") ? "active" : ""}`}
               onClick={closeMenu}

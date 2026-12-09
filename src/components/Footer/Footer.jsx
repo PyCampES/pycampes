@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import {
   logoPycampWhite,
   iconSocialMail,
@@ -51,18 +50,6 @@ function Footer() {
             Un evento anual de programación Python en un entorno natural único.
             Comunidad, proyectos reales y aprendizaje colaborativo.
           </p>
-        </div>
-
-        <div className="footer-links">
-          <h3>Enlaces de Interés</h3>
-          <ul>
-            <li>
-              <Link to="/diversity">Código de Conducta</Link>
-            </li>
-            <li>
-              <Link to="/faqs">Preguntas Frecuentes</Link>
-            </li>
-          </ul>
         </div>
 
         <div className="footer-social">
