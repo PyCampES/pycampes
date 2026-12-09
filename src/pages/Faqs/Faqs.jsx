@@ -298,6 +298,25 @@ function Faqs() {
         </>
       ),
     },
+    {
+      question: "¿Puedo llevar algo de beber?",
+      answer: (
+        <>
+          <p>
+            ¡Claro! Las comidas las pone el venue, pero por las noches solemos
+            quedarnos jugando a juegos de mesa y charlando con calma. Por eso te
+            animamos a traer algo de beber para compartir: unas cervezas, un
+            vino o lo que te guste tomar. Tampoco tiene que llevar alcohol:
+            refrescos, zumos o mate también valen.
+          </p>
+          <p>
+            Si durante el evento hace falta algo más, solemos hacer un bote
+            entre todos para ir a comprar al pueblo, aunque allí no siempre hay
+            mucha variedad.
+          </p>
+        </>
+      ),
+    },
     // {
     //   question: "¿Hay ayuda económica para pagar la entrada?",
     //   answer: (

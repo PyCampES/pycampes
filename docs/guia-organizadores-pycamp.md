@@ -352,7 +352,7 @@ Esta sección recoge cosas concretas que salieron del feedback de la edición 20
 
 ### Comunicación previa al evento
 
-- **Recordatorio sobre bebidas.** En 2026 nadie trajo bebidas para las noches y se notó. El año anterior se envió un mensaje informal al grupo de Telegram de asistentes y la gente trajo algo, y la dinámica de las noches funcionó mejor. Conviene volver a enviar un mensaje similar unos días antes del evento. Plantilla que funcionó:
+- **Recordatorio sobre bebidas.** En 2026 nadie trajo bebidas para las noches y se notó. El año anterior se envió un mensaje informal al grupo de Telegram de asistentes y la gente trajo algo, y la dinámica de las noches funcionó mejor. Desde 2027 el recordatorio va en el email [`13-que-llevo`](emails/content/13-que-llevo.md) y en las FAQ de la web («¿Puedo llevar algo de beber?»), así que ya no hace falta acordarse de mandarlo. Si además se quiere repetir por Telegram, esta es la plantilla que funcionó:
   > *Friendly reminder: por las noches va a hacer calorcito y vamos a estar jugando juegos y demás en modo chill. Así que, si quieren, se pueden llevar unas cervecitas, un vinito o lo que les guste tomar. Seguramente durante el evento "haremos una vaquita" entre todos para ir a comprar algo al pueblo si nos hace falta, pero no sé qué tanta variedad habrá.*
 
 ### Dinámica del evento
