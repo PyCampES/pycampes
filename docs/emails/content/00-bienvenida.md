@@ -50,7 +50,7 @@ Celebramos el PyCamp en una de estas dos fechas: el puente del **1 de mayo** o *
 
 <!-- endif -->
 
-👉 Como estás en esta lista, **te avisaremos antes que al resto** cuando se abran las inscripciones.
+👉 Si la inscripción ya está abierta, la encontrarás en la web con el botón de arriba. Y si todavía no, **te avisaremos por aquí** en cuanto abra.
 
 **Mientras tanto**
 
