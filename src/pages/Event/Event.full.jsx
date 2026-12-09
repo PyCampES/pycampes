@@ -61,6 +61,10 @@ function Event() {
   const projectsForm = "https://forms.gle/CRAReJVvT97aZ2f3A";
   const price = "300 €";
 
+  // "300 €" -> "300" and "€", to show the currency smaller
+  const [, priceAmount = price, priceCurrency = ""] =
+    price?.match(/^(.*?)\s*(€)$/) ?? [];
+
   const registrationOpen = useRegistrationOpen(registrationOpens);
   const registrationForm = registrationOpen ? ticketForm : null;
 
@@ -203,12 +207,20 @@ function Event() {
             {price && (
               <div className="price-card">
                 <p className="price-label">Precio por persona</p>
-                <p className="price-amount">{price}</p>
-                <p className="price-note">Plazas limitadas a 30 personas</p>
+                <p className="price-amount">
+                  {priceAmount}
+                  <span className="price-currency">{priceCurrency}</span>
+                </p>
+                <p className="price-badge">Plazas limitadas a 30 personas</p>
                 <p className="price-note">
                   Evento sin ánimo de lucro: el precio cubre solo lo que cuesta
                   organizarlo
                 </p>
+                {registrationForm && (
+                  <Button variant="primary" href={registrationForm}>
+                    ¡Reservar ya mi entrada!
+                  </Button>
+                )}
               </div>
             )}
           </div>
