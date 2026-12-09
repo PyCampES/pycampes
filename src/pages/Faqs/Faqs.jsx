@@ -279,10 +279,6 @@ function Faqs() {
             </li>
             <li>Protector solar</li>
             <li>Repelente de mosquitos</li>
-            <li>
-              Si te apetece, algo de beber para las noches (cervezas, vino o lo
-              que te guste tomar) para compartir mientras jugamos y charlamos
-            </li>
           </ul>
           <p>
             <strong>Al momento de dormir:</strong>
