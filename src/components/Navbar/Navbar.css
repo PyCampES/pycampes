@@ -31,6 +31,14 @@
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-sm);
   transition: background 0.2s;
+  white-space: nowrap;
+}
+
+/* Medium screens: the full gap doesn't fit five links next to the logo */
+@media (max-width: 75em) {
+  .navbar-links {
+    gap: 1.5rem;
+  }
 }
 
 .navbar-link.active {
