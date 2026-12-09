@@ -148,7 +148,7 @@ Las campañas son los emails que no dependen de cada persona sino de la edición
 
 - **Las manuales** (sin fecha en su encabezado) se crean como **borrador**: se revisan en Sender y se envían con _Send_ cuando toca.
 - **Las demás** se programan solas: el momento sale de su encabezado (`days_before_event` o `days_after_event` y `send_time`) y de `event_start` y `event_end` de `edition.toml`.
-- Las que van a **Asistentes AAAA** llegan a quien está en ese grupo: el workflow _Pagados_ añade a cada persona al marcarla como `Pagado`.
+- Las que van a **Asistentes AAAA** llegan a quien está en ese grupo: el workflow _Pagados_ añade a cada persona al marcarla como `Pagado`. Sender no deja programar una campaña para un grupo vacío, así que estas se saltan hasta que haya alguien: vuelve a ejecutar `--apply` después del primer pago.
 - `audience` puede tener varios grupos o segmentos separados por comas. La preventa usa `previous_attendees_groups` de `edition.toml`: al cerrar cada edición, añade ahí su grupo.
 - Las campañas de inscripción (02 y 03) no se crean hasta que `registration_form_url` esté definido. Si `scholarships_form_url` está definido, muestran también el botón de becas.
 
@@ -164,7 +164,7 @@ npm run emails:schedule -- --apply   # crea el anuncio como borrador y programa 
 
 ### Journey «No inscritos» (03a a 03d)
 
-Después de la apertura (`03`), a quien está en la Newsletter y todavía no se inscribió le llegan cuatro emails más, uno cada 15 días: testimonios, proyectos y fotos, dudas frecuentes y, por último, el aviso de últimas plazas. La inscripción no tiene fecha de cierre: sigue abierta mientras haya plazas. Es el journey que diseñamos con Olga en FigJam (_Pycamp - Flows_).
+Después de la apertura (`03`), a quien está en la Newsletter y todavía no se inscribió le llegan cuatro emails más, más o menos uno cada dos semanas: testimonios, proyectos y fotos, dudas frecuentes y, por último, el aviso de últimas plazas. La inscripción no tiene fecha de cierre: sigue abierta mientras haya plazas. Es el journey que diseñamos con Olga en FigJam (_Pycamp - Flows_).
 
 Se envían a un **segmento** de Sender, no a un grupo, porque tienen que dejar fuera a quien se va inscribiendo. Antes de ejecutar `npm run emails:schedule -- --apply`, créalo a mano en Sender (_Subscribers → Segments_):
 
@@ -173,7 +173,7 @@ Se envían a un **segmento** de Sender, no a un grupo, porque tienen que dejar f
 
 Sender evalúa el segmento en el momento del envío, así que cada email le llega solo a quien todavía no tiene Estado. Quien rellenó el formulario pero todavía no tiene su cupón cargado sí lo recibe; por eso los emails incluyen una línea para esos casos.
 
-Las fechas salen de `days_before_event` y están pensadas para el puente de mayo (la apertura sale unos 100 días antes del evento). Si la edición es en Semana Santa y la inscripción abre más tarde, las que ya hayan pasado se saltan solas: conviene acortar los días. Si se agotan las plazas, borra en Sender las campañas que falten.
+Las fechas salen de `days_before_event` y están pensadas para que la apertura (`03-inscripcion-abierta`) salga unos 95 días antes del evento. Si la edición es en Semana Santa y la inscripción abre más tarde, las que ya hayan pasado se saltan solas: conviene acortar los días. Si se agotan las plazas, borra en Sender las campañas que falten.
 
 **Al cerrar cada edición**, vacía el campo Estado de todo el mundo (o el segmento del año siguiente dejaría fuera a quien vino este año).
 

@@ -110,11 +110,19 @@ async function main() {
     throw new Error("Missing SENDER_NET_API_TOKEN in the environment.");
   }
 
+  const groupList = await getAll("groups");
   const groups = Object.fromEntries(
-    (await getAll("groups")).map((group) => [group.title, group.id])
+    groupList.map((group) => [group.title, group.id])
   );
+  // Sender refuses to schedule a campaign whose groups are all empty.
+  const emptyGroups = new Set(
+    groupList
+      .filter((group) => !group.active_subscribers)
+      .map((group) => group.title)
+  );
+  // Segments have a name, not a title like groups.
   const segments = Object.fromEntries(
-    (await getAll("segments")).map((segment) => [segment.title, segment.id])
+    (await getAll("segments")).map((segment) => [segment.name, segment.id])
   );
   const existing = new Set((await getAll("campaigns")).map((c) => c.title));
   const now = new Date().toISOString().replace("T", " ").slice(0, 19);
@@ -137,9 +145,16 @@ async function main() {
       continue;
     }
     // `audience` is one group or segment, or several, separated by commas.
+    const names = values.audience.split(",").map((n) => n.trim());
+    if (dated && names.every((name) => emptyGroups.has(name))) {
+      console.log(
+        `  skip (${names.join(", ")} has nobody yet; run again when it does): ${title}`
+      );
+      continue;
+    }
     const groupIds = [];
     const segmentIds = [];
-    for (const name of values.audience.split(",").map((n) => n.trim())) {
+    for (const name of names) {
       if (groups[name]) {
         groupIds.push(groups[name]);
       } else if (segments[name]) {

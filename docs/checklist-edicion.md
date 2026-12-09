@@ -49,7 +49,7 @@ Antes de abrir la inscripción. Ver [Para una edición nueva](forms/README.md#ed
 - [ ] Completa los datos que usa cada formulario. El de **inscripción** necesita también `pybus_city`, `pybus_departure_date`, `pybus_meeting_point` y `projects_form_url`, así que el PyBus tiene que estar contratado antes. El de **becas** necesita `scholarships_answer_date`.
 - [ ] Para cada formulario: `npm run forms:api -- sync <nombre>`, revisa y `npm run forms:api -- update <nombre> docs/forms/build/<nombre>.sync.json` (ver [Cambiar un formulario](forms/README.md#cambiar-un-formulario)).
 - [ ] A mano en Google Forms: el mensaje al enviar, el de formulario cerrado, las preguntas de subir archivo, las imágenes y la negrita de lo que haya cambiado la API (`sync` lo lista en «A mano en Google Forms»). Compruébalo con `npm run forms:check -- <nombre>`.
-- [ ] Web: pon los enlaces a los formularios de inscripción y proyectos (`ticketForm` y `projectsForm`) y el precio (`price`) en la página del evento. El de inscripción va en la web desde el principio: la preventa (`02`) es un aviso antes que al resto, no una restricción, y quien se inscriba sin haberlo recibido también vale.
+- [ ] Web: pon los enlaces a los formularios de inscripción y proyectos (`ticketForm` y `projectsForm`) y el precio (`price`) en la página del evento. Pon en `registrationOpens` la fecha y hora en que sale `02-inscripcion-pycampistas-anteriores` (por ejemplo `"2026-12-13T18:00:00+01:00"`): hasta entonces la página muestra la newsletter, y a esa hora aparecen los botones de reserva sin volver a publicar. Así se puede publicar la web con todo listo (por ejemplo, para `01-anuncio-fecha-y-lugar`) sin abrir la inscripción antes de tiempo. Desde ese momento cualquiera puede inscribirse: la preventa es un aviso, no una restricción. La próxima vez que se publique la web, pon `registrationOpens` en `null`.
 
 ## 4. Apertura de la inscripción
 
@@ -69,6 +69,7 @@ Y luego, en este orden:
 - [ ] Unos días después, envía `03-inscripcion-abierta` a la Newsletter.
 - [ ] Redes sociales (LinkedIn, X, Instagram).
 - [ ] Cada persona que se inscribe: cupón, Estado `Inscrito` y, al pagar, `Pagado`. El workflow la añade al grupo **Asistentes \<año\>** (ver [Proceso de inscripción](emails/README.md#proceso-de-inscripción)).
+- [ ] Con la primera persona en **Asistentes \<año\>**, vuelve a ejecutar `npm run emails:schedule -- --apply`: programa las campañas para asistentes (de `11-propone-un-proyecto` a `16-gracias`), que Sender no deja programar mientras el grupo está vacío.
 
 ## 5. Antes del evento
 
