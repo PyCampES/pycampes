@@ -11,32 +11,17 @@ const FAQ_HASH_PREFIX = "faq-";
 
 function Faqs() {
   const location = useLocation();
-  let selectedFaq = 0;
-  if (location.hash.startsWith(`#${FAQ_HASH_PREFIX}`)) {
-    const parsed = parseInt(
-      location.hash.slice(FAQ_HASH_PREFIX.length + 1),
-      10
-    );
-    if (!Number.isNaN(parsed)) {
-      selectedFaq = parsed;
-    }
-  }
-
-  const [openAccordion, setOpenAccordion] = useState(selectedFaq);
-
-  const toggleAccordion = (index) => {
-    setOpenAccordion(openAccordion === index ? null : index);
-  };
 
   const faqs = [
     {
+      id: "que-es",
       question: "¿Qué es un PyCamp?",
       answer: (
         <>
           <p>
-            El PyCamp consiste en alquilar un alojamiento estilo casa rural y juntarnos
-            durante 4 días un grupo de aproximadamente 30 personas a programar y
-            a divertirnos.
+            El PyCamp consiste en alquilar un alojamiento estilo casa rural y
+            juntarnos durante 4 días un grupo de aproximadamente 30 personas a
+            programar y a divertirnos.
           </p>
           <p>
             Los asistentes proponen los proyectos open source en los que quieren
@@ -63,6 +48,7 @@ function Faqs() {
       ),
     },
     {
+      id: "cuando",
       question: "¿Cuándo se celebra el PyCamp?",
       answer: (
         <>
@@ -90,6 +76,7 @@ function Faqs() {
       ),
     },
     {
+      id: "cuantas-personas",
       question: "¿Cuántas personas asistimos?",
       answer: (
         <p>
@@ -102,6 +89,7 @@ function Faqs() {
       ),
     },
     {
+      id: "publico",
       question: "¿A qué público va dirigido?",
       answer: (
         <p>
@@ -120,6 +108,7 @@ function Faqs() {
       ),
     },
     {
+      id: "proyectos",
       question: "¿En qué consisten los proyectos?",
       answer: (
         <>
@@ -157,6 +146,7 @@ function Faqs() {
       ),
     },
     {
+      id: "un-dia",
       question: "¿Cómo es un día en el PyCamp?",
       answer: (
         <>
@@ -194,6 +184,7 @@ function Faqs() {
       ),
     },
     {
+      id: "wifi",
       question: "¿Hay Wifi en el venue?",
       answer: (
         <p>
@@ -206,6 +197,7 @@ function Faqs() {
       ),
     },
     {
+      id: "restricciones-alimentarias",
       question: "¿Cómo se gestionan las restricciones alimentarias?",
       answer: (
         <p>
@@ -219,6 +211,7 @@ function Faqs() {
       ),
     },
     {
+      id: "habitaciones",
       question: "¿Cómo son las habitaciones?",
       answer: (
         <p>
@@ -232,6 +225,7 @@ function Faqs() {
       ),
     },
     {
+      id: "que-llevo",
       question: "¿Qué llevo?",
       answer: (
         <>
@@ -295,32 +289,53 @@ function Faqs() {
       ),
     },
     {
-      question: "¿Puedo llevar algo de beber?",
+      id: "comida-y-bebida",
+      question: "¿Puedo llevar algo de comer o de beber?",
       answer: (
         <>
           <p>
-            ¡Claro! Las comidas las pone el venue, pero por las noches solemos
-            quedarnos jugando a juegos de mesa y charlando con calma. Por eso te
-            animamos a traer algo de beber para compartir: unas cervezas, un
-            vino o lo que te guste tomar. Tampoco tiene que llevar alcohol:
-            refrescos, zumos o mate también valen.
+            ¡Claro! En el PyCamp no solo compartimos código, ideas y proyectos:
+            también nos encanta descubrir nuevos sabores.
           </p>
           <p>
-            Si durante el evento hace falta algo más, solemos hacer un bote
-            entre todos para ir a comprar al pueblo, aunque allí no siempre hay
+            La entrada incluye pensión completa (desayuno, comida, merienda y
+            cena), pero hay muchos momentos fuera de las comidas en los que
+            seguimos compartiendo: una sobremesa que se alarga, una partida de
+            juegos de mesa o esas conversaciones que surgen al terminar el día.
+          </p>
+          <p>
+            Por eso te animamos a traer algo típico de tu ciudad, tu región o tu
+            país para compartir con el resto: un dulce, unas galletas,
+            chocolate, algo salado, una bebida tradicional o ese picoteo que
+            tanto te gusta. La idea es que entre todos montemos una pequeña mesa
+            de sabores y tradiciones, donde cada persona comparta un pedacito de
+            su cultura.
+          </p>
+          <p>
+            Las bebidas también son bienvenidas: cerveza, vino, refrescos,
+            zumos, mate o lo que prefieras. No tienen que llevar alcohol.
+          </p>
+          <p>
+            Si durante el evento hace falta algo más, podemos organizarnos para
+            hacer una compra compartida en el pueblo, aunque allí no siempre hay
             mucha variedad.
           </p>
           <p>
-            Eso sí, el PyCamp no es una fiesta: las noches son tranquilas y
-            mucha gente se va a dormir pronto para programar al día siguiente.
-            Si bebes, hazlo con moderación, respeta el descanso de quien duerme
-            y los espacios de silencio, y cuida el venue. Como en todo el
-            evento, vale el <Link to="/diversity">código de conducta</Link>.
+            Eso sí, el PyCamp no es una fiesta. Las noches suelen ser tranquilas
+            y muchas personas prefieren descansar para seguir programando al día
+            siguiente. Si bebes alcohol, hazlo con moderación, respeta el
+            descanso de quien duerme y los espacios de silencio, y cuida el
+            venue. Como en todo el evento, vale el{" "}
+            <Link to="/diversity">código de conducta</Link>.
+          </p>
+          <p>
+            Porque en el PyCamp también hacemos comunidad alrededor de una mesa.
           </p>
         </>
       ),
     },
     // {
+    //   id: "ayuda-economica",
     //   question: "¿Hay ayuda económica para pagar la entrada?",
     //   answer: (
     //     <p>
@@ -339,6 +354,7 @@ function Faqs() {
     //   ),
     // },
     {
+      id: "pybus",
       question:
         "¿Hay traslado al venue desde la ciudad principal más cercana? (PyBus)",
       answer: (
@@ -361,6 +377,7 @@ function Faqs() {
       ),
     },
     {
+      id: "que-incluye",
       question: "¿Qué incluye la entrada?",
       answer: (
         <p>
@@ -374,6 +391,7 @@ function Faqs() {
       ),
     },
     {
+      id: "inscripcion",
       question: "¿Cómo me apunto? ¿Cuándo abren las entradas?",
       answer: (
         <>
@@ -396,6 +414,7 @@ function Faqs() {
       ),
     },
     {
+      id: "codigo-de-conducta",
       question: "¿Hay código de conducta?",
       answer: (
         <p>
@@ -407,6 +426,23 @@ function Faqs() {
       ),
     },
   ];
+
+  // Each FAQ is linkable as /faqs#faq-<id> (the 13-que-llevo email links to
+  // #faq-comida-y-bebida). Don't change an id once it's been shared.
+  let selectedFaq = 0;
+  if (location.hash.startsWith(`#${FAQ_HASH_PREFIX}`)) {
+    const anchor = location.hash.slice(FAQ_HASH_PREFIX.length + 1);
+    const found = faqs.findIndex((faq) => faq.id === anchor);
+    if (found !== -1) {
+      selectedFaq = found;
+    }
+  }
+
+  const [openAccordion, setOpenAccordion] = useState(selectedFaq);
+
+  const toggleAccordion = (index) => {
+    setOpenAccordion(openAccordion === index ? null : index);
+  };
 
   return (
     <div className="faqs">
@@ -432,8 +468,8 @@ function Faqs() {
             <div className="faqs-accordion">
               {faqs.map((faq, index) => (
                 <article
-                  id={`${FAQ_HASH_PREFIX}${index}`}
-                  key={index}
+                  id={`${FAQ_HASH_PREFIX}${faq.id}`}
+                  key={faq.id}
                   className={`faq-item ${openAccordion === index ? "active" : ""}`}
                 >
                   <button

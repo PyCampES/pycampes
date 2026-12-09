@@ -36,8 +36,7 @@ Falta una semana y seguro que ya estás pensando en la maleta. Aquí van algunas
 - Juegos de mesa (¡o cualquier otro juego!)
 - Pelota, malabares, un instrumento musical…
 - Componentes electrónicos para algún proyecto (Raspberry Pi, pantallas, cables, soldador…)
-- Algo rico para compartir 🍬
-- Algo de beber para las noches: por la noche jugamos y charlamos con calma, así que unas cervezas, un vino o lo que te guste tomar vienen muy bien para compartir 🍻
+- Algo típico de tu ciudad, tu región o tu país para compartir en las sobremesas y por las noches: un dulce, algo salado, una bebida tradicional... 🧀🍷 [Más ideas en las FAQ](https://pycamp.es/faqs#faq-comida-y-bebida)
 
 El venue pone la ropa de cama, la manta y la almohada, pero si lo prefieres puedes traer las tuyas.
 
