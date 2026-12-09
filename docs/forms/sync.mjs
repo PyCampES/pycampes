@@ -531,6 +531,9 @@ export function plan(wanted, apiForm) {
   const changes = [];
   const manual = [];
   const label = (item) => `${KIND_NAMES[item.kind]} «${item.title}»`;
+  // The API only writes plain text: any bold or link added by hand in Google
+  // Forms is lost in the titles and descriptions it changes.
+  const plain = [];
 
   const info = {};
   const infoMask = [];
@@ -543,6 +546,7 @@ export function plan(wanted, apiForm) {
     info.description = wanted.description;
     infoMask.push("description");
     changes.push("~ descripción del formulario");
+    plain.push("la descripción del formulario");
   }
   if (infoMask.length) {
     requests.push({
@@ -670,6 +674,7 @@ export function plan(wanted, apiForm) {
       createItem: { item: created, location: { index: position.get(i) } },
     });
     changes.push(`+ crea ${label(item)} (posición ${position.get(i) + 1})`);
+    plain.push(label(item));
   });
 
   // 3. Updates in place, at the final positions.
@@ -745,7 +750,15 @@ export function plan(wanted, apiForm) {
         },
       });
       changes.push(`~ ${label(have)}: ${what.join(", ")}`);
+      if (mask.includes("title") || mask.includes("description")) {
+        plain.push(label(want));
+      }
     }
+  }
+  if (plain.length) {
+    manual.push(
+      `la API deja el texto sin formato: vuelve a poner la negrita en ${plain.join(", ")}`
+    );
   }
   return { requests, changes, manual, deletes: deletes.length };
 }

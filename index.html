@@ -75,11 +75,7 @@
         - "url" if the event page slug changes
       Add an "offers" object (name, price, priceCurrency, availability, url,
       validFrom) once tickets are on sale.
-
-      Disabled: the 2027 dates and venue are not confirmed yet. The values below
-      are the ones from the cancelled Semana Santa plan; update them before
-      re-enabling.
-
+    -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -92,11 +88,11 @@
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
           "@type": "Place",
-          "name": "Encinar de Escardiel",
+          "name": "Masia Can Masriera",
           "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Castilblanco de los Arroyos",
-            "addressRegion": "Sevilla",
+            "addressLocality": "Sant Andreu de Llavaneres",
+            "addressRegion": "Barcelona",
             "addressCountry": "ES"
           }
         },
@@ -110,10 +106,17 @@
           "name": "PyCamp España",
           "url": "https://pycamp.es/"
         },
+        "offers": {
+          "@type": "Offer",
+          "name": "Entrada PyCamp 2027",
+          "price": "300",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/LimitedAvailability",
+          "url": "https://pycamp.es/event"
+        },
         "url": "https://pycamp.es/event"
       }
     </script>
-    -->
   </head>
 
   <body>

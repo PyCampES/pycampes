@@ -455,6 +455,26 @@ async function sync(value) {
   }
 }
 
+// Edit id of the form of the edition folder whose public link has publicId
+// (the part after "e/"), or undefined if none matches.
+async function findEditId(publicId) {
+  const folder = await getEditionFolder();
+  const query = encodeURIComponent(
+    `'${folder.id}' in parents and mimeType = 'application/vnd.google-apps.form' and trashed = false`
+  );
+  const { files = [] } = await api(
+    "GET",
+    `${DRIVE_API}?q=${query}&fields=files(id)&supportsAllDrives=true&includeItemsFromAllDrives=true`
+  );
+  for (const file of files) {
+    const form = await api("GET", `${FORMS_API}/${file.id}`);
+    if ((form.responderUri || "").includes(`/e/${publicId}/`)) {
+      return file.id;
+    }
+  }
+  return undefined;
+}
+
 // Lists the forms of content/ and the folder they are in.
 async function status() {
   const folder = await getEditionFolder();
@@ -463,7 +483,13 @@ async function status() {
     if (!id) {
       console.log(`  · ${name}: sin formulario todavía`);
     } else if (id.startsWith("e/")) {
-      console.log(`  · ${name}: tiene el id público, falta el de edición`);
+      const editId = await findEditId(id.slice(2));
+      console.log(
+        `  · ${name}: tiene el id público, falta el de edición` +
+          (editId
+            ? `\n      es ${editId}: ponlo en "form" de content/${name}.md`
+            : `\n      no está en "${folder.name}": cópialo a esa carpeta`)
+      );
     } else {
       const form = await api("GET", `${FORMS_API}/${id}`);
       const { ok, folder } = await location(id);

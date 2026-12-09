@@ -6,7 +6,7 @@ reason: "Recibes este email porque te suscribiste a la newsletter de PyCamp Espa
 
 # Cuándo y a quién se envía (lo usa npm run emails:schedule)
 audience: "${not_registered_segment}"
-days_before_event: "85"
+days_before_event: "77"
 send_time: "10:00"
 
 # Documentación interna (no aparece en el email)

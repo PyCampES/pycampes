@@ -2,6 +2,8 @@ import Navbar from "../../components/Navbar/Navbar";
 import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
 import Footer from "../../components/Footer/Footer";
+import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
+import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -17,16 +19,50 @@ import {
   iconBulb,
 } from "../../assets";
 
-import "./Event.css";
+import "./Event.full.css";
+
+const subscribeToNothing = () => () => {};
+
+// Whether registration is open at opensAt (an ISO date, or null for already
+// open). The static build and hydration use the server value (closed unless
+// opensAt is null), so they match; then the visitor's clock decides.
+function useRegistrationOpen(opensAt) {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => !opensAt || Date.now() >= Date.parse(opensAt),
+    () => !opensAt
+  );
+}
 
 function Event() {
-  // TODO 2027: these are the 2026 forms. Replace them with the 2027
-  // registration form (registration_form_url in docs/emails/edition.toml)
-  // and projects form (projects_form_url) before using this page.
-  const ticketForm =
-    "https://docs.google.com/forms/d/e/1FAIpQLSfaFbNcw_qR5wTBJpFFO7cUfDO74YHtdanKnAlTt5gzR1mkmA/viewform";
-  const projectsForm =
-    "https://docs.google.com/forms/d/e/1FAIpQLSeLQSNjgXHhYzOzAcdqyun2_7Pfu_ezRKxvr0hD6Uc8lqP0Bg/viewform";
+  // Edition data: the only part that changes every year. Most values are also
+  // in docs/emails/edition.toml (in brackets).
+  // - ticketForm and projectsForm (registration_form_url, projects_form_url):
+  //   while ticketForm is null, the page shows the newsletter form instead of
+  //   the registration buttons. Never leave the previous edition's forms.
+  // - registrationOpens: when the registration buttons appear, checked with
+  //   the visitor's clock, so the page opens registration by itself. Until
+  //   then it shows the newsletter form. null means already open; set it to
+  //   null the next time the site is published after that moment, so the
+  //   static HTML (what search engines see) has the buttons too.
+  // - price (price): only one price is shown, even if pretix also sells a
+  //   support ticket. While it is null, the price card is hidden.
+  const year = "2027";
+  const dates = "25 - 28 Marzo 2027";
+  const datesDescription =
+    "Semana Santa, de jueves por la mañana a domingo por la tarde. 4 días intensivos de código y comunidad en un entorno natural.";
+  const venue = "Masia Can Masriera, Barcelona";
+  const venueMapsUrl = "https://maps.app.goo.gl/HvQUf43ZA9qbURm38";
+  const venueDescription =
+    "Una masía en Sant Andreu de Llavaneres (Maresme), a menos de una hora de Barcelona, con todas las comodidades para trabajar y descansar.";
+  const pybusFrom = "Barcelona (Estació de França)";
+  const ticketForm = "https://forms.gle/PMjYL9EnV8C2638V7";
+  const registrationOpens = "2026-12-13T18:00:00+01:00";
+  const projectsForm = "https://forms.gle/CRAReJVvT97aZ2f3A";
+  const price = "300 €";
+
+  const registrationOpen = useRegistrationOpen(registrationOpens);
+  const registrationForm = registrationOpen ? ticketForm : null;
 
   const ticketIncludes = [
     {
@@ -40,7 +76,7 @@ function Event() {
     },
     {
       icon: iconTrain,
-      title: "Transporte ida/vuelta desde la estación más cercana",
+      title: `Transporte ida/vuelta desde ${pybusFrom}`,
     },
     {
       icon: iconWifi,
@@ -91,7 +127,7 @@ function Event() {
           <div className="container event-intro-container">
             <h1 className="event-main-title">
               <span className="primary-text">PyCamp</span>
-              <span className="highlight-text"> 2027</span>
+              <span className="highlight-text"> {year}</span>
             </h1>
             <p className="event-subtitle">
               Prepárate para una experiencia inmersiva de programación en la
@@ -104,12 +140,8 @@ function Event() {
                   <img src={iconCalendar} alt="" />
                 </div>
                 <h3>¿Cuándo?</h3>
-                {/* TODO 2027: dates not confirmed yet */}
-                <p className="info-highlight">Por definir</p>
-                <p className="info-description">
-                  De jueves por la mañana a domingo por la tarde. 4 días
-                  intensivos de código y comunidad en un entorno natural.
-                </p>
+                <p className="info-highlight">{dates}</p>
+                <p className="info-description">{datesDescription}</p>
               </div>
 
               <div className="info-card">
@@ -117,20 +149,33 @@ function Event() {
                   <img src={iconMapPin} alt="" />
                 </div>
                 <h3>¿Dónde?</h3>
-                {/* TODO 2027: venue not confirmed yet (add its Google Maps link) */}
-                <p className="info-highlight">Por definir</p>
-                <p className="info-description">
-                  Un alojamiento rural con todas las comodidades para trabajar y
-                  descansar, en plena naturaleza.
+                <p className="info-highlight">
+                  <a
+                    href={venueMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {venue}
+                  </a>
                 </p>
+                <p className="info-description">{venueDescription}</p>
               </div>
             </div>
 
-            <Button variant="primary" href={ticketForm}>
-              ¡Reservar ya mi entrada!
-            </Button>
+            {registrationForm ? (
+              <Button variant="primary" href={registrationForm}>
+                ¡Reservar ya mi entrada!
+              </Button>
+            ) : (
+              <p className="event-subtitle">
+                Muy pronto abrimos la inscripción. Suscríbete a nuestra
+                newsletter y te avisamos.
+              </p>
+            )}
           </div>
         </section>
+
+        {!registrationForm && <NewsletterForm />}
 
         {/* Ticket Section */}
         <section className="ticket-section">
@@ -155,12 +200,17 @@ function Event() {
               ))}
             </div>
 
-            <div className="price-card">
-              <p className="price-label">Precio por persona</p>
-              {/* TODO 2027: price not decided yet (300 or 350 €) */}
-              <p className="price-amount">300 €</p>
-              <p className="price-note">Plazas limitadas a 30 personas</p>
-            </div>
+            {price && (
+              <div className="price-card">
+                <p className="price-label">Precio por persona</p>
+                <p className="price-amount">{price}</p>
+                <p className="price-note">Plazas limitadas a 30 personas</p>
+                <p className="price-note">
+                  Evento sin ánimo de lucro: el precio cubre solo lo que cuesta
+                  organizarlo
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
@@ -215,9 +265,16 @@ function Event() {
               la comunidad. Propón tu proyecto para la próxima edición y
               encuentra colaboradores.
             </p>
-            <Button variant="secondary" href={projectsForm}>
-              Proponer un proyecto
-            </Button>
+            {projectsForm ? (
+              <Button variant="secondary" href={projectsForm}>
+                Proponer un proyecto
+              </Button>
+            ) : (
+              <p className="section-note">
+                El formulario para proponer proyectos se abre junto con la
+                inscripción.
+              </p>
+            )}
             <p className="section-note">
               No necesitas tener todo definido. Las mejores ideas evolucionan
               durante el evento.
@@ -234,10 +291,12 @@ function Event() {
               Reserva tu lugar en el próximo PyCamp hoy.
             </>
           }
-          primaryButton={{
-            text: "Reservar mi plaza",
-            href: ticketForm,
-          }}
+          primaryButton={
+            registrationForm && {
+              text: "Reservar mi plaza",
+              href: registrationForm,
+            }
+          }
           secondaryButton={{
             text: "Preguntas Frecuentes",
             to: "/faqs",

@@ -23,7 +23,6 @@ Falta una semana y seguro que ya estás pensando en la maleta. Aquí van algunas
 - Tapones para los oídos (mejor prevenir que curar 😉)
 - Medicamentos que tomes habitualmente
 - Protector solar y repelente de mosquitos
-- Traje de baño, por si el venue tiene piscina
 
 **Para programar**
 
@@ -38,6 +37,7 @@ Falta una semana y seguro que ya estás pensando en la maleta. Aquí van algunas
 - Pelota, malabares, un instrumento musical…
 - Componentes electrónicos para algún proyecto (Raspberry Pi, pantallas, cables, soldador…)
 - Algo rico para compartir 🍬
+- Algo de beber para las noches: por la noche jugamos y charlamos con calma, así que unas cervezas, un vino o lo que te guste tomar vienen muy bien para compartir 🍻
 
 El venue pone la ropa de cama, la manta y la almohada, pero si lo prefieres puedes traer las tuyas.
 

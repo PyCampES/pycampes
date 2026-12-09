@@ -19,14 +19,15 @@ send_time: "10:00"
 - 📅 Salida: **${pybus_departure_date}**
 - 🕙 Hora: **${pybus_departure_time}**
 - 📍 Punto de encuentro: **${pybus_meeting_point}**
+- 🔙 Vuelta: **${pybus_return_date}**, sale del venue a las **${pybus_return_time}** y termina en el mismo punto de encuentro
 
 [[Ver la ubicación en el mapa]](${pybus_maps_url})
 
-**Te pedimos que llegues al menos 15 minutos antes de la hora de salida.** El bus solo puede estar estacionado unos minutos en ese punto, así que no podrá esperar a nadie.
+**Llega unos 15 minutos antes, por favor.** El bus solo puede parar unos minutos en ese punto y sale puntual, así que no puede esperar a nadie. ¡Nos daría mucha pena irnos sin ti! 🙈
 
-Si todavía no compraste tus billetes de tren o de avión, ten en cuenta esta hora para no llegar justo.
+Si todavía no compraste tus billetes de tren o de avión, ten en cuenta estas horas para no llegar justo ni perder el de vuelta.
 
-Si vas por tus propios medios, intenta llegar al venue sobre las **${venue_arrival_time}**, que es cuando llega el PyBus, para no perderte la bienvenida.
+Si vas por tus propios medios, intenta llegar al venue a media mañana, como el PyBus, para no perderte la bienvenida.
 
 Si el PyBus no te encaja, en el grupo de Telegram de asistentes puedes organizarte con otras personas para compartir coche.
 

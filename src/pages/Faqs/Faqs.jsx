@@ -298,6 +298,32 @@ function Faqs() {
         </>
       ),
     },
+    {
+      question: "¿Puedo llevar algo de beber?",
+      answer: (
+        <>
+          <p>
+            ¡Claro! Las comidas las pone el venue, pero por las noches solemos
+            quedarnos jugando a juegos de mesa y charlando con calma. Por eso te
+            animamos a traer algo de beber para compartir: unas cervezas, un
+            vino o lo que te guste tomar. Tampoco tiene que llevar alcohol:
+            refrescos, zumos o mate también valen.
+          </p>
+          <p>
+            Si durante el evento hace falta algo más, solemos hacer un bote
+            entre todos para ir a comprar al pueblo, aunque allí no siempre hay
+            mucha variedad.
+          </p>
+          <p>
+            Eso sí, el PyCamp no es una fiesta: las noches son tranquilas y
+            mucha gente se va a dormir pronto para programar al día siguiente.
+            Si bebes, hazlo con moderación, respeta el descanso de quien duerme
+            y los espacios de silencio, y cuida el venue. Como en todo el
+            evento, vale el <Link to="/diversity">código de conducta</Link>.
+          </p>
+        </>
+      ),
+    },
     // {
     //   question: "¿Hay ayuda económica para pagar la entrada?",
     //   answer: (
@@ -345,8 +371,9 @@ function Faqs() {
           La entrada incluye el alojamiento durante los 4 días y 3 noches,
           pensión completa (desayuno, comida, merienda y cena), el PyBus de ida
           y vuelta, la conexión a internet y el uso de todos los espacios del
-          venue. El precio y el detalle de cada edición están en la página del{" "}
-          <Link to="/event">próximo PyCamp</Link>.
+          venue. PyCamp es un evento sin ánimo de lucro: el precio cubre solo lo
+          que cuesta organizarlo. El precio y el detalle de cada edición están
+          en la página del <Link to="/event">próximo PyCamp</Link>.
         </p>
       ),
     },

@@ -16,11 +16,11 @@ send_time: "10:00"
 
 No podemos con las ganas de encontrarnos en **${venue}** para darte la bienvenida y empezar a conocernos. 🤗
 
-**Si vas en el PyBus:** sale a las **${pybus_departure_time}** desde **${pybus_meeting_point}**. Te recomendamos estar allí 15 minutos antes; el bus no puede esperar porque tiene un tiempo limitado para estar estacionado.
+**Si vas en el PyBus:** sale puntual a las **${pybus_departure_time}** desde **${pybus_meeting_point}**. Llega unos 15 minutos antes: el bus solo puede parar unos minutos y no puede esperar a nadie. ¡No queremos irnos sin ti! 🙈
 
 [[Ver el punto de encuentro]](${pybus_maps_url})
 
-**Si vas por tus propios medios:** intenta llegar al venue sobre las **${venue_arrival_time}** para no perderte la presentación del PyCamp y de los proyectos.
+**Si vas por tus propios medios:** intenta llegar al venue a media mañana para no perderte la presentación del PyCamp y de los proyectos.
 
 Y no olvides el portátil, el cargador y las ganas de programar. 😉
 
