@@ -314,6 +314,13 @@ function Faqs() {
             entre todos para ir a comprar al pueblo, aunque allí no siempre hay
             mucha variedad.
           </p>
+          <p>
+            Eso sí, el PyCamp no es una fiesta: las noches son tranquilas y
+            mucha gente se va a dormir pronto para programar al día siguiente.
+            Si bebes, hazlo con moderación, respeta el descanso de quien duerme
+            y los espacios de silencio, y cuida el venue. Como en todo el
+            evento, vale el <Link to="/diversity">código de conducta</Link>.
+          </p>
         </>
       ),
     },
