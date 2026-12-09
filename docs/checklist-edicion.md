@@ -66,7 +66,8 @@ Lo que tiene que estar listo antes de la primera persona inscrita:
 Y luego, en este orden:
 
 - [ ] Envía `02-inscripcion-pycampistas-anteriores` (preventa) y avisa en el grupo de Telegram de asistentes anteriores.
-- [ ] Unos días después, envía `03-inscripcion-abierta` a la Newsletter.- [ ] Redes sociales (LinkedIn, X, Instagram).
+- [ ] Unos días después, envía `03-inscripcion-abierta` a la Newsletter.
+- [ ] Redes sociales (LinkedIn, X, Instagram).
 - [ ] Cada persona que se inscribe: cupón, Estado `Inscrito` y, al pagar, `Pagado`. El workflow la añade al grupo **Asistentes \<año\>** (ver [Proceso de inscripción](emails/README.md#proceso-de-inscripción)).
 
 ## 5. Antes del evento

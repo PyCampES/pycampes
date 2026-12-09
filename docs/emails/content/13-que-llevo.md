@@ -23,7 +23,6 @@ Falta una semana y seguro que ya estás pensando en la maleta. Aquí van algunas
 - Tapones para los oídos (mejor prevenir que curar 😉)
 - Medicamentos que tomes habitualmente
 - Protector solar y repelente de mosquitos
-- Traje de baño, por si el venue tiene piscina
 
 **Para programar**
 

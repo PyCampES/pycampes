@@ -57,7 +57,7 @@ El tablero está pensado para que cualquier persona pueda entrar y ver, en un go
 
 | Lista | Para qué sirve |
 |---|---|
-| **Info** | Tarjetas de referencia que se consultan a lo largo de toda la organización: datos fiscales de Python España, datos del venue, datos de transporte, contrato del venue, seguro de responsabilidad civil. No se mueven nunca de aquí. |
+| **Info** | Tarjetas de referencia que se consultan a lo largo de toda la organización: datos fiscales de Python España, datos y contrato del venue (con la reserva, la proforma y los justificantes de pago adjuntos), datos de transporte, presupuesto general. No se mueven nunca de aquí. |
 | **Importantes** | Tareas que necesitan atención prioritaria del equipo en una semana concreta. Se usa para tener foco en reuniones. |
 | **Tareas** | Backlog general de cosas por hacer: compras, impresiones, kit higiénico, carteles, etc. |
 | **Sponsor** | Empresas a contactar para patrocinio. Una tarjeta por empresa (ej. APSL, Kaleidos, TravelPerk, Arrow). |
@@ -220,15 +220,15 @@ Cuando ya hay dos o tres venues serios, suele tocar decidir entre ellos. Estas s
 - **Distancia desde un punto de transporte público accesible** (aeropuerto, estación de tren). Eso afecta directamente al precio del PyBus.
 - **Régimen de comidas**: pensión completa con cocina propia del venue es lo que buscamos. La comida tiene que prepararse in situ, no servirnos pre-cocinada y recalentada. Si un venue solo ofrece esto último, se descarta.
 - **Espacios comunes para programar en paralelo**: tres espacios pequeños son mucho mejores que uno grande, porque permiten trabajar varios proyectos sin pisarse el ruido.
-- **Precio total y forma de pago**: lo habitual es un anticipo (~30%) al reservar y el resto cerca de la fecha del evento. La factura debe ir a nombre de la Asociación Python España.
+- **Precio total y forma de pago**: lo habitual es un anticipo (entre el 30 % y el 50 %) al reservar y el resto cerca de la fecha del evento. La factura debe ir a nombre de la Asociación Python España.
 
 ### Después de la decisión
 
 Una vez decidido el venue:
 
-- Se firma el **contrato** y se archiva en la tarjeta correspondiente del Trello (lista *Info*).
-- Se solicita el **pago del anticipo** a la Tesorería de Python España.
-- Se actualiza la tarjeta *Datos del venue* con web, dirección, teléfono fijo y móvil, nombre del contacto, mapa.
+- Se firma el **contrato** y se adjunta a la tarjeta *Datos y contrato del venue* del Trello (lista *Info*), junto con la proforma.
+- Se solicita el **pago del anticipo** a la Tesorería de Python España, y el justificante se adjunta a la misma tarjeta.
+- Se completa esa tarjeta con web, dirección, teléfono fijo y móvil, nombre del contacto, mapa, plazos de pago y fianza.
 - Se completan las fechas, el venue y el precio en `edition.toml` y se preparan los emails de la edición, siguiendo los pasos de [Cuando se confirmen las fechas de la edición](emails/README.md#cuando-se-confirmen-las-fechas-de-la-edición).
 - Cerca del evento, se le envían al venue las **restricciones alimentarias** recogidas en el formulario de inscripción.
 - Si hay alergias serias o casos especiales, se contacta directamente con el venue por email para confirmar que pueden gestionarlas.
@@ -249,14 +249,14 @@ Como los venues siempre están alejados de la ciudad, alquilamos un autocar priv
 - **2025** · ROSABUS, S.L. (Sevilla).
 - **2026** · ROSABUS, S.L. (Sevilla).
 
-El email tipo de solicitud de presupuesto está en las tarjetas de *Transporte* del Trello de cada edición. La factura siempre va a nombre de la Asociación Python España.
+Al pedir presupuesto se define también el horario de ida y vuelta, que luego va a `edition.toml` (`pybus_*`) para el formulario de inscripción y los emails del PyBus. Los presupuestos (en PDF) se adjuntan a la tarjeta *Presupuesto PyBus* del Trello, y los datos de las empresas van en *Datos del transporte*. La factura siempre va a nombre de la Asociación Python España.
 
 En la comunicación previa al evento siempre se ofrecen tres formas de llegar al venue: el PyBus, por medios propios o **compartiendo coche** con otras personas asistentes. El coche compartido no lo coordina la organización: lo organizan las propias personas asistentes en el grupo de Telegram de asistentes, y la organización solo lo menciona en los emails y en las FAQ de la web para que la gente sepa que puede hacerlo. Así se reduce la fricción para quien viene de zonas no cubiertas por el PyBus o no encaja en su horario, y se aprovechan mejor las plazas de quienes vienen en coche propio.
 
 ### Web, formularios y comunicaciones
 
 - **Web pública**: pycamp.es, código en GitHub. Cada edición se actualiza con fechas, venue, precio, código de conducta, FAQ y proyectos pasados.
-- **Formularios** en Google Forms para inscripción y becas. Hay formularios plantilla que solo cambian fechas y datos del venue de un año a otro; **no se cambia la redacción de los textos**.
+- **Formularios** en Google Forms para inscripción, becas, propuesta de proyectos y feedback. Cada año se copian a la carpeta de Drive de la edición. Sus textos están en el repositorio ([`docs/forms/`](forms/README.md)) y los datos de la edición (fechas, venue, PyBus) salen de `edition.toml`, así que de un año a otro solo cambian esos datos.
 - **Newsletter** en [Sender.net](https://www.sender.net/) para anuncios masivos de fecha, venue y apertura de entradas. Para emails individuales (responder dudas concretas), usamos directamente Gmail; Sender es más cómodo para comunicaciones a muchas personas.
   - **Cuenta**: `info@pycamp.es`. Los emails salen desde `newsletter@pycamp.es`. Las dos direcciones (y cualquier otra `@pycamp.es`) se reenvían al Gmail del PyCamp mediante el reenvío de email de Namecheap, donde está el DNS del dominio.
   - **Grupos**: *Newsletter* tiene a todas las personas suscritas; *Asistentes AAAA*, a quienes vinieron a cada edición. Al empezar la organización de cada edición hay que crear el grupo del año; el workflow *Pagados* añade a cada persona cuando paga su entrada. Se usa para los emails previos al evento (¿Qué llevo?, PyBus, etc.) y, en las ediciones siguientes, para la preventa de entradas.
@@ -291,7 +291,7 @@ Todas las facturas (venue, transporte, proyector, RollUp, supermercado, etc.) de
 
 - **Asociación Python España**
 - **CIF**: G86766821
-- **Dirección**: Calle La Botánica, 4, 1º — 28028, Madrid, España
+- **Dirección**: C/ Isaac Newton S/N, Edificio Naorte, local 11, Parc Bit — 07121, Islas Baleares, España
 - **Email**: contacto@es.python.org
 
 Cuenta bancaria para pagos en Triodos Bank: IBAN `ES18 1491 0001 2230 0008 5378`, BIC `TRIOESMMXXX`. Estos datos también están en la tarjeta *Datos Fiscales de Python España* en la lista *Info* del Trello, y se pueden consultar en la sección "Datos Adicionales" de [es.python.org/pages/hazte-socio.html](https://es.python.org/pages/hazte-socio.html).
