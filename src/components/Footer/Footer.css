@@ -6,7 +6,7 @@
 
 .footer-container {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 1fr auto;
   gap: var(--spacing-xl);
 }
 
@@ -26,29 +26,11 @@ div.footer-container {
   max-width: 19rem;
 }
 
-.footer-links h3,
 .footer-social h3 {
   font-size: var(--font-size-base);
   font-weight: 700;
   margin-bottom: var(--spacing-sm);
   font-family: "Nunito", sans-serif;
-}
-
-.footer-links ul {
-  list-style: none;
-}
-
-.footer-links li {
-  margin-bottom: var(--spacing-sm);
-}
-
-.footer-links a {
-  font-size: var(--font-size-sm);
-  transition: opacity 0.2s;
-}
-
-.footer-links a:hover {
-  opacity: 0.8;
 }
 
 .social-icons {
