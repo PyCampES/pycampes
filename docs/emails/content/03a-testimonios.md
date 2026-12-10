@@ -28,7 +28,7 @@ Cuando le preguntamos a quienes ya vinieron qué se llevaron del PyCamp, casi na
 
 En pocas palabras: un entorno autoorganizado en la naturaleza donde gente que programa se junta para aprender, compartir y conectar de verdad, sin presión ni estructura rígida.
 
-[[Inscribirme]](${registration_form_url})
+[[Inscribirme]](https://pycamp.es/event)
 
 Si ya te inscribiste y todavía no te llegó tu código para comprar la entrada, no te preocupes: lo estamos procesando y te escribiremos en breve.
 

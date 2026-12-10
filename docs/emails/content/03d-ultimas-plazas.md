@@ -25,7 +25,7 @@ Este es el último email que te mandamos sobre la inscripción: **quedan pocas p
 
 No lo dejes para el último momento:
 
-[[Inscribirme]](${registration_form_url})
+[[Inscribirme]](https://pycamp.es/event)
 
 Si ya te inscribiste y todavía no te llegó tu código para comprar la entrada, no te preocupes: lo estamos procesando y te escribiremos en breve.
 

@@ -23,8 +23,9 @@ price = "300 €"
 # deja "POR DEFINIR", ese email no la menciona.
 support_price = "350 €"
 
-# Formulario de Google para inscribirse en esta edición. Obligatorio para las
-# campañas de apertura de inscripción (02 y 03).
+# Formulario de Google para inscribirse en esta edición. Lo usan los
+# formularios (el de becas lo enlaza). Los emails no: su botón «Inscribirme»
+# lleva a https://pycamp.es/event, para que todo el mundo pase por la página.
 registration_form_url = "https://forms.gle/PMjYL9EnV8C2638V7"
 
 # Segmento de Sender con quienes están en la Newsletter y todavía no se

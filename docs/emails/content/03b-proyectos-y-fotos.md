@@ -33,7 +33,7 @@ Y entre proyecto y proyecto: juegos de mesa y de rol, deportes, malabares, sobre
 
 Todavía quedan plazas para el **PyCamp ${year}** (**${dates}**, en **${venue}**):
 
-[[Inscribirme]](${registration_form_url})
+[[Inscribirme]](https://pycamp.es/event)
 
 Si ya te inscribiste y todavía no te llegó tu código para comprar la entrada, no te preocupes: lo estamos procesando y te escribiremos en breve.
 

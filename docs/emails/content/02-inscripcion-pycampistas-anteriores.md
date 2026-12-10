@@ -23,7 +23,7 @@ Por haber formado parte del PyCamp en ediciones anteriores, queríamos contarte 
 
 En unos días haremos el anuncio público y hay **${max_attendees} plazas**, así que si quieres venir, no lo dejes para más adelante:
 
-[[Inscribirme]](${registration_form_url})
+[[Inscribirme]](https://pycamp.es/event)
 
 **¿Cómo funciona?**
 

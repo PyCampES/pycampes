@@ -41,7 +41,7 @@ Tenemos **becas** para que nadie se quede fuera por motivos económicos:
 
 Y si ya lo tienes claro:
 
-[[Inscribirme]](${registration_form_url})
+[[Inscribirme]](https://pycamp.es/event)
 
 Si ya te inscribiste y todavía no te llegó tu código para comprar la entrada, no te preocupes: lo estamos procesando y te escribiremos en breve.
 

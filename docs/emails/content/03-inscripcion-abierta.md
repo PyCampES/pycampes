@@ -23,7 +23,7 @@ Ya está abierta la inscripción para la **${edition} edición del PyCamp Españ
 
 Hay **${max_attendees} plazas** y suelen volar, así que no te lo pienses demasiado:
 
-[[Inscribirme]](${registration_form_url})
+[[Inscribirme]](https://pycamp.es/event)
 
 **¿Cómo funciona?**
 
