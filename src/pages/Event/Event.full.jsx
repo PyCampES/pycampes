@@ -453,16 +453,11 @@ function Event() {
             </>
           }
           primaryButton={
-            registrationForm && {
-              text: "Reservar mi plaza",
-              href: registrationForm,
-            }
+            registrationForm
+              ? { text: "Reservar mi plaza", href: registrationForm }
+              : { text: "Preguntas Frecuentes", to: "/faqs" }
           }
           secondaryButton={{
-            text: "Preguntas Frecuentes",
-            to: "/faqs",
-          }}
-          tertiaryButton={{
             text: "Ver eventos pasados",
             to: "/previous-editions",
           }}

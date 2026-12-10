@@ -6,15 +6,8 @@ function CTA({
   description,
   primaryButton,
   secondaryButton,
-  tertiaryButton,
   background = "green",
 }) {
-  const buttons = [
-    [primaryButton, "primary"],
-    [secondaryButton, "secondary"],
-    [tertiaryButton, "secondary"],
-  ].filter(([button]) => button);
-
   return (
     <section className={`cta-section cta-${background}`}>
       <div className="container cta-container">
@@ -23,16 +16,25 @@ function CTA({
         {description && <p className="cta-description">{description}</p>}
 
         <div className="cta-buttons">
-          {buttons.map(([button, defaultVariant]) => (
+          {primaryButton && (
             <Button
-              key={button.text}
-              variant={button.variant || defaultVariant}
-              to={button.to}
-              href={button.href}
+              variant={primaryButton.variant || "primary"}
+              to={primaryButton.to}
+              href={primaryButton.href}
             >
-              {button.text}
+              {primaryButton.text}
             </Button>
-          ))}
+          )}
+
+          {secondaryButton && (
+            <Button
+              variant={secondaryButton.variant || "secondary"}
+              to={secondaryButton.to}
+              href={secondaryButton.href}
+            >
+              {secondaryButton.text}
+            </Button>
+          )}
         </div>
       </div>
     </section>

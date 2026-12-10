@@ -1,6 +1,7 @@
 import Navbar from "../../components/Navbar/Navbar";
 import Button from "../../components/Button/Button";
 import Footer from "../../components/Footer/Footer";
+import CTA from "../../components/CTA/CTA";
 import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
 import {
   logoPycampGrey,
@@ -153,6 +154,26 @@ function Home() {
             ))}
           </div>
         </section>
+
+        <CTA
+          title="¿Te apuntas al próximo PyCamp?"
+          description={
+            <>
+              Descubre las fechas, el lugar y todo lo que incluye la próxima
+              edición.
+              <br />
+              Si tienes dudas, las respondemos en las preguntas frecuentes.
+            </>
+          }
+          primaryButton={{
+            text: "Ver próximo PyCamp",
+            to: "/event",
+          }}
+          secondaryButton={{
+            text: "Preguntas Frecuentes",
+            to: "/faqs",
+          }}
+        />
       </main>
 
       <Footer />
