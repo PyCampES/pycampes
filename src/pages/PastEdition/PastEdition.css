@@ -195,31 +195,6 @@
 }
 
 /* Closing block: points to the edition being organized now. */
-.past-edition-next {
-  background: var(--brand-green-medium);
-  color: var(--text-inverse);
-  padding: var(--spacing-xl) 0;
-  text-align: center;
-}
-
-.past-edition-next .past-edition-heading {
-  color: var(--text-inverse);
-  margin-bottom: var(--spacing-sm);
-}
-
-.past-edition-next p {
-  max-width: 40rem;
-  margin: 0 auto var(--spacing-lg);
-  line-height: 1.6;
-}
-
-.past-edition-next-buttons {
-  display: flex;
-  gap: var(--spacing-md);
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
 @media (max-width: 64em) {
   .past-edition-intro-grid {
     grid-template-columns: 1fr;
@@ -256,12 +231,6 @@
 
   .past-edition-timeline a {
     padding: 0.25rem 0.75rem;
-  }
-
-  .past-edition-next-buttons {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-sm);
   }
 }
 
