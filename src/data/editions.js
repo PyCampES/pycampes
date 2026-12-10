@@ -26,6 +26,7 @@ function photos(year, list) {
 // each edition's own page (/previous-editions/<year>).
 // - cover: the photo on the list card and the edition's page.
 // - album: the full Google Photos album.
+// - venueUrl: the venue's official website.
 // - photos: the best photos of the edition, for its page (see photos()).
 export const editions = [
   {
@@ -33,6 +34,7 @@ export const editions = [
     cover: photo2026,
     album: "https://photos.app.goo.gl/k8NAepAScdPj4q2h9",
     venue: "Encinar de Escardiel",
+    venueUrl: "https://www.encinardeescardiel.com/",
     location: "Castilblanco de los Arroyos, Sevilla",
     date: "30 de abril al 3 de mayo",
     photos: photos("2026", [
@@ -67,6 +69,7 @@ export const editions = [
     cover: photo2025,
     album: "https://photos.app.goo.gl/Lw2M76V2bzYMZoFt6",
     venue: "Encinares de Escardiel",
+    venueUrl: "https://www.encinardeescardiel.com/",
     location: "Castilblanco de los Arroyos, Sevilla",
     date: "1 al 4 de mayo",
     photos: photos("2025", [
@@ -98,6 +101,7 @@ export const editions = [
     cover: photo2024,
     album: "https://photos.app.goo.gl/gPYLUEzDAokZ4PrQA",
     venue: "Casa de Colonias Aiguaviva",
+    venueUrl: "https://www.casadecoloniesaiguaviva.net/",
     location: "Guixers, Lleida",
     date: "29 de marzo al 1 de abril",
     photos: photos("2024", [
@@ -134,6 +138,7 @@ export const editions = [
     cover: photo2023,
     album: "https://photos.app.goo.gl/zmtyihL3B3KaBtpF9",
     venue: "El Bosc de la Massana",
+    venueUrl: "https://lamassana.cat/",
     location: "Vilablareix, Girona",
     date: "7 al 10 de abril",
     photos: photos("2023", [
@@ -174,6 +179,7 @@ export const editions = [
     cover: photo2022,
     album: "https://photos.app.goo.gl/GSeufqbsjHvXLJxZA",
     venue: "El Bosc de la Massana",
+    venueUrl: "https://lamassana.cat/",
     location: "Vilablareix, Girona",
     date: "15 al 18 de abril",
     photos: photos("2022", [

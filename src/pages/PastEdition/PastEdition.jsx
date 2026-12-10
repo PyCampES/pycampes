@@ -73,7 +73,16 @@ function PastEdition({ year }) {
                 </li>
                 <li>
                   <img src={iconMapPin} alt="" />
-                  {edition.venue}, {edition.location}
+                  <span>
+                    <a
+                      href={edition.venueUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {edition.venue}
+                    </a>
+                    , {edition.location}
+                  </span>
                 </li>
               </ul>
               <Button variant="primary" href={edition.album}>

@@ -74,6 +74,15 @@
   gap: var(--spacing-xs);
 }
 
+.past-edition-meta a {
+  color: var(--brand-green-medium);
+  font-weight: 600;
+}
+
+.past-edition-meta a:hover {
+  color: var(--brand-green-dark);
+}
+
 .past-edition-meta img {
   width: 1.25rem;
   height: 1.25rem;
