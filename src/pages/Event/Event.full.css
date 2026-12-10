@@ -45,6 +45,16 @@
   margin: 0 auto var(--spacing-xl);
 }
 
+/* Before registration opens, the intro ends with a subtitle and the newsletter
+   form follows it: keep them together instead of adding up three gaps. */
+.event-intro-container > .event-subtitle:last-child {
+  margin-bottom: 0;
+}
+
+.event-intro + .newsletter {
+  padding-top: 0;
+}
+
 .event-info-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
