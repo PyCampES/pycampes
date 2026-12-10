@@ -91,7 +91,8 @@ function PastEdition({ year }) {
               </Button>
             </div>
 
-            {/* The group photo in front, the first photo of the list behind */}
+            {/* The group photo in front, the first photo of the list behind.
+                That one is left out of the wall, so no photo shows twice. */}
             <div className="past-edition-stack">
               <img src={photos[0].thumb} alt="" className="stack-back" />
               <img
@@ -110,7 +111,7 @@ function PastEdition({ year }) {
             <h2 className="past-edition-heading">
               Momentos del PyCamp {edition.year}
             </h2>
-            <PhotoGallery photos={photos} layout="masonry" />
+            <PhotoGallery photos={photos.slice(1)} layout="masonry" />
           </div>
         </section>
 

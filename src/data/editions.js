@@ -30,8 +30,14 @@ function photos(year, list) {
 // - projects: the projects worked on, from the repositories of the PyCampES
 //   GitHub organization created during the edition, 5 at most. description is
 //   optional.
-// - photos: the best photos of the edition, for its page (see photos()).
-export const editions = [
+// - photos: the best photos of the edition, for its page (see photos()). The
+//   first one goes in the intro, behind the cover, and the rest in the wall.
+// - board: the photo of the project board, only for the projects section. It
+//   is the one captioned "El tablero de proyectos" in photos, taken out of
+//   them so it is not shown twice.
+const BOARD = "El tablero de proyectos";
+
+const list = [
   {
     year: "2026",
     cover: photo2026,
@@ -125,7 +131,10 @@ export const editions = [
       },
     ],
     photos: photos("2025", [
-      ["Foto de grupo", "Foto de grupo con las manos en alto"],
+      [
+        "Presentación de proyectos",
+        "Una persona presenta su proyecto frente a la sala",
+      ],
       [
         "Programando al aire libre",
         "Participantes con portátiles en mesas bajo los árboles",
@@ -340,3 +349,9 @@ export const editions = [
     ]),
   },
 ];
+
+export const editions = list.map((edition) => ({
+  ...edition,
+  photos: edition.photos.filter((photo) => photo.caption !== BOARD),
+  board: edition.photos.find((photo) => photo.caption === BOARD),
+}));

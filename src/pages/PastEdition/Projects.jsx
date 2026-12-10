@@ -1,15 +1,12 @@
 import { iconExternalLink } from "../../assets";
 
 // The projects worked on during the edition: the photo of that year's project
-// board next to a numbered list with links to GitHub. The board photo is the
-// one captioned "El tablero de proyectos" in the edition's photos.
+// board (edition.board) next to a numbered list with links to GitHub.
 function Projects({ edition }) {
   if (!edition.projects?.length) {
     return null;
   }
-  const board = edition.photos.find(
-    (photo) => photo.caption === "El tablero de proyectos"
-  );
+  const { board } = edition;
 
   return (
     <section className="past-edition-projects">
