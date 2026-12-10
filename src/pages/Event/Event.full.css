@@ -17,7 +17,7 @@
     rgba(250, 248, 245, 1) 46%,
     rgba(246, 244, 238, 1) 100%
   );
-  padding: var(--spacing-xl) var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-md);
 }
 
 .event-intro-container {
@@ -42,7 +42,7 @@
   font-size: var(--font-size-lg);
   line-height: 1.5;
   max-width: 48rem;
-  margin: 0 auto var(--spacing-xl);
+  margin: 0 auto var(--spacing-lg);
 }
 
 /* Before registration opens, the intro ends with a subtitle and the newsletter
@@ -59,14 +59,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
   gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
 }
 
 .info-card {
   background: var(--surface-subtle);
   border: 1px solid var(--surface-muted);
   border-radius: var(--radius-md);
-  padding: var(--spacing-lg);
+  padding: var(--spacing-md);
   box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   text-align: left;
 }

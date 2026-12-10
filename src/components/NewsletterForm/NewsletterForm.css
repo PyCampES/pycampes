@@ -7,18 +7,28 @@
   padding: var(--spacing-xl) var(--spacing-md);
 }
 
+/* Text on one side, the form on the other. Sender's form is an iframe of
+   fixed width (424px) with the field above the button, so it gets its own
+   column. On narrow screens everything stacks. */
 .newsletter-container {
-  max-width: 40rem;
+  max-width: 60rem;
   margin: 0 auto;
-  padding: var(--spacing-md) var(--spacing-lg);
+  padding: var(--spacing-md);
   text-align: center;
   background: var(--surface-subtle);
   border: 2px solid var(--surface-muted);
   border-radius: var(--radius-md);
+  box-shadow: 0 1px 20px rgba(238, 231, 221, 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.newsletter-text,
+.newsletter-action {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 1);
 }
 
 .newsletter-icon {
@@ -29,8 +39,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto var(--spacing-md);
-  color: var(--accent-campfire);
+  margin: 0 auto;
 }
 
 .newsletter-icon img {
@@ -41,38 +50,59 @@
 
 .newsletter-title {
   font-size: var(--font-size-3xl);
-  margin-bottom: var(--spacing-sm);
+  margin: 0;
   text-wrap: balance;
 }
 
 .newsletter-description {
   color: var(--text-secondary);
   font-size: var(--font-size-base);
-  margin-bottom: var(--spacing-sm);
   line-height: 1.8;
+  margin: 0;
   text-wrap: balance;
+}
+
+.newsletter-action {
+  align-items: center;
 }
 
 .newsletter-form {
   width: 100%;
-  max-width: 53rem;
+  max-width: 424px;
   margin: 0 auto;
 }
 
 .newsletter-legal {
-  margin-top: var(--spacing-xs);
-  font-size: var(--font-size-sm);
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
-@media (max-width: 64em) {
+@media (min-width: 56em) {
   .newsletter-container {
-    padding: var(--spacing-md) var(--spacing-md);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28rem;
+    gap: var(--spacing-lg);
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: left;
   }
-}
 
-@media (max-width: 48em) {
-  .newsletter-container {
-    padding: var(--spacing-sm) var(--spacing-sm);
+  .newsletter-icon {
+    margin: 0;
+  }
+
+  .newsletter-title,
+  .newsletter-description {
+    text-wrap: pretty;
+  }
+
+  .newsletter-action {
+    align-items: stretch;
+  }
+
+  .newsletter-form {
+    margin: 0;
   }
 }

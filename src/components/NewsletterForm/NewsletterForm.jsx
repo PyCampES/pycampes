@@ -67,23 +67,27 @@ function NewsletterForm({
   return (
     <section className="newsletter">
       <div className="newsletter-container">
-        <div className="newsletter-icon">
-          <img src={iconMail} alt="" />
+        <div className="newsletter-text">
+          <div className="newsletter-icon">
+            <img src={iconMail} alt="" />
+          </div>
+
+          <h2 className="newsletter-title">{title}</h2>
+          <p className="newsletter-description">{description}</p>
         </div>
 
-        <h2 className="newsletter-title">{title}</h2>
-        <p className="newsletter-description">{description}</p>
+        <div className="newsletter-action">
+          <div
+            className="sender-form-field newsletter-form"
+            data-sender-form-id={SENDER_FORM_EMBED_HASH}
+          />
 
-        <div
-          className="sender-form-field newsletter-form"
-          data-sender-form-id={SENDER_FORM_EMBED_HASH}
-        />
-
-        <p className="newsletter-legal">
-          Al suscribirte aceptas recibir emails informativos sobre el PyCamp.
-          Utilizamos Sender como plataforma de email marketing y puedes darte de
-          baja en cualquier momento desde el pie de nuestros emails.
-        </p>
+          <p className="newsletter-legal">
+            Al suscribirte aceptas recibir emails informativos sobre el PyCamp.
+            Utilizamos Sender como plataforma de email marketing y puedes darte
+            de baja en cualquier momento desde el pie de nuestros emails.
+          </p>
+        </div>
       </div>
     </section>
   );
