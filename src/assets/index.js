@@ -59,7 +59,13 @@ export { default as venueSeaView } from "./images/venue/can-masriera-vista-mar.w
 export { default as venueSeaViewSmall } from "./images/venue/can-masriera-vista-mar-small.webp";
 export { default as venuePines } from "./images/venue/can-masriera-pinos.webp";
 export { default as venuePinesSmall } from "./images/venue/can-masriera-pinos-small.webp";
-export { default as venueFacade } from "./images/venue/can-masriera-fachada.webp";
-export { default as venueFacadeSmall } from "./images/venue/can-masriera-fachada-small.webp";
+export { default as venuePoolTower } from "./images/venue/can-masriera-piscina-torre.webp";
+export { default as venuePoolTowerSmall } from "./images/venue/can-masriera-piscina-torre-small.webp";
 export { default as venueLounge } from "./images/venue/can-masriera-sala.webp";
 export { default as venueLoungeSmall } from "./images/venue/can-masriera-sala-small.webp";
+// Only in the lightbox, no small version
+export { default as venueFacade } from "./images/venue/can-masriera-fachada.webp";
+export { default as venuePoolPergola } from "./images/venue/can-masriera-piscina-pergola.webp";
+export { default as venuePinesTower } from "./images/venue/can-masriera-pinos-torre.webp";
+export { default as venueClearing } from "./images/venue/can-masriera-explanada.webp";
+export { default as venueLivingRoom } from "./images/venue/can-masriera-sala-estar.webp";

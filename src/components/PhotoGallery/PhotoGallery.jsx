@@ -7,7 +7,12 @@ import "./PhotoGallery.css";
 // - thumb (optional): a smaller version for the mosaic. Defaults to src.
 // - focus (optional): the part of the photo kept when the mosaic crops it, as
 //   in CSS object-position.
-function PhotoGallery({ photos }) {
+// visible (optional): how many photos the mosaic shows. The rest are only in
+// the lightbox, and the last tile of the mosaic says "+N fotos" (it opens like
+// any other tile, at its own photo).
+function PhotoGallery({ photos, visible = photos.length }) {
+  const hidden = photos.length - visible;
+
   const dialogRef = useRef(null);
   const [current, setCurrent] = useState(null);
 
@@ -39,24 +44,34 @@ function PhotoGallery({ photos }) {
 
   return (
     <>
-      <div className="photo-gallery">
-        {photos.map((item, index) => (
-          <figure key={index} className="photo-gallery-item">
-            <button
-              type="button"
-              onClick={() => open(index)}
-              aria-label={`Ampliar foto: ${item.caption}`}
-            >
-              <img
-                src={item.thumb ?? item.src}
-                alt={item.alt}
-                loading="lazy"
-                style={item.focus && { objectPosition: item.focus }}
-              />
-            </button>
-            <figcaption>{item.caption}</figcaption>
-          </figure>
-        ))}
+      <div className="photo-mosaic">
+        {photos.slice(0, visible).map((item, index) => {
+          const isMore = hidden > 0 && index === visible - 1;
+          return (
+            <figure key={index} className="photo-mosaic-item">
+              <button
+                type="button"
+                onClick={() => open(index)}
+                aria-label={
+                  isMore
+                    ? `Ver ${hidden} fotos más`
+                    : `Ampliar foto: ${item.caption}`
+                }
+              >
+                <img
+                  src={item.thumb ?? item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  style={item.focus && { objectPosition: item.focus }}
+                />
+                {isMore && (
+                  <span className="photo-mosaic-more">+{hidden} fotos</span>
+                )}
+              </button>
+              {!isMore && <figcaption>{item.caption}</figcaption>}
+            </figure>
+          );
+        })}
       </div>
 
       <dialog

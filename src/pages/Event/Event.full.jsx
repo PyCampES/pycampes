@@ -25,9 +25,14 @@ import {
   venuePines,
   venuePinesSmall,
   venueFacade,
-  venueFacadeSmall,
   venueLounge,
   venueLoungeSmall,
+  venuePoolTower,
+  venuePoolTowerSmall,
+  venuePoolPergola,
+  venuePinesTower,
+  venueClearing,
+  venueLivingRoom,
 } from "../../assets";
 
 import "./Event.full.css";
@@ -108,8 +113,9 @@ function Event() {
     },
   ];
 
-  // Venue photos (see PhotoGallery): the first one is shown large. Change
-  // them together with venue when the edition moves to another place.
+  // Venue photos (see PhotoGallery): the first one is shown large and only
+  // the first 5 are in the mosaic. Change them together with venue when the
+  // edition moves to another place.
   const venuePhotos = [
     {
       src: venueAerial,
@@ -132,16 +138,42 @@ function Event() {
       focus: "right center",
     },
     {
-      src: venueFacade,
-      thumb: venueFacadeSmall,
-      alt: "Fachada de piedra de la masía con su puerta de madera",
-      caption: "La masía",
+      src: venuePoolTower,
+      thumb: venuePoolTowerSmall,
+      alt: "Piscina con pérgola y la torre de la masía al fondo",
+      caption: "Piscina",
     },
     {
       src: venueLounge,
       thumb: venueLoungeSmall,
       alt: "Sala con chimenea y mesas redondas",
       caption: "Salas comunes",
+    },
+    // From here on, only in the lightbox (see visible below)
+    {
+      src: venuePinesTower,
+      alt: "Pinos y un banco con la torre de la masía al fondo",
+      caption: "Entre pinos",
+    },
+    {
+      src: venueClearing,
+      alt: "Explanada a la sombra de los pinos",
+      caption: "Sombra de pinos",
+    },
+    {
+      src: venueFacade,
+      alt: "Fachada de piedra de la masía con su puerta de madera",
+      caption: "La masía",
+    },
+    {
+      src: venuePoolPergola,
+      alt: "Pérgola de madera reflejada en el agua de la piscina",
+      caption: "Piscina",
+    },
+    {
+      src: venueLivingRoom,
+      alt: "Sala de estar con sofás, mesa baja y televisión",
+      caption: "Sala de estar",
     },
   ];
 
@@ -243,7 +275,7 @@ function Event() {
               programar a gusto y desconectar entre sesión y sesión.
             </p>
 
-            <PhotoGallery photos={venuePhotos} />
+            <PhotoGallery photos={venuePhotos} visible={5} />
           </div>
         </section>
 
