@@ -136,7 +136,7 @@ function PreviousEditions() {
 
         <CTA
           title="¿Te apuntas a la próxima?"
-          description="Todo esto pasó en ediciones anteriores. La próxima ya tiene fecha y lugar."
+          description="Todo esto pasó en ediciones anteriores. Descubre cómo será la próxima y apúntate."
           primaryButton={{ text: "Ver próximo PyCamp", to: "/event" }}
           secondaryButton={{ text: "Preguntas frecuentes", to: "/faqs" }}
         />
