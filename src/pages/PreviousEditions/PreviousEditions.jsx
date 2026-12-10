@@ -1,5 +1,6 @@
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
+import CTA from "../../components/CTA/CTA";
 import {
   iconCamera,
   iconExternalLink,
@@ -132,6 +133,13 @@ function PreviousEditions() {
             </div>
           </div>
         </section>
+
+        <CTA
+          title="¿Te apuntas a la próxima?"
+          description="Todo esto pasó en ediciones anteriores. Descubre cómo será la próxima y apúntate."
+          primaryButton={{ text: "Ver próximo PyCamp", to: "/event" }}
+          secondaryButton={{ text: "Preguntas frecuentes", to: "/faqs" }}
+        />
       </main>
 
       <Footer />

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import Button from "../../components/Button/Button";
+import CTA from "../../components/CTA/CTA";
 import PhotoGallery from "../../components/PhotoGallery/PhotoGallery";
 import { iconCalendar, iconMapPin, iconArrowRight } from "../../assets";
 import { editions } from "../../data/editions";
@@ -119,23 +120,15 @@ function PastEdition({ year }) {
 
         <Timeline edition={edition} label="Ediciones (final de la página)" />
 
-        <section className="past-edition-next">
-          <div className="container">
-            <h2 className="past-edition-heading">¿Te lo perdiste?</h2>
-            <p>
-              El próximo PyCamp ya está en marcha. Mira las fechas, el lugar y
-              cómo apuntarte.
-            </p>
-            <div className="past-edition-next-buttons">
-              <Button variant="primary" to="/event">
-                Ver la próxima edición
-              </Button>
-              <Button variant="secondary" to="/previous-editions">
-                Todas las ediciones
-              </Button>
-            </div>
-          </div>
-        </section>
+        <CTA
+          title="¿Te lo perdiste?"
+          description="Mira cómo será la próxima edición y cómo apuntarte."
+          primaryButton={{ text: "Ver la próxima edición", to: "/event" }}
+          secondaryButton={{
+            text: "Todas las ediciones",
+            to: "/previous-editions",
+          }}
+        />
       </main>
 
       <Footer />
