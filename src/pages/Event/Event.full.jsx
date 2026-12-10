@@ -179,7 +179,12 @@ function Event() {
           </div>
         </section>
 
-        {!registrationForm && <NewsletterForm />}
+        {!registrationForm && (
+          <NewsletterForm
+            title="Te avisamos cuando abra la inscripción"
+            description="Deja tu email y te escribimos el día que abramos la inscripción. Después, de vez en cuando, te contamos las novedades del PyCamp."
+          />
+        )}
 
         {/* Ticket Section */}
         <section className="ticket-section">

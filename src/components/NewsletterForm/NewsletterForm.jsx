@@ -32,7 +32,22 @@ function loadSender() {
   window.sender(SENDER_ACCOUNT_ID);
 }
 
-function NewsletterForm() {
+const DEFAULT_TITLE = "Únete a nuestra comunidad";
+const DEFAULT_DESCRIPTION = (
+  <>
+    Suscríbete a nuestra newsletter para recibir noticias sobre el próximo
+    PyCamp,
+    <br />
+    ¡te avisaremos cuando salgan las próximas entradas!
+  </>
+);
+
+// `title` and `description` let a page adapt the text to its context (e.g. the
+// event page before registration opens). The form itself comes from Sender.
+function NewsletterForm({
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+}) {
   useEffect(() => {
     loadSender();
 
@@ -56,13 +71,8 @@ function NewsletterForm() {
           <img src={iconMail} alt="" />
         </div>
 
-        <h2 className="newsletter-title">Únete a nuestra comunidad</h2>
-        <p className="newsletter-description">
-          Suscríbete a nuestra newsletter para recibir noticias sobre el próximo
-          PyCamp,
-          <br />
-          ¡te avisaremos cuando salgan las próximas entradas!
-        </p>
+        <h2 className="newsletter-title">{title}</h2>
+        <p className="newsletter-description">{description}</p>
 
         <div
           className="sender-form-field newsletter-form"
