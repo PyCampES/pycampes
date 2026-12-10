@@ -8,7 +8,7 @@
 }
 
 .newsletter-container {
-  max-width: 53rem;
+  max-width: 40rem;
   margin: 0 auto;
   padding: var(--spacing-md) var(--spacing-lg);
   text-align: center;
@@ -42,6 +42,7 @@
 .newsletter-title {
   font-size: var(--font-size-3xl);
   margin-bottom: var(--spacing-sm);
+  text-wrap: balance;
 }
 
 .newsletter-description {
@@ -49,6 +50,7 @@
   font-size: var(--font-size-base);
   margin-bottom: var(--spacing-sm);
   line-height: 1.8;
+  text-wrap: balance;
 }
 
 .newsletter-form {
