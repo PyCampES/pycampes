@@ -45,4 +45,22 @@
   --radius-sm: 0.5rem; /* 8px */
   --radius-md: 1rem; /* 16px */
   --radius-lg: 1.5rem; /* 24px */
+
+  /* How far the green fades down from the top of each page's first section.
+     A fixed length (not a %) so every page matches the homepage, however
+     tall its first section is. */
+  --hero-fade: 15.5rem; /* 248px */
+}
+
+/* Single column: the homepage hero is taller, so its fade is longer. */
+@media (max-width: 64em) {
+  :root {
+    --hero-fade: 28rem; /* 448px */
+  }
+}
+
+@media (max-width: 48em) {
+  :root {
+    --hero-fade: 23.75rem; /* 380px */
+  }
 }

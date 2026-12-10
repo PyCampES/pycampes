@@ -13,11 +13,12 @@
   flex: 1;
   display: flex;
   align-items: center;
+  /* Same green fade as the homepage: fixed length, see --hero-fade. */
   background: linear-gradient(
     180deg,
-    rgba(232, 243, 226, 1) 0%,
-    rgba(250, 248, 245, 1) 46%,
-    rgba(246, 244, 238, 1) 100%
+    var(--accent-forest) 0,
+    var(--surface-background) var(--hero-fade),
+    var(--surface-back2) 100%
   );
   padding-top: var(--spacing-xl);
   padding-bottom: var(--spacing-xl);

@@ -11,10 +11,12 @@
 
 /* Intro: text on the left, two stacked photos on the right. */
 .past-edition-intro {
+  /* Same green fade as the homepage: fixed length, see --hero-fade. */
   background: linear-gradient(
     180deg,
-    rgba(232, 243, 226, 1) 0%,
-    rgba(250, 248, 245, 1) 60%
+    var(--accent-forest) 0,
+    var(--surface-background) var(--hero-fade),
+    var(--surface-background) 100%
   );
   padding: var(--spacing-xl) 0;
 }
