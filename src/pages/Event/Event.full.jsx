@@ -16,7 +16,6 @@ import {
   iconWifi,
   iconTrees,
   iconPuzzle,
-  iconClock,
   iconBulb,
   iconCheckCircleOrange,
   venueAerial,
@@ -34,6 +33,11 @@ import {
   venuePinesTower,
   venueClearing,
   venueLivingRoom,
+  editionPhotoFiles,
+  photoBreakfast2024,
+  photoLunch2024,
+  photoAfternoonHack2023,
+  photoBoardGames2022,
 } from "../../assets";
 
 import "./Event.full.css";
@@ -197,27 +201,46 @@ function Event() {
     },
   ];
 
-  const roadmapDays = [
+  // "Un día en el PyCamp": the schedule of a typical day (as in the FAQs),
+  // each part with a photo from a past edition.
+  const daySchedule = [
     {
-      day: "Día 1",
-      title: "Bienvenida y puesta en marcha",
-      description:
-        "Check-in, presentaciones, formación de equipos de proyecto y desarrollo de ideas.",
-      icon: iconClock,
+      time: "08:00",
+      title: "Desayuno",
+      description: "Cada quien a su ritmo, café en mano.",
+      photo: photoBreakfast2024,
+      alt: "Pan, fruta y yogures en la mesa del desayuno",
     },
     {
-      day: "Día 2-3",
-      title: "Desarrollo intensivo y actividades",
+      time: "10:00",
+      title: "Hack de mañana",
       description:
-        "Trabajo en proyectos, sesiones de pair programming, talleres técnicos, charlas, juegos...",
-      icon: iconClock,
+        "Cada proyecto tiene su slot en el tablero. Te sumas al que quieras.",
+      photo: editionPhotoFiles["./images/editions/2026/08.webp"],
+      alt: "Un grupo alrededor de un portátil",
     },
     {
-      day: "Día 4",
-      title: "Demo day y cierre",
+      time: "13:00",
+      title: "Comida",
       description:
-        "Último empujón a los proyectos, presentaciones, retrospectiva y despedida.",
-      icon: iconClock,
+        "Todos en la misma mesa. Ideal para conocer a quien aún no conoces.",
+      photo: photoLunch2024,
+      alt: "Participantes sonriendo en una mesa larga del comedor",
+    },
+    {
+      time: "14:30",
+      title: "Hack de tarde",
+      description: "Bloques largos, con merienda y algún paseo por el bosque.",
+      photo: photoAfternoonHack2023,
+      alt: "Participantes programando en una mesa al aire libre",
+    },
+    {
+      time: "21:00",
+      title: "Cena y noche",
+      description:
+        "Juegos de mesa, karaoke de charlas, sobremesas y hack nocturno para quien tenga energía.",
+      photo: photoBoardGames2022,
+      alt: "Una partida de un juego de mesa con fichas sobre la mesa",
     },
   ];
 
@@ -353,63 +376,82 @@ function Event() {
               ))}
             </div>
 
-            {price && (
-              <div className="price-card">
-                <p className="price-label">Precio por persona</p>
-                <p className="price-amount">
-                  {priceAmount}
-                  <span className="price-currency">{priceCurrency}</span>
+            <div className="booking">
+              {price && (
+                <div className="price-card">
+                  <p className="price-label">Precio por persona</p>
+                  <p className="price-amount">
+                    {priceAmount}
+                    <span className="price-currency">{priceCurrency}</span>
+                  </p>
+                  <p className="price-badge">
+                    Plazas limitadas a {maxAttendees} personas
+                  </p>
+                  <p className="price-note">
+                    Evento sin ánimo de lucro: el precio cubre solo lo que
+                    cuesta organizarlo
+                  </p>
+                  {registrationForm && (
+                    <Button variant="primary" href={registrationForm}>
+                      ¡Reservar ya mi entrada!
+                    </Button>
+                  )}
+                </div>
+              )}
+              <div className="booking-steps">
+                <h3>Cómo se reserva</h3>
+                <ol>
+                  <li>
+                    <strong>Rellenas el formulario</strong> de inscripción
+                    (datos, alergias…).
+                  </li>
+                  <li>
+                    <strong>Te enviamos un código por email</strong> para
+                    comprar la entrada.
+                  </li>
+                  <li>
+                    <strong>Compras la entrada</strong> con ese código. Puedes
+                    solicitar factura si la necesitas.
+                  </li>
+                  <li>
+                    <strong>Antes del evento</strong> te escribimos con el
+                    horario del PyBus y qué llevar.
+                  </li>
+                </ol>
+                <p className="booking-help">
+                  ¿Alguna duda antes de reservar? Mira las{" "}
+                  <Link to="/faqs">preguntas frecuentes</Link>.
                 </p>
-                <p className="price-badge">Plazas limitadas a {maxAttendees} personas</p>
-                <p className="price-note">
-                  Evento sin ánimo de lucro: el precio cubre solo lo que cuesta
-                  organizarlo
-                </p>
-                {registrationForm && (
-                  <Button variant="primary" href={registrationForm}>
-                    ¡Reservar ya mi entrada!
-                  </Button>
-                )}
               </div>
-            )}
+            </div>
           </div>
         </section>
 
         {/* Roadmap Section */}
         <section className="roadmap-section">
           <div className="container roadmap-container">
-            <h2 className="section-title">¿Cómo funciona?</h2>
+            <h2 className="section-title">Un día en el PyCamp</h2>
             <p className="section-subtitle">
-              Un formato exitoso que hemos ido perfeccionando durante las
-              últimas 4 ediciones y que maximiza el aprendizaje, la colaboración
-              y la diversión.
+              Llegamos el primer día por la mañana y nos vamos el último por la
+              tarde. Los días son más o menos así, y nada es obligatorio: cada
+              quien elige cuándo programar y cuándo descansar.
             </p>
-
-            <div className="roadmap-timeline">
-              {roadmapDays.map((day, index) => (
-                <div key={index} className="timeline-item">
-                  <div className="timeline-marker">
-                    <div className="timeline-circle"></div>
-                    <img src={day.icon} alt="" className="timeline-icon" />
-                    {index < roadmapDays.length - 1 && (
-                      <div className="timeline-line"></div>
-                    )}
-                  </div>
-                  <div className="timeline-card">
-                    <span className="timeline-day">{day.day}</span>
-                    <h3>{day.title}</h3>
-                    <p>{day.description}</p>
-                  </div>
+            <div className="day-schedule">
+              {daySchedule.map((part) => (
+                <div key={part.time} className="day-part">
+                  <img src={part.photo} alt={part.alt} loading="lazy" />
+                  <span className="day-part-time">{part.time}</span>
+                  <h3>{part.title}</h3>
+                  <p>{part.description}</p>
                 </div>
               ))}
             </div>
-
             <p className="roadmap-footer">
-              ¿Tienes más preguntas?{" "}
+              El primer día presentamos los proyectos y armamos el tablero; el
+              último, cada equipo enseña lo que hizo.{" "}
               <Link to="/faqs" className="roadmap-link">
-                haz click aquí
-              </Link>{" "}
-              para saber más.
+                Más en preguntas frecuentes
+              </Link>
             </p>
           </div>
         </section>
@@ -444,7 +486,7 @@ function Event() {
         </section>
 
         <CTA
-          title="¿Listo para vivir la experiencia?"
+          title="¿Te apuntas al PyCamp 2027?"
           description={
             <>
               Las plazas son limitadas y se agotan rápidamente.

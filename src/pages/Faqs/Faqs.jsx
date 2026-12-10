@@ -425,6 +425,39 @@ function Faqs() {
         </p>
       ),
     },
+    {
+      id: "sin-conocer-a-nadie",
+      question: "Voy sin conocer a nadie, ¿es raro?",
+      answer: (
+        <p>
+          Para nada: casi todo el mundo viene así la primera vez. El PyCamp está
+          pensado para conocerse: el PyBus, la presentación de proyectos, los
+          equipos pequeños y las comidas en la misma mesa hacen que a las pocas
+          horas ya tengas con quién programar y con quién charlar.
+        </p>
+      ),
+    },
+    {
+      id: "factura",
+      question: "¿Me pueden dar factura para mi empresa?",
+      answer: (
+        <p>
+          Sí, hacemos factura. Puedes solicitarla al comprar la entrada en
+          Pretix.
+        </p>
+      ),
+    },
+    {
+      id: "algunos-dias",
+      question: "¿Puedo ir solo algunos días?",
+      answer: (
+        <p>
+          Preferimos que no. El PyCamp se vive entero: los proyectos, los
+          equipos y la convivencia se arman desde el primer día y terminan con
+          la demo del último. Por eso te pedimos que vengas los 4 días.
+        </p>
+      ),
+    },
   ];
 
   // Each FAQ is linkable as /faqs#faq-<id> (the 13-que-llevo email links to
@@ -444,6 +477,44 @@ function Faqs() {
     setOpenAccordion(openAccordion === index ? null : index);
   };
 
+  // The FAQs grouped by topic, by id, in this order. A FAQ that is in no
+  // group is not shown.
+  const topics = [
+    {
+      id: "evento",
+      title: "El evento",
+      faqs: [
+        "que-es",
+        "cuando",
+        "cuantas-personas",
+        "publico",
+        "proyectos",
+        "un-dia",
+      ],
+    },
+    {
+      id: "convivencia",
+      title: "Convivencia y alojamiento",
+      faqs: [
+        "sin-conocer-a-nadie",
+        "habitaciones",
+        "restricciones-alimentarias",
+        "comida-y-bebida",
+        "codigo-de-conducta",
+      ],
+    },
+    {
+      id: "entrada",
+      title: "Entrada y pago",
+      faqs: ["que-incluye", "inscripcion", "factura", "algunos-dias"],
+    },
+    {
+      id: "antes-de-ir",
+      title: "Antes de ir",
+      faqs: ["pybus", "que-llevo", "wifi"],
+    },
+  ];
+
   return (
     <div className="faqs">
       <Navbar />
@@ -457,57 +528,75 @@ function Faqs() {
               <span className="title-highlight">Frecuentes</span>
             </h1>
             <p className="faqs-description">
-              Haz clic en cada pregunta para expandir los detalles.
+              Todo lo que suele preguntar quien viene por primera vez.
             </p>
+            <nav className="faqs-topics" aria-label="Temas">
+              {topics.map((topic) => (
+                <a key={topic.id} href={`#tema-${topic.id}`}>
+                  {topic.title}
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
 
         {/* FAQ Accordion Section */}
         <section className="faqs-list-section">
           <div className="container faqs-list-container">
-            <div className="faqs-accordion">
-              {faqs.map((faq, index) => (
-                <article
-                  id={`${FAQ_HASH_PREFIX}${faq.id}`}
-                  key={faq.id}
-                  className={`faq-item ${openAccordion === index ? "active" : ""}`}
-                >
-                  <button
-                    className="faq-question"
-                    onClick={() => toggleAccordion(index)}
-                    aria-expanded={openAccordion === index}
-                  >
-                    <div className="faq-question-content">
-                      <img
-                        src={iconQuestionCircle}
-                        alt=""
-                        className="question-icon"
-                      />
-                      <span>{faq.question}</span>
-                    </div>
-                    <svg
-                      className="chevron-icon"
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
+            {topics.map((topic) => (
+              <div
+                className="faqs-accordion"
+                key={topic.id}
+                id={`tema-${topic.id}`}
+              >
+                <h2 className="faqs-topic-title">{topic.title}</h2>
+                {topic.faqs.map((id) => {
+                  const index = faqs.findIndex((faq) => faq.id === id);
+                  const faq = faqs[index];
+                  return (
+                    <article
+                      id={`${FAQ_HASH_PREFIX}${faq.id}`}
+                      key={faq.id}
+                      className={`faq-item ${openAccordion === index ? "active" : ""}`}
                     >
-                      <polyline
-                        points="18 15 12 9 6 15"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
+                      <button
+                        className="faq-question"
+                        onClick={() => toggleAccordion(index)}
+                        aria-expanded={openAccordion === index}
+                      >
+                        <div className="faq-question-content">
+                          <img
+                            src={iconQuestionCircle}
+                            alt=""
+                            className="question-icon"
+                          />
+                          <span>{faq.question}</span>
+                        </div>
+                        <svg
+                          className="chevron-icon"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                        >
+                          <polyline
+                            points="18 15 12 9 6 15"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </button>
 
-                  {openAccordion === index && (
-                    <div className="faq-answer">{faq.answer}</div>
-                  )}
-                </article>
-              ))}
-            </div>
+                      {openAccordion === index && (
+                        <div className="faq-answer">{faq.answer}</div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </section>
 
@@ -518,17 +607,16 @@ function Faqs() {
               Te animamos a que revises toda la información sobre el próximo
               PyCamp.
               <br />
-              También puedes contactar con nosotros por email y seguirnos en
-              nuestras redes.
+              Si no encuentras la respuesta, escríbenos y te respondemos.
             </>
           }
           primaryButton={{
-            text: "Ver próximo PyCamp",
-            to: "/event",
+            text: "Escríbenos",
+            href: "mailto:pycampes@gmail.com",
           }}
           secondaryButton={{
-            text: "Ver eventos pasados",
-            to: "/previous-editions",
+            text: "Ver próximo PyCamp",
+            to: "/event",
           }}
         />
       </main>

@@ -227,3 +227,33 @@
     padding-left: 0;
   }
 }
+
+/* Links to each topic, under the title */
+.faqs-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: var(--spacing-md);
+}
+
+.faqs-topics a {
+  background: var(--surface-subtle);
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  color: var(--brand-green-dark);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.faqs-topic-title {
+  font-size: var(--font-size-2xl);
+  color: var(--text-primary);
+  margin: var(--spacing-lg) 0 var(--spacing-sm);
+  scroll-margin-top: 5rem;
+}
+
+.faqs-accordion + .faqs-accordion {
+  margin-top: var(--spacing-sm);
+}

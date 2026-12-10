@@ -42,15 +42,6 @@ function Navbar() {
         <ul className={`navbar-links ${isMenuOpen ? "active" : ""}`}>
           <li>
             <Link
-              to="/"
-              className={`navbar-link ${isActive("/") ? "active" : ""}`}
-              onClick={closeMenu}
-            >
-              Inicio
-            </Link>
-          </li>
-          <li>
-            <Link
               to="/event"
               className={`navbar-link ${isActive("/event") ? "active" : ""}`}
               onClick={closeMenu}
@@ -83,6 +74,15 @@ function Navbar() {
               onClick={closeMenu}
             >
               Código de conducta
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/event"
+              className="navbar-link navbar-cta"
+              onClick={closeMenu}
+            >
+              Reservar plaza
             </Link>
           </li>
         </ul>

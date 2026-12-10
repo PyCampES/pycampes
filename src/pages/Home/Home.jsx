@@ -1,48 +1,98 @@
+import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Button from "../../components/Button/Button";
 import Footer from "../../components/Footer/Footer";
 import CTA from "../../components/CTA/CTA";
 import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
 import {
-  logoPycampGrey,
   iconArrowRight,
-  iconCode,
-  iconTrees,
-  iconUsers,
-  iconBinoculars,
   logoPythonEspana,
   logoArgentinaEnPython,
   logoEuroPython,
+  editionPhotoFiles,
+  photoBoard2023,
+  photoWhiteboard2023,
+  photoDemo2024,
 } from "../../assets";
 import "./Home.css";
 
 const groupPhoto = `${import.meta.env.BASE_URL}images/pycamp-group-photo.jpg`;
 
+// A photo of a past edition's page: editions/<year>/<NN>.webp (see
+// src/data/editions.js).
+const editionPhoto = (year, number) =>
+  editionPhotoFiles[`./images/editions/${year}/${number}.webp`];
+
 function Home() {
-  const features = [
+  // "¿Qué es el PyCamp?", told as the steps of an edition, with real photos.
+  const steps = [
     {
-      icon: iconCode,
-      title: "Proyectos Reales",
+      photo: editionPhoto("2023", "02"),
+      alt: "Selfie de participantes en el autobús",
+      title: "Llegamos en el PyBus",
       description:
-        "Trabaja en proyectos de código abierto con impacto real en la comunidad Python.",
+        "Salimos juntos desde la ciudad. Las presentaciones empiezan en el autobús.",
     },
     {
-      icon: iconTrees,
-      title: "Entorno Único",
+      photo: photoBoard2023,
+      alt: "Un participante pega un pósit en el tablero de proyectos",
+      title: "Armamos el tablero",
       description:
-        "Alojamiento en un espacio diseñado para fomentar la creatividad y colaboración.",
+        "Quien quiere propone su idea y cada persona vota en qué proyectos quiere estar.",
     },
     {
-      icon: iconUsers,
-      title: "Comunidad",
+      photo: photoWhiteboard2023,
+      alt: "Un participante explica un diseño en una pizarra al aire libre",
+      title: "Programamos en grupo",
       description:
-        "Conecta con gente experta y apasionada de España, Europa y el mundo.",
+        "Mañana y tarde, en equipos pequeños. Puedes cambiar de proyecto cuando quieras.",
     },
     {
-      icon: iconBinoculars,
-      title: "Temas Diversos",
+      photo: editionPhoto("2025", "05"),
+      alt: "Carne a la parrilla sobre las brasas",
+      title: "Comemos (mucho) juntos",
       description:
-        "Participa en debates sobre temas de ética, sociedad y el futuro de la industria.",
+        "Desayuno, comida, merienda y cena en la misma mesa. Ahí se hacen los amigos.",
+    },
+    {
+      photo: editionPhoto("2022", "07"),
+      alt: "Partida de ping pong al atardecer",
+      title: "Y no todo es código",
+      description:
+        "Ping pong, paseos por el bosque, juegos de mesa y charlas hasta tarde.",
+    },
+    {
+      photo: photoDemo2024,
+      alt: "Un equipo posa frente a la pantalla de su proyecto",
+      title: "Demo final",
+      description:
+        "El último día cada equipo enseña lo que hizo, y votamos el mejor proyecto.",
+    },
+  ];
+
+  // "¿Vienes sin conocer a nadie?": what makes sharing a house with ~30
+  // strangers easy.
+  const reassurances = [
+    {
+      title: "Habitaciones compartidas, repartidas por la organización.",
+      text: "Si roncas o duermes con el sueño ligero, nos avisas y lo tenemos en cuenta.",
+    },
+    {
+      title: "No hace falta ser experto.",
+      text: "Con lo básico de Python aprovechas el PyCamp; nadie viene a dar clase ni a examinarte.",
+    },
+    {
+      title: "Vas a tu ritmo.",
+      text: "Ningún slot es obligatorio: si te apetece salir a caminar o echarte una siesta, adelante.",
+    },
+    {
+      title: "Hay código de conducta.",
+      text: (
+        <>
+          Lo repasamos al empezar, y puedes hablar con la organización en
+          cualquier momento. <Link to="/diversity">Léelo aquí</Link>.
+        </>
+      ),
     },
   ];
 
@@ -76,16 +126,31 @@ function Home() {
         <section className="hero">
           <div className="container hero-container">
             <div className="hero-content">
-              <img
-                src={logoPycampGrey}
-                alt="PyCamp España"
-                className="hero-logo"
-              />
+              <p className="hero-eyebrow">PyCamp España</p>
+              <h1 className="hero-title">
+                Código, naturaleza
+                <br />
+                <span className="highlight">y buena gente</span>
+              </h1>
               <p className="hero-description">
-                Un evento en un entorno inspirador para disfrutar de unos días
-                llenos de programación y diversión al aire libre, conectando con
-                buena gente.
+                Sin charlas ni ponentes: traemos ideas, formamos equipos y
+                programamos juntos. Y cuando no programamos, comidas largas,
+                juegos de mesa, paseos y sobremesas hasta tarde.
               </p>
+              <ul className="hero-facts">
+                <li>
+                  <strong>4 días</strong> y 3 noches
+                </li>
+                <li>
+                  <strong>~30</strong> personas
+                </li>
+                <li>
+                  <strong>Todo incluido</strong>
+                </li>
+                <li>
+                  <strong>Todos los niveles</strong>
+                </li>
+              </ul>
 
               <div className="hero-buttons">
                 <Button
@@ -97,8 +162,8 @@ function Home() {
                 >
                   Descubre el próximo PyCamp
                 </Button>
-                <Button variant="secondary" to="/previous-editions">
-                  Ver ediciones anteriores
+                <Button variant="secondary" to="/faqs">
+                  ¿Cómo funciona?
                 </Button>
               </div>
             </div>
@@ -116,20 +181,55 @@ function Home() {
               ¿Qué es el <span className="highlight">PyCamp</span>?
             </h2>
             <p className="about-subtitle">
-              Más que un evento de programación, es una experiencia que combina
-              desarrollo de software, naturaleza y comunidad.
+              No es una conferencia ni un hackathon. Es un fin de semana largo
+              en una casa rural donde cada quien propone un proyecto y el resto
+              se suma al que le apetece.
             </p>
 
-            <div className="features-grid">
-              {features.map((feature, index) => (
-                <article key={index} className="feature-card">
-                  <div className="feature-icon">
-                    <img src={feature.icon} alt="" />
-                  </div>
-                  <h3 className="feature-title">{feature.title}</h3>
-                  <p className="feature-description">{feature.description}</p>
-                </article>
+            <ol className="steps-grid">
+              {steps.map((step, index) => (
+                <li key={step.title} className="step-card">
+                  <img src={step.photo} alt={step.alt} loading="lazy" />
+                  <span className="step-number">{index + 1}</span>
+                  <h3 className="step-title">{step.title}</h3>
+                  <p className="step-description">{step.description}</p>
+                </li>
               ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Strangers Section */}
+        <section className="strangers">
+          <div className="container strangers-container">
+            <div className="strangers-photos">
+              <img
+                src={editionPhoto("2023", "01")}
+                alt="Un grupo abrazado mira a la cámara desde arriba"
+                loading="lazy"
+              />
+              <img
+                src={editionPhoto("2024", "06")}
+                alt="Dos participantes brindan sonriendo"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <h2 className="strangers-title">
+                ¿Vienes sin conocer a nadie?{" "}
+                <span className="highlight">Como casi todos.</span>
+              </h2>
+              <p className="strangers-lead">
+                Compartir casa con 30 personas que no conoces suena raro. A las
+                pocas horas deja de serlo: el formato está pensado para eso.
+              </p>
+              <ul className="strangers-list">
+                {reassurances.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong> {item.text}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
