@@ -27,6 +27,8 @@
 
 .event-main-title {
   font-size: var(--font-size-7xl);
+  line-height: 1.2;
+  letter-spacing: -0.45px;
   margin-bottom: var(--spacing-sm);
 }
 
@@ -246,7 +248,7 @@
   }
 
   .event-main-title {
-    font-size: var(--font-size-5xl);
+    font-size: var(--font-size-4xl);
   }
 
   .section-title {

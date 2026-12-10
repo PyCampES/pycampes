@@ -18,7 +18,8 @@
     var(--surface-background) var(--hero-fade),
     var(--surface-back2) 100%
   );
-  padding: var(--spacing-lg) var(--spacing-md);
+  /* Same top padding as the other pages, so the title sits at the same height. */
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
 }
 
 .event-intro-container {
@@ -27,6 +28,8 @@
 
 .event-main-title {
   font-size: var(--font-size-7xl);
+  line-height: 1.2;
+  letter-spacing: -0.45px;
   margin-bottom: var(--spacing-sm);
 }
 
@@ -443,6 +446,10 @@
     padding: 0 var(--spacing-lg);
   }
 
+  .event-main-title {
+    font-size: var(--font-size-6xl);
+  }
+
   .event-info-cards {
     grid-template-columns: 1fr;
   }
@@ -457,7 +464,7 @@
   }
 
   .event-main-title {
-    font-size: var(--font-size-5xl);
+    font-size: var(--font-size-4xl);
   }
 
   .section-title {
