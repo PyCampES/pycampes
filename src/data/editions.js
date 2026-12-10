@@ -341,7 +341,7 @@ const list = [
         "Participantes con portátiles alrededor de una mesa",
       ],
       ["Ping pong", "Partida de ping pong al atardecer"],
-      ["Ping pong nocturno", "Partida de ping pong por la noche"],
+      ["Charlas", "Sala atenta a una presentación proyectada en la pared"],
       ["Chapas", "Chapas con el logo de PyCamp"],
       ["Comidas", "Participantes en la mesa con el cartel de PyCamp"],
       ["Planificando", "Un grupo frente a una pizarra con post-its"],
