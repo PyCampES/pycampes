@@ -10,7 +10,9 @@ import "./PhotoGallery.css";
 // visible (optional): how many photos the mosaic shows. The rest are only in
 // the lightbox, and the last tile of the mosaic says "+N fotos" (it opens like
 // any other tile, at its own photo).
-function PhotoGallery({ photos, visible = photos.length }) {
+// layout (optional): "mosaic" (default) or "masonry", every photo in columns
+// with alternating heights (for the pages of past editions).
+function PhotoGallery({ photos, visible = photos.length, layout = "mosaic" }) {
   const hidden = photos.length - visible;
 
   const dialogRef = useRef(null);
@@ -44,7 +46,7 @@ function PhotoGallery({ photos, visible = photos.length }) {
 
   return (
     <>
-      <div className="photo-mosaic">
+      <div className={`photo-mosaic photo-${layout}`}>
         {photos.slice(0, visible).map((item, index) => {
           const isMore = hidden > 0 && index === visible - 1;
           return (

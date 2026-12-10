@@ -5,7 +5,9 @@ import Event from "./pages/Event/Event";
 import Diversity from "./pages/Diversity/Diversity";
 import Faqs from "./pages/Faqs/Faqs";
 import PreviousEditions from "./pages/PreviousEditions/PreviousEditions";
+import PastEdition from "./pages/PastEdition/PastEdition";
 import NotFound from "./pages/NotFound/NotFound";
+import { editions } from "./data/editions";
 
 export const routes = [
   {
@@ -21,6 +23,12 @@ export const routes = [
       { path: "diversity", element: <Diversity /> },
       { path: "faqs", element: <Faqs /> },
       { path: "previous-editions", element: <PreviousEditions /> },
+      // One page per past edition, with concrete paths (not ":year") so each
+      // one is pre-rendered to its own static file.
+      ...editions.map(({ year }) => ({
+        path: `previous-editions/${year}`,
+        element: <PastEdition year={year} />,
+      })),
       // "404" is pre-rendered to a static 404.html (see vite.config.js) that
       // Read the Docs serves for unknown URLs; "*" catches broken links during
       // in-app navigation. Both render the same page.

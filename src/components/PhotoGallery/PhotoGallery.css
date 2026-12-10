@@ -43,6 +43,27 @@
   transform: scale(1.04);
 }
 
+/* Masonry: columns of photos, one taller every three, so the wall does not
+   look like a grid. */
+.photo-mosaic.photo-masonry {
+  display: block;
+  columns: 3 18rem;
+  column-gap: var(--spacing-sm);
+}
+
+.photo-masonry .photo-mosaic-item {
+  margin-bottom: var(--spacing-sm);
+  break-inside: avoid;
+}
+
+.photo-masonry .photo-mosaic-item img {
+  aspect-ratio: 4 / 3;
+}
+
+.photo-masonry .photo-mosaic-item:nth-child(3n + 1) img {
+  aspect-ratio: 3 / 4;
+}
+
 /* Last tile when some photos are only in the lightbox. */
 .photo-mosaic-more {
   position: absolute;
@@ -173,6 +194,15 @@ html:has(.photo-lightbox[open]) {
 }
 
 @media (max-width: 48em) {
+  .photo-mosaic.photo-masonry {
+    columns: 2;
+    column-gap: var(--spacing-xs);
+  }
+
+  .photo-masonry .photo-mosaic-item {
+    margin-bottom: var(--spacing-xs);
+  }
+
   .photo-mosaic {
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: 9rem;

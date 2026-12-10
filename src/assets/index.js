@@ -70,3 +70,11 @@ export { default as venuePoolPergola } from "./images/venue/can-masriera-piscina
 export { default as venuePinesTower } from "./images/venue/can-masriera-pinos-torre.webp";
 export { default as venueClearing } from "./images/venue/can-masriera-explanada.webp";
 export { default as venueLivingRoom } from "./images/venue/can-masriera-sala-estar.webp";
+
+// Best photos of each past edition, by path: editions/<year>/<NN>.webp (1600px,
+// for the lightbox) and <NN>-small.webp (800px, for the mosaic). Listed with
+// their captions in src/data/editions.js.
+export const editionPhotoFiles = import.meta.glob(
+  "./images/editions/*/*.webp",
+  { eager: true, import: "default" }
+);

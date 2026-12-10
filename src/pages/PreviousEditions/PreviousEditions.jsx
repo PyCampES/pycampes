@@ -7,53 +7,12 @@ import {
   iconCalendar,
   iconProjectGithub,
   iconArrowRightBrown,
-  photo2022,
-  photo2023,
-  photo2024,
-  photo2025,
-  photo2026,
 } from "../../assets";
+import { Link } from "react-router-dom";
+import { editions } from "../../data/editions";
 import "./PreviousEditions.css";
 
 function PreviousEditions() {
-  const editions = [
-    {
-      year: "2026",
-      photos: photo2026,
-      link: "https://photos.app.goo.gl/k8NAepAScdPj4q2h9",
-      location: "Encinar de Escardiel - Castilblanco de los Arroyos, Sevilla",
-      date: "30 de abril al 3 de mayo",
-    },
-    {
-      year: "2025",
-      photos: photo2025,
-      link: "https://photos.app.goo.gl/Lw2M76V2bzYMZoFt6",
-      location: "Encinares de Escardiel - Castilblanco de los Arroyos, Sevilla",
-      date: "1 al 4 de mayo",
-    },
-    {
-      year: "2024",
-      photos: photo2024,
-      link: "https://photos.app.goo.gl/gPYLUEzDAokZ4PrQA",
-      location: "Casa de Colonias Aiguaviva - Guixers, Lleida",
-      date: "29 de marzo al 1 de abril",
-    },
-    {
-      year: "2023",
-      photos: photo2023,
-      link: "https://photos.app.goo.gl/zmtyihL3B3KaBtpF9",
-      location: "El Bosc de la Massana - Vilablareix, Girona",
-      date: "7 al 10 de abril",
-    },
-    {
-      year: "2022",
-      photos: photo2022,
-      link: "https://photos.app.goo.gl/GSeufqbsjHvXLJxZA",
-      location: "El Bosc de la Massana - Vilablareix, Girona",
-      date: "15 al 18 de abril",
-    },
-  ];
-
   const projects = [
     {
       name: "MedNERDS",
@@ -95,34 +54,34 @@ function PreviousEditions() {
         <section className="photo-gallery">
           <h2 className="editions-subtitle">Momentos de PyCamps anteriores</h2>
           <div className="container photo-gallery-container">
-            {editions.map((edition, index) => (
-              <article key={index} className="photo-card">
+            {editions.map((edition) => (
+              <article key={edition.year} className="photo-card">
                 <div className="photo-placeholder">
-                  {edition.photos ? (
-                    <img src={edition.photos} alt={`PyCamp ${edition.year}`} />
+                  {edition.cover ? (
+                    <img src={edition.cover} alt={`PyCamp ${edition.year}`} />
                   ) : (
                     <img src={iconCamera} alt="" className="placeholder-icon" />
                   )}
                 </div>
 
-                <a
-                  href={edition.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to={`/previous-editions/${edition.year}`}
                   className="photo-label"
                 >
-                  <span>Fotos {edition.year}</span>
+                  <span>PyCamp {edition.year}</span>
                   <img
-                    src={iconExternalLink}
+                    src={iconArrowRightBrown}
                     alt=""
                     className="external-icon"
                   />
-                </a>
+                </Link>
 
                 <div className="photo-meta">
                   <div className="photo-meta-item">
                     <img src={iconMapPin} alt="" />
-                    <span>{edition.location}</span>
+                    <span>
+                      {edition.venue} - {edition.location}
+                    </span>
                   </div>
                   <div className="photo-meta-item">
                     <img src={iconCalendar} alt="" />
