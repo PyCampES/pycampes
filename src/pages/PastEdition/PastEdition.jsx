@@ -5,6 +5,7 @@ import Button from "../../components/Button/Button";
 import PhotoGallery from "../../components/PhotoGallery/PhotoGallery";
 import { iconCalendar, iconMapPin, iconArrowRight } from "../../assets";
 import { editions } from "../../data/editions";
+import Projects from "./Projects";
 import "./PastEdition.css";
 
 // All editions in a row, oldest first, to jump between them. The one on the
@@ -112,6 +113,8 @@ function PastEdition({ year }) {
             <PhotoGallery photos={photos} layout="masonry" />
           </div>
         </section>
+
+        <Projects edition={edition} />
 
         <Timeline edition={edition} label="Ediciones (final de la página)" />
 

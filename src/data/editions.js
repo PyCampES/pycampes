@@ -27,6 +27,8 @@ function photos(year, list) {
 // - cover: the photo on the list card and the edition's page.
 // - album: the full Google Photos album.
 // - venueUrl: the venue's official website.
+// - projects: the projects worked on, from the repositories of the PyCampES
+//   GitHub organization created during the edition. description is optional.
 // - photos: the best photos of the edition, for its page (see photos()).
 export const editions = [
   {
@@ -37,6 +39,27 @@ export const editions = [
     venueUrl: "https://www.encinardeescardiel.com/",
     location: "Castilblanco de los Arroyos, Sevilla",
     date: "30 de abril al 3 de mayo",
+    projects: [
+      {
+        name: "dj-tui",
+        url: "https://github.com/PyCampES/dj-tui",
+        description:
+          "DJ mixer en la terminal, controlado con un controlador MIDI DDJ-200",
+      },
+      {
+        name: "MedNERDS",
+        url: "https://github.com/PyCampES/MedNERDS",
+        description:
+          "Reconocimiento de entidades médicas para estructurar datos",
+      },
+      {
+        name: "logger-bot",
+        url: "https://github.com/PyCampES/logger-bot",
+        description:
+          "Bot de Telegram para registrar entrenamientos con mensajes de voz",
+      },
+      { name: "calendar", url: "https://github.com/PyCampES/calendar" },
+    ],
     photos: photos("2026", [
       ["Foto de grupo", "El grupo sentado bajo las encinas"],
       ["Llega el PyBus", "Participantes bajando del autobús al llegar"],
@@ -72,6 +95,34 @@ export const editions = [
     venueUrl: "https://www.encinardeescardiel.com/",
     location: "Castilblanco de los Arroyos, Sevilla",
     date: "1 al 4 de mayo",
+    projects: [
+      {
+        name: "homecito",
+        url: "https://github.com/PyCampES/homecito",
+        description: "Primeros pasos con ESPHome y un ESP32",
+      },
+      {
+        name: "coche-esp32",
+        url: "https://github.com/PyCampES/coche-esp32",
+        description:
+          "Un coche RoverC Pro controlado con joystick y MicroPython",
+      },
+      {
+        name: "ornitobeat",
+        url: "https://github.com/PyCampES/ornitobeat",
+        description: "Un juego con cantos de aves reales de Xeno-Canto",
+      },
+      {
+        name: "salary-quiz",
+        url: "https://github.com/PyCampES/salary-quiz",
+        description: "Hablar de salarios con datos, en forma de quiz",
+      },
+      {
+        name: "qr-vcard",
+        url: "https://github.com/PyCampES/qr-vcard",
+        description: "Tarjeta de contacto con código QR para conferencias",
+      },
+    ],
     photos: photos("2025", [
       ["Foto de grupo", "Foto de grupo con las manos en alto"],
       [
@@ -104,6 +155,30 @@ export const editions = [
     venueUrl: "https://www.casadecoloniesaiguaviva.net/",
     location: "Guixers, Lleida",
     date: "29 de marzo al 1 de abril",
+    projects: [
+      {
+        name: "dojos",
+        url: "https://github.com/PyCampES/dojos",
+        description: "Los coding dojos del PyCamp 2024",
+      },
+      {
+        name: "sorting-hat",
+        url: "https://github.com/PyCampES/sorting-hat",
+        description: "El Sombrero Seleccionador de Hogwarts, hecho juego",
+      },
+      {
+        name: "ficamp",
+        url: "https://github.com/PyCampES/ficamp",
+        description: "Analiza los datos del banco para entender tus gastos",
+      },
+      {
+        name: "wavefunction-mapmaking",
+        url: "https://github.com/PyCampES/wavefunction-mapmaking",
+        description: "Generación de mapas con wave function collapse",
+      },
+      { name: "pgmem", url: "https://github.com/PyCampES/pgmem" },
+      { name: "musicBeGone", url: "https://github.com/PyCampES/musicBeGone" },
+    ],
     photos: photos("2024", [
       [
         "Llegada a Aiguaviva",
@@ -141,6 +216,34 @@ export const editions = [
     venueUrl: "https://lamassana.cat/",
     location: "Vilablareix, Girona",
     date: "7 al 10 de abril",
+    projects: [
+      {
+        name: "PyLaser",
+        url: "https://github.com/PyCampES/PyLaser",
+        description: "Chalecos con MicroPython para jugar con láseres",
+      },
+      {
+        name: "taller-django-2023",
+        url: "https://github.com/PyCampES/taller-django-2023",
+        description: "Taller de Django",
+      },
+      {
+        name: "liveart-2023",
+        url: "https://github.com/PyCampES/liveart-2023",
+        description: "Live coding para hacer arte en directo",
+      },
+      {
+        name: "kaggle-rps",
+        url: "https://github.com/PyCampES/kaggle-rps",
+        description:
+          "Bots para la competición de piedra, papel o tijera de Kaggle",
+      },
+      {
+        name: "rgisd",
+        url: "https://github.com/PyCampES/rgisd",
+        description: "Análisis de datos geoespaciales con Python",
+      },
+    ],
     photos: photos("2023", [
       ["En equipo", "Un grupo abrazado mira a la cámara desde arriba"],
       ["PyBus", "Selfie de participantes en el autobús"],
@@ -182,6 +285,43 @@ export const editions = [
     venueUrl: "https://lamassana.cat/",
     location: "Vilablareix, Girona",
     date: "15 al 18 de abril",
+    projects: [
+      {
+        name: "mangapy",
+        url: "https://github.com/PyCampES/mangapy",
+        description: "Herramienta para traducir manga",
+      },
+      {
+        name: "geosong",
+        url: "https://github.com/PyCampES/geosong",
+        description: "¿Qué música escucha la gente en cada sitio?",
+      },
+      {
+        name: "moviescore",
+        url: "https://github.com/PyCampES/moviescore",
+        description: "Un servidor que habla con un bot de Telegram",
+      },
+      {
+        name: "codigosecreto-api",
+        url: "https://github.com/PyCampES/codigosecreto-api",
+        description: "API con las palabras para jugar al Código Secreto",
+      },
+      {
+        name: "pytron",
+        url: "https://github.com/PyCampES/pytron",
+        description: "Un juego reto del PyCamp",
+      },
+      {
+        name: "GetTogether",
+        url: "https://github.com/PyCampES/GetTogether",
+        description: "Gestor de eventos para comunidades locales",
+      },
+      {
+        name: "himno",
+        url: "https://github.com/PyCampES/himno",
+        description: "El himno del PyCamp España",
+      },
+    ],
     photos: photos("2022", [
       [
         "Primer PyCamp España",
