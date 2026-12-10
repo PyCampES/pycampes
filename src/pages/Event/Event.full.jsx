@@ -458,7 +458,7 @@ function Event() {
               : { text: "Ver eventos pasados", to: "/previous-editions" }
           }
           secondaryButton={{
-            text: "Preguntas Frecuentes",
+            text: "Preguntas frecuentes",
             to: "/faqs",
           }}
         />

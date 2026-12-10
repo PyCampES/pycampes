@@ -231,7 +231,7 @@ function Diversity() {
             to: "/event",
           }}
           secondaryButton={{
-            text: "Preguntas Frecuentes",
+            text: "Preguntas frecuentes",
             to: "/faqs",
           }}
         />
