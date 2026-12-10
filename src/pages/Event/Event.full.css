@@ -45,14 +45,34 @@
   margin: 0 auto var(--spacing-lg);
 }
 
-/* Before registration opens, the intro ends with a subtitle and the newsletter
-   form follows it: keep them together instead of adding up three gaps. */
+/* The intro ends with a subtitle, followed by the newsletter form (before
+   registration opens) or the registration box (after): keep them together
+   instead of adding up three gaps. */
 .event-intro-container > .event-subtitle:last-child {
   margin-bottom: 0;
 }
 
 .event-intro + .newsletter {
   padding-top: 0;
+}
+
+.registration-box .newsletter-action {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.registration-box .btn {
+  font-size: var(--font-size-xl);
+  padding: 1rem 2.75rem;
+}
+
+/* Normal size on narrow screens, so the text fits in one line. */
+@media (max-width: 48em) {
+  .registration-box .btn {
+    font-size: var(--font-size-lg);
+    padding: 0.75rem 2rem;
+  }
 }
 
 .event-info-cards {

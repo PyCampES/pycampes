@@ -18,6 +18,7 @@ import {
   iconPuzzle,
   iconClock,
   iconBulb,
+  iconCheckCircleOrange,
   venueAerial,
   venueAerialSmall,
   venueSeaView,
@@ -50,6 +51,19 @@ function useRegistrationOpen(opensAt) {
   );
 }
 
+// To see the page as it will be once registration opens, add
+// ?registration-open to the URL. Only with `npm run dev`: the published site
+// ignores it.
+function usePreviewRegistrationOpen() {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () =>
+      import.meta.env.DEV &&
+      new URLSearchParams(window.location.search).has("registration-open"),
+    () => false
+  );
+}
+
 function Event() {
   // Edition data: the only part that changes every year. Most values are also
   // in docs/emails/edition.toml (in brackets).
@@ -60,7 +74,10 @@ function Event() {
   //   the visitor's clock, so the page opens registration by itself. Until
   //   then it shows the newsletter form. null means already open; set it to
   //   null the next time the site is published after that moment, so the
-  //   static HTML (what search engines see) has the buttons too.
+  //   static HTML (what search engines see) has the buttons too. To see the
+  //   page with registration open before that, use ?registration-open with
+  //   `npm run dev`.
+  // - maxAttendees (max_attendees): the number of places.
   // - price (price): only one price is shown, even if pretix also sells a
   //   support ticket. While it is null, the price card is hidden.
   const year = "2027";
@@ -76,13 +93,16 @@ function Event() {
   const registrationOpens = "2026-12-13T18:00:00+01:00";
   const projectsForm = "https://forms.gle/CRAReJVvT97aZ2f3A";
   const price = "300 €";
+  const maxAttendees = 30;
 
   // "300 €" -> "300" and "€", to show the currency smaller
   const [, priceAmount = price, priceCurrency = ""] =
     price?.match(/^(.*?)\s*(€)$/) ?? [];
 
   const registrationOpen = useRegistrationOpen(registrationOpens);
-  const registrationForm = registrationOpen ? ticketForm : null;
+  const previewRegistrationOpen = usePreviewRegistrationOpen();
+  const registrationForm =
+    registrationOpen || previewRegistrationOpen ? ticketForm : null;
 
   const ticketIncludes = [
     {
@@ -247,9 +267,10 @@ function Event() {
             </div>
 
             {registrationForm ? (
-              <Button variant="primary" href={registrationForm}>
-                ¡Reservar ya mi entrada!
-              </Button>
+              <p className="event-subtitle">
+                Ya abrimos la inscripción. Reserva tu plaza antes de que se
+                agoten.
+              </p>
             ) : (
               <p className="event-subtitle">
                 Muy pronto abrimos la inscripción. Suscríbete a nuestra
@@ -258,6 +279,36 @@ function Event() {
             )}
           </div>
         </section>
+
+        {/* Once registration opens, a box like the newsletter one, in the
+            same place. */}
+        {registrationForm && (
+          <section className="newsletter registration-box">
+            <div className="newsletter-container">
+              <div className="newsletter-text">
+                <div className="newsletter-icon">
+                  <img src={iconCheckCircleOrange} alt="" />
+                </div>
+                <h2 className="newsletter-title">
+                  La inscripción está abierta
+                </h2>
+                <p className="newsletter-description">
+                  {price} con todo incluido: alojamiento, pensión completa y
+                  PyBus. Plazas limitadas a {maxAttendees} personas.
+                </p>
+              </div>
+              <div className="newsletter-action">
+                <Button variant="primary" href={registrationForm}>
+                  ¡Reservar ya mi entrada!
+                </Button>
+                <p className="newsletter-legal">
+                  Rellenas el formulario de inscripción y te enviamos por email
+                  tu código para comprar la entrada.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
 
         {!registrationForm && (
           <NewsletterForm
@@ -309,7 +360,7 @@ function Event() {
                   {priceAmount}
                   <span className="price-currency">{priceCurrency}</span>
                 </p>
-                <p className="price-badge">Plazas limitadas a 30 personas</p>
+                <p className="price-badge">Plazas limitadas a {maxAttendees} personas</p>
                 <p className="price-note">
                   Evento sin ánimo de lucro: el precio cubre solo lo que cuesta
                   organizarlo
