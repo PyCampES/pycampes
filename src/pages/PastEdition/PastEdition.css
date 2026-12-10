@@ -301,8 +301,11 @@
   top: var(--spacing-md);
 }
 
+/* Same size on every edition's page, whatever the photo's shape. */
 .projects-photo-list figure img {
   width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   border-radius: var(--radius-lg);
   box-shadow: 0 10px 40px rgba(107, 71, 46, 0.2);
   transform: rotate(-1.5deg);
