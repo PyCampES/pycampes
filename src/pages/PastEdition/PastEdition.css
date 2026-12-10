@@ -122,7 +122,6 @@
 /* Timeline: the years joined by a line. */
 .past-edition-timeline {
   background: var(--surface-background);
-  border-block: 1px solid var(--ui-border-subtle);
   padding: var(--spacing-md) 0;
 }
 
