@@ -50,3 +50,16 @@ export { default as photo2023 } from "./images/pycamp-cover-2023.webp";
 export { default as photo2024 } from "./images/pycamp-cover-2024.webp";
 export { default as photo2025 } from "./images/pycamp-cover-2025.webp";
 export { default as photo2026 } from "./images/pycamp-cover-2026.webp";
+
+// Venue photos (Can Masriera, courtesy of the venue): 1600px wide for the
+// lightbox, and a *Small version for the mosaic.
+export { default as venueAerial } from "./images/venue/can-masriera-aerea.webp";
+export { default as venueAerialSmall } from "./images/venue/can-masriera-aerea-small.webp";
+export { default as venueSeaView } from "./images/venue/can-masriera-vista-mar.webp";
+export { default as venueSeaViewSmall } from "./images/venue/can-masriera-vista-mar-small.webp";
+export { default as venuePines } from "./images/venue/can-masriera-pinos.webp";
+export { default as venuePinesSmall } from "./images/venue/can-masriera-pinos-small.webp";
+export { default as venueFacade } from "./images/venue/can-masriera-fachada.webp";
+export { default as venueFacadeSmall } from "./images/venue/can-masriera-fachada-small.webp";
+export { default as venueLounge } from "./images/venue/can-masriera-sala.webp";
+export { default as venueLoungeSmall } from "./images/venue/can-masriera-sala-small.webp";

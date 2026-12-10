@@ -3,6 +3,7 @@ import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
 import Footer from "../../components/Footer/Footer";
 import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
+import PhotoGallery from "../../components/PhotoGallery/PhotoGallery";
 import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 
@@ -17,6 +18,16 @@ import {
   iconPuzzle,
   iconClock,
   iconBulb,
+  venueAerial,
+  venueAerialSmall,
+  venueSeaView,
+  venueSeaViewSmall,
+  venuePines,
+  venuePinesSmall,
+  venueFacade,
+  venueFacadeSmall,
+  venueLounge,
+  venueLoungeSmall,
 } from "../../assets";
 
 import "./Event.full.css";
@@ -57,7 +68,7 @@ function Event() {
     "Una masía en Sant Andreu de Llavaneres (Maresme), a menos de una hora de Barcelona, con todas las comodidades para trabajar y descansar.";
   const pybusFrom = "Barcelona (Estació de França)";
   const ticketForm = "https://forms.gle/PMjYL9EnV8C2638V7";
-  const registrationOpens = "2026-12-13T18:00:00+01:00";
+  const registrationOpens = null; // TEMPORARY: preview with registration open
   const projectsForm = "https://forms.gle/CRAReJVvT97aZ2f3A";
   const price = "300 €";
 
@@ -94,6 +105,43 @@ function Event() {
       icon: iconPuzzle,
       title: "Actividades complementarias",
       subtitle: "juegos de rol y de mesa, basket, ping pong...",
+    },
+  ];
+
+  // Venue photos (see PhotoGallery): the first one is shown large. Change
+  // them together with venue when the edition moves to another place.
+  const venuePhotos = [
+    {
+      src: venueAerial,
+      thumb: venueAerialSmall,
+      alt: "Vista aérea de la masía Can Masriera rodeada de bosque",
+      caption: "En medio del bosque",
+    },
+    {
+      src: venueSeaView,
+      thumb: venueSeaViewSmall,
+      alt: "Terraza de la masía con vista al mar entre los árboles",
+      caption: "Vistas al mar",
+    },
+    {
+      src: venuePines,
+      thumb: venuePinesSmall,
+      alt: "Explanada con pinos y bancos frente a la masía",
+      caption: "Al aire libre",
+      // keep the statue on the left edge out of the crop
+      focus: "right center",
+    },
+    {
+      src: venueFacade,
+      thumb: venueFacadeSmall,
+      alt: "Fachada de piedra de la masía con su puerta de madera",
+      caption: "La masía",
+    },
+    {
+      src: venueLounge,
+      thumb: venueLoungeSmall,
+      alt: "Sala con chimenea y mesas redondas",
+      caption: "Salas comunes",
     },
   ];
 
@@ -185,6 +233,19 @@ function Event() {
             description="Deja tu email y te escribimos el día que abramos la inscripción. Después, de vez en cuando, te contamos las novedades del PyCamp."
           />
         )}
+
+        {/* Venue Section */}
+        <section className="venue-section">
+          <div className="container venue-container">
+            <h2 className="section-title">Conoce Can Masriera</h2>
+            <p className="section-subtitle">
+              Bosque, vistas al mar y una masía con todo lo necesario para
+              programar a gusto y desconectar entre sesión y sesión.
+            </p>
+
+            <PhotoGallery photos={venuePhotos} />
+          </div>
+        </section>
 
         {/* Ticket Section */}
         <section className="ticket-section">

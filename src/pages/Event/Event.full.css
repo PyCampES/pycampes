@@ -109,6 +109,18 @@
   line-height: 1.8;
 }
 
+/* Venue Section: photo gallery (see PhotoGallery). Same background as its
+   neighbours, so the ticket section below drops its top padding to avoid a
+   double gap. */
+.venue-section {
+  background: var(--surface-back2);
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.venue-section + .ticket-section {
+  padding-top: 0;
+}
+
 /* Ticket Section */
 .ticket-section {
   background: var(--surface-back2);
@@ -404,6 +416,7 @@
 /* Responsive */
 @media (max-width: 64em) {
   .event-intro-container,
+  .venue-container,
   .ticket-container,
   .roadmap-container {
     padding: 0 var(--spacing-lg);
@@ -416,6 +429,7 @@
 
 @media (max-width: 48em) {
   .event-intro-container,
+  .venue-container,
   .ticket-container,
   .roadmap-container {
     padding: 0 var(--spacing-sm);
