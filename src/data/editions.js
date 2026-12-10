@@ -28,7 +28,8 @@ function photos(year, list) {
 // - album: the full Google Photos album.
 // - venueUrl: the venue's official website.
 // - projects: the projects worked on, from the repositories of the PyCampES
-//   GitHub organization created during the edition. description is optional.
+//   GitHub organization created during the edition, 5 at most. description is
+//   optional.
 // - photos: the best photos of the edition, for its page (see photos()).
 export const editions = [
   {
@@ -177,7 +178,6 @@ export const editions = [
         description: "Generación de mapas con wave function collapse",
       },
       { name: "pgmem", url: "https://github.com/PyCampES/pgmem" },
-      { name: "musicBeGone", url: "https://github.com/PyCampES/musicBeGone" },
     ],
     photos: photos("2024", [
       [
@@ -310,16 +310,6 @@ export const editions = [
         name: "pytron",
         url: "https://github.com/PyCampES/pytron",
         description: "Un juego reto del PyCamp",
-      },
-      {
-        name: "GetTogether",
-        url: "https://github.com/PyCampES/GetTogether",
-        description: "Gestor de eventos para comunidades locales",
-      },
-      {
-        name: "himno",
-        url: "https://github.com/PyCampES/himno",
-        description: "El himno del PyCamp España",
       },
     ],
     photos: photos("2022", [
