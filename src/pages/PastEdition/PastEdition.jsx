@@ -122,7 +122,7 @@ function PastEdition({ year }) {
 
         <CTA
           title="¿Te lo perdiste?"
-          description="El próximo PyCamp ya está en marcha. Mira las fechas, el lugar y cómo apuntarte."
+          description="Mira cómo será la próxima edición y cómo apuntarte."
           primaryButton={{ text: "Ver la próxima edición", to: "/event" }}
           secondaryButton={{
             text: "Todas las ediciones",
