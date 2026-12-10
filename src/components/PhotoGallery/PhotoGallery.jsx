@@ -10,8 +10,8 @@ import "./PhotoGallery.css";
 // visible (optional): how many photos the mosaic shows. The rest are only in
 // the lightbox, and the last tile of the mosaic says "+N fotos" (it opens like
 // any other tile, at its own photo).
-// layout (optional): "mosaic" (default) or "masonry", every photo in columns
-// with alternating heights (for the pages of past editions).
+// layout (optional): "mosaic" (default) or "masonry", exactly 9 photos in a
+// grid with three tall ones and no gaps (for the pages of past editions).
 function PhotoGallery({ photos, visible = photos.length, layout = "mosaic" }) {
   const hidden = photos.length - visible;
 

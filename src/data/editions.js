@@ -7,11 +7,10 @@ import {
   editionPhotoFiles,
 } from "../assets";
 
-// [caption, alt] of each photo in src/assets/images/editions/<year>/, in
-// order: the first one is 01.webp, and so on.
+// [file, caption, alt] of each photo in src/assets/images/editions/<year>/,
+// where file is the name without extension: "01" is 01.webp and 01-small.webp.
 function photos(year, list) {
-  return list.map(([caption, alt], index) => {
-    const number = String(index + 1).padStart(2, "0");
+  return list.map(([number, caption, alt]) => {
     const file = `./images/editions/${year}/${number}`;
     return {
       src: editionPhotoFiles[`${file}.webp`],
@@ -30,8 +29,10 @@ function photos(year, list) {
 // - projects: the projects worked on, from the repositories of the PyCampES
 //   GitHub organization created during the edition, 5 at most. description is
 //   optional.
-// - photos: the best photos of the edition, for its page (see photos()). The
-//   first one goes in the intro, behind the cover, and the rest in the wall.
+// - photos: the best photos of the edition, for its page (see photos()), 10
+//   plus the board. The first one goes in the intro, behind the cover, and the
+//   other 9 in the wall, in its order: the 1st, 5th and 7th of the wall are
+//   shown tall, so they need a photo that can be cropped vertically.
 // - board: the photo of the project board, only for the projects section. It
 //   is the one captioned "El tablero de proyectos" in photos, taken out of
 //   them so it is not shown twice.
@@ -68,30 +69,37 @@ const list = [
       { name: "calendar", url: "https://github.com/PyCampES/calendar" },
     ],
     photos: photos("2026", [
-      ["Foto de grupo", "El grupo sentado bajo las encinas"],
-      ["Llega el PyBus", "Participantes bajando del autobús al llegar"],
-      ["Trofeo y regalos", "Trofeo y piezas impresas en 3D sobre una mesa"],
+      ["01", "Foto de grupo", "El grupo sentado bajo las encinas"],
+      ["10", "Comidas", "Participantes comiendo en el comedor"],
+      ["02", "Llega el PyBus", "Participantes bajando del autobús al llegar"],
       [
+        "04",
         "Programando a la sombra",
         "Participantes con portátiles en una mesa bajo los árboles",
       ],
-      ["LEDs", "Placa de prototipos con LEDs de colores encendidos"],
+      ["05", "LEDs", "Placa de prototipos con LEDs de colores encendidos"],
       [
-        "Pensando juntos",
-        "Dos personas revisan unos papeles en una mesa al aire libre",
-      ],
-      [
-        "Torneo de videojuegos",
-        "Un participante con el trofeo frente a un videojuego proyectado",
-      ],
-      [
+        "08",
         "Hardware en equipo",
         "Varias personas alrededor de una mesa con placas y cables",
       ],
-      ["Charlas", "Una persona presenta frente a una pantalla en la sala"],
-      ["Comidas", "Participantes comiendo en el comedor"],
-      ["El tablero de proyectos", "Tablero de proyectos lleno de fichas"],
-      ["Por la noche", "Selfie del grupo bajo luces rojas"],
+      [
+        "06",
+        "Pensando juntos",
+        "Dos personas revisan unos papeles en una mesa al aire libre",
+      ],
+      ["12", "Por la noche", "Selfie del grupo bajo luces rojas"],
+      [
+        "09",
+        "Charlas",
+        "Una persona presenta frente a una pantalla en la sala",
+      ],
+      [
+        "03",
+        "Trofeo y regalos",
+        "Trofeo y piezas impresas en 3D sobre una mesa",
+      ],
+      ["11", "El tablero de proyectos", "Tablero de proyectos lleno de fichas"],
     ]),
   },
   {
@@ -132,29 +140,40 @@ const list = [
     ],
     photos: photos("2025", [
       [
+        "01",
         "Presentación de proyectos",
         "Una persona presenta su proyecto frente a la sala",
       ],
+      ["10", "En equipo", "Un grupo alrededor de un portátil"],
       [
+        "02",
         "Programando al aire libre",
         "Participantes con portátiles en mesas bajo los árboles",
       ],
-      ["Hardware", "Dos participantes con un pequeño robot sobre la mesa"],
       [
-        "El tablero de proyectos",
-        "Tablero de proyectos con fichas de cada día",
+        "03",
+        "Hardware",
+        "Dos participantes con un pequeño robot sobre la mesa",
       ],
-      ["Asado", "Carne a la parrilla sobre las brasas"],
-      ["Diseñando", "Tres personas dibujan en una tableta gráfica"],
-      ["Pegatinas", "Portátil cubierto de pegatinas"],
-      ["Charlas", "Sala a oscuras con una presentación proyectada"],
+      ["05", "Asado", "Carne a la parrilla sobre las brasas"],
       [
+        "09",
         "Preparando la parrilla",
         "Participantes junto a la parrilla humeante entre los árboles",
       ],
-      ["En equipo", "Un grupo alrededor de un portátil"],
-      ["Programando", "Participantes concentrados en la sala común"],
-      ["Noches bajo las luces", "Patio con guirnaldas de luces por la noche"],
+      ["06", "Diseñando", "Tres personas dibujan en una tableta gráfica"],
+      [
+        "12",
+        "Noches bajo las luces",
+        "Patio con guirnaldas de luces por la noche",
+      ],
+      ["08", "Charlas", "Sala a oscuras con una presentación proyectada"],
+      ["07", "Pegatinas", "Portátil cubierto de pegatinas"],
+      [
+        "04",
+        "El tablero de proyectos",
+        "Tablero de proyectos con fichas de cada día",
+      ],
     ]),
   },
   {
@@ -190,31 +209,48 @@ const list = [
     ],
     photos: photos("2024", [
       [
+        "01",
         "Llegada a Aiguaviva",
         "El grupo reunido en círculo frente a la casa de colonias",
       ],
-      ["Camino en el PyBus", "Embalse entre montañas visto desde el autobús"],
       [
+        "12",
+        "Hamacas entre pinos",
+        "Participantes descansando en hamacas entre los pinos",
+      ],
+      [
+        "03",
         "Presentación de proyectos",
         "Una persona presenta un proyecto bajo la carpa",
       ],
       [
+        "04",
         "Programando en equipo",
         "Participantes con portátiles alrededor de una mesa",
       ],
-      ["Junto a la piscina", "Un grupo trabaja en una mesa junto a la piscina"],
-      ["Brindis", "Dos participantes brindan sonriendo"],
       [
+        "05",
+        "Junto a la piscina",
+        "Un grupo trabaja en una mesa junto a la piscina",
+      ],
+      ["06", "Brindis", "Dos participantes brindan sonriendo"],
+      [
+        "07",
         "Torneo de videojuegos",
         "Partida de videojuegos proyectada en la pared",
       ],
-      ["Ganadores", "Cuatro personas posan frente al marcador proyectado"],
-      ["Excursión por el bosque", "Participantes caminando entre pinos"],
+      ["09", "Excursión por el bosque", "Participantes caminando entre pinos"],
       [
+        "08",
+        "Ganadores",
+        "Cuatro personas posan frente al marcador proyectado",
+      ],
+      ["11", "Entre pinos", "La casa de colonias vista entre pinos"],
+      [
+        "10",
         "El tablero de proyectos",
         "Tablero de proyectos con post-its amarillos",
       ],
-      ["Entre pinos", "La casa de colonias vista entre pinos"],
     ]),
   },
   {
@@ -254,36 +290,41 @@ const list = [
       },
     ],
     photos: photos("2023", [
-      ["En equipo", "Un grupo abrazado mira a la cámara desde arriba"],
-      ["PyBus", "Selfie de participantes en el autobús"],
+      ["01", "En equipo", "Un grupo abrazado mira a la cámara desde arriba"],
       [
+        "09",
+        "Con sombrero pirata",
+        "Una persona con sombrero pirata presenta frente al tablero",
+      ],
+      ["02", "PyBus", "Selfie de participantes en el autobús"],
+      [
+        "03",
         "Presentación de proyectos",
         "Una persona presenta su proyecto bajo el porche",
       ],
       [
+        "04",
         "Programando al sol",
         "Participantes con portátiles en mesas al aire libre",
       ],
       [
+        "05",
         "Demo con LEDs",
         "Participantes con camisetas con LEDs verdes por la noche",
       ],
       [
+        "06",
         "Pizarra y ESP32",
         "Explicación de un circuito con ESP32 en una pizarra",
       ],
-      ["Comidas", "Selfie en una mesa del comedor"],
+      ["10", "Juegos", "Participantes jugando en el jardín"],
+      ["07", "Comidas", "Selfie en una mesa del comedor"],
+      ["12", "Atardecer", "Atardecer entre los árboles"],
       [
+        "08",
         "El tablero de proyectos",
         "Tablero de proyectos con post-its de colores",
       ],
-      [
-        "Con sombrero pirata",
-        "Una persona con sombrero pirata presenta frente al tablero",
-      ],
-      ["Juegos", "Participantes jugando en el jardín"],
-      ["El Bosc de la Massana", "Edificio principal entre árboles"],
-      ["Atardecer", "Atardecer entre los árboles"],
     ]),
   },
   {
@@ -323,29 +364,36 @@ const list = [
     ],
     photos: photos("2022", [
       [
+        "01",
         "Primer PyCamp España",
         "El grupo en el comedor con el cartel de PyCamp 2022",
       ],
-      ["PyBus", "Participantes con mascarilla en el autobús"],
+      ["09", "Chapas", "Chapas con el logo de PyCamp"],
+      ["02", "PyBus", "Participantes con mascarilla en el autobús"],
       [
+        "03",
         "Presentación de proyectos",
         "Una persona presenta su proyecto bajo el porche",
       ],
-      ["Al aire libre", "Mesas de picnic bajo los árboles con participantes"],
       [
-        "El tablero de proyectos",
-        "Tablero de proyectos con post-its amarillos",
-      ],
-      [
+        "06",
         "Programando en equipo",
         "Participantes con portátiles alrededor de una mesa",
       ],
-      ["Ping pong", "Partida de ping pong al atardecer"],
-      ["Charlas", "Sala atenta a una presentación proyectada en la pared"],
-      ["Chapas", "Chapas con el logo de PyCamp"],
-      ["Comidas", "Participantes en la mesa con el cartel de PyCamp"],
-      ["Planificando", "Un grupo frente a una pizarra con post-its"],
-      ["Depurando", "Tres personas miran una pantalla"],
+      ["11", "Planificando", "Un grupo frente a una pizarra con post-its"],
+      ["07", "Ping pong", "Partida de ping pong al atardecer"],
+      ["12", "Depurando", "Tres personas miran una pantalla"],
+      [
+        "08",
+        "Charlas",
+        "Sala atenta a una presentación proyectada en la pared",
+      ],
+      ["10", "Comidas", "Participantes en la mesa con el cartel de PyCamp"],
+      [
+        "05",
+        "El tablero de proyectos",
+        "Tablero de proyectos con post-its amarillos",
+      ],
     ]),
   },
 ];
