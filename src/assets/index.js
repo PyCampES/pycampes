@@ -7,7 +7,7 @@ export { default as logoPycampWhite } from "./logos/pycamp-logo-white.webp";
 export { default as logoPycampGrey } from "./logos/pycamp-logo-grey.png";
 export { default as logoPythonEspana } from "./logos/pythonespana-logo.webp";
 export { default as logoArgentinaEnPython } from "./logos/argentinaenpython-logo.webp";
-export { default as logoEuroPython } from "./logos/europython-society-logo.webp";
+export { default as logoEuroPython } from "./logos/europython-society-icon.webp";
 
 // Icons
 export { default as iconArrowRight } from "./icons/arrow-right.svg";
