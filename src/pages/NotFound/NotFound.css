@@ -1,6 +1,8 @@
+/* Fills the space between the navbar and the footer (see #root in
+   global.css), with the text centered in it. */
 .not-found {
+  flex: 1;
   display: flex;
-  min-height: 100vh;
   flex-direction: column;
 
   & main {

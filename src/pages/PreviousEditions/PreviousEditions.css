@@ -1,6 +1,4 @@
 .previous-editions {
-  min-height: 100vh;
-
   /* The green fade goes on main (see .page-fade), not on the hero, because
      the hero is shorter than the fade. */
   & main {

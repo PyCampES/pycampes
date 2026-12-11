@@ -1,6 +1,4 @@
 import { Link } from "react-router-dom";
-import Navbar from "../../components/Navbar/Navbar";
-import Footer from "../../components/Footer/Footer";
 import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
 
 import {
@@ -72,8 +70,6 @@ function Event() {
 
   return (
     <div className="event-page">
-      <Navbar />
-
       <main>
         <section className="page-fade event-intro">
           <div className="container event-intro-container">
@@ -153,8 +149,6 @@ function Event() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 }
