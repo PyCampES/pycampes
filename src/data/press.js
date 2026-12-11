@@ -91,4 +91,16 @@ export const press = [
     summary:
       "Episodio entero con parte del equipo organizador, semanas antes de la primera edición.",
   },
+  {
+    edition: "2022",
+    type: "podcast",
+    title: "Episode #272: The tools episode",
+    source: "Python Bytes",
+    author: "Michael Kennedy y Brian Okken",
+    date: "2022-02-24",
+    lang: "en",
+    url: "https://pythonbytes.fm/episodes/show/272/the-tools-episode",
+    summary:
+      "Brian Okken anuncia el primer PyCamp Spain en los extras del episodio (minuto 36:36).",
+  },
 ];
