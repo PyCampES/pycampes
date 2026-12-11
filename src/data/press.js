@@ -91,9 +91,9 @@ export const press = [
     author: "Alex Gómez Martín",
     date: "2023-05-29",
     lang: "en",
-    url: "https://pretalx.com/djangocon-europe-2023/talk/KETTEE/",
+    url: "https://www.youtube.com/watch?v=ECpY36IcLkc&t=639s",
     summary:
-      "En DjangoCon Europe, en Edimburgo, presenta el PyCamp: unas 30 personas alquilan una casa en el bosque y trabajan en proyectos que se eligen el primer día.",
+      "En DjangoCon Europe, en Edimburgo, presenta el PyCamp: unas 30 personas alquilan una casa en el bosque y trabajan en proyectos que se eligen el primer día (minuto 10:39).",
   },
   {
     edition: "2022",
