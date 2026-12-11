@@ -38,14 +38,14 @@ export const press = [
   {
     edition: "2025",
     type: "post",
-    title: "Qué grande experiencia la PyCamp de este año",
+    title: "¡Qué grande experiencia la PyCamp de este año!",
     source: "LinkedIn",
-    author: "Javier Alonso",
+    author: "Javier Alonso Silva",
     date: "2025-05-05",
     lang: "es",
     url: "https://www.linkedin.com/posts/javinator9889_qu%C3%A9-grande-experiencia-la-pycamp-de-este-activity-7325200547987222528-m8fa",
     summary:
-      "Un asistente cuenta su experiencia en la edición de Sevilla al día siguiente de volver.",
+      "Fue sin tenerlo claro y vuelve con nuevas amistades, las ideas más locas de la gente y ganas de repetir: «100% repito el año que viene».",
   },
   {
     edition: "2025",
