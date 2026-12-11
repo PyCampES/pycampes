@@ -61,6 +61,18 @@ export const press = [
   },
   {
     edition: "2024",
+    type: "video",
+    title: "PyCamp (lightning talk)",
+    source: "PyConES 2024",
+    author: "Alex Gómez Martín",
+    date: "2024-10-05",
+    lang: "es",
+    url: "https://www.youtube.com/watch?v=wfZNcfc430M&t=689s",
+    summary:
+      "En las lightning talks de la PyCon España de Vigo presenta el PyCamp (minuto 11:29).",
+  },
+  {
+    edition: "2024",
     type: "article",
     title: "Pycamp.ES 2024",
     source: "Medium",
