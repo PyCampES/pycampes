@@ -25,7 +25,7 @@ Justo después de cerrar la anterior (ver el paso 7).
 - [ ] Google Drive: crea la carpeta `PyCampES <año>`.
 - [ ] `edition.toml`: cambia `year`, `edition` y `drive_folder` (el id de la carpeta nueva). Vuelve a poner en `POR DEFINIR` los datos que eran del año anterior (fechas, venue, enlaces, PyBus, camisetas, fotos, encuesta).
 - [ ] Sender: crea el grupo **Asistentes \<año\>** y, con el MCP, cambia la acción _Copy to group_ del workflow _Pagados_ a ese grupo (ver [Pagados](emails/README.md#pagados)). Crea también el segmento **No inscritos \<año\>** (_Newsletter_ y _Estado_ vacío; ver [Journey «No inscritos»](emails/README.md#journey-no-inscritos-03a-a-03d)). Su nombre va en `not_registered_segment`.
-- [ ] Web: la página del evento tiene dos versiones, y [`Event.jsx`](../src/pages/Event/Event.jsx) exporta la que toca. Cámbialo a `./Event.soon` («próximamente», con la newsletter). En [`Event.full.jsx`](../src/pages/Event/Event.full.jsx), deja los datos del principio sin los del año anterior: `ticketForm`, `projectsForm` y `price` en `null`, y las fechas y el venue en «Por definir».
+- [ ] Web: en [`src/data/edition.js`](../src/data/edition.js), deja los datos sin los del año anterior: `dates`, `ticketForm`, `projectsForm` y `price` en `null` (con `dates` en `null`, la página del evento dice que se está preparando la próxima edición y muestra la newsletter), y cambia `year`.
 
 ## 2. Fecha y venue confirmados
 
@@ -35,7 +35,7 @@ Justo después de cerrar la anterior (ver el paso 7).
 - [ ] `npm run emails` y sube con el MCP los emails de workflows que usan esos datos: `00-bienvenida`, `04-haz-el-pago` y `08-plaza-confirmada` (ver [Cambiar un workflow con el MCP](emails/README.md#cambiar-un-workflow-con-el-mcp)).
 - [ ] `npm run emails:schedule`, revisa el plan y luego `npm run emails:schedule -- --apply`. Crea el anuncio `01` como borrador y programa las campañas previas al evento que ya tengan sus datos.
 - [ ] Sender: revisa el borrador de `01-anuncio-fecha-y-lugar` y envíalo (_Send_). Se envía una sola vez.
-- [ ] Web: completa los datos del principio de [`Event.full.jsx`](../src/pages/Event/Event.full.jsx) (año, fechas, venue y su mapa, de dónde sale el PyBus) y cambia [`Event.jsx`](../src/pages/Event/Event.jsx) a `./Event.full`. Mientras `ticketForm` y `price` estén en `null`, la página muestra la newsletter en lugar de los botones de inscripción y no muestra el precio: no dejes los formularios del año anterior.
+- [ ] Web: completa [`src/data/edition.js`](../src/data/edition.js) (fechas, venue y su mapa, de dónde sale el PyBus y las fotos del venue). Mientras `ticketForm` y `price` estén en `null`, la página muestra la newsletter en lugar de los botones de inscripción y no muestra el precio: no dejes los formularios del año anterior.
 - [ ] Web: activa el JSON-LD del evento en [`index.html`](../index.html) con las fechas y el venue nuevos (sin `offers` hasta que se abra la venta).
 - [ ] Fuera del repositorio: PR a la web de Python España ([python-spain/web-ng](https://github.com/python-spain/web-ng)), email a Events PSF y Community Ads de Read the Docs (ver la [guía](guia-organizadores-pycamp.md), _Web, formularios y comunicaciones_).
 
@@ -49,7 +49,7 @@ Antes de abrir la inscripción. Ver [Para una edición nueva](forms/README.md#ed
 - [ ] Completa los datos que usa cada formulario. El de **inscripción** necesita también `pybus_city`, `pybus_departure_date`, `pybus_meeting_point` y `projects_form_url`, así que el PyBus tiene que estar contratado antes. El de **becas** necesita `scholarships_answer_date`.
 - [ ] Para cada formulario: `npm run forms:api -- sync <nombre>`, revisa y `npm run forms:api -- update <nombre> docs/forms/build/<nombre>.sync.json` (ver [Cambiar un formulario](forms/README.md#cambiar-un-formulario)).
 - [ ] A mano en Google Forms: el mensaje al enviar, el de formulario cerrado, las preguntas de subir archivo, las imágenes y la negrita de lo que haya cambiado la API (`sync` lo lista en «A mano en Google Forms»). Compruébalo con `npm run forms:check -- <nombre>`.
-- [ ] Web: pon los enlaces a los formularios de inscripción y proyectos (`ticketForm` y `projectsForm`) y el precio (`price`) en la página del evento. Pon en `registrationOpens` la fecha y hora en que sale `02-inscripcion-pycampistas-anteriores` (por ejemplo `"2026-12-13T18:00:00+01:00"`): hasta entonces la página muestra la newsletter, y a esa hora aparecen los botones de reserva sin volver a publicar. Así se puede publicar la web con todo listo (por ejemplo, para `01-anuncio-fecha-y-lugar`) sin abrir la inscripción antes de tiempo. Desde ese momento cualquiera puede inscribirse: la preventa es un aviso, no una restricción. La próxima vez que se publique la web, pon `registrationOpens` en `null`.
+- [ ] Web: pon los enlaces a los formularios de inscripción y proyectos (`ticketForm` y `projectsForm`) y el precio (`price`) en [`src/data/edition.js`](../src/data/edition.js). Pon en `registrationOpens` la fecha y hora en que sale `02-inscripcion-pycampistas-anteriores` (por ejemplo `"2026-12-13T18:00:00+01:00"`): hasta entonces la página muestra la newsletter, y a esa hora aparecen los botones de reserva sin volver a publicar. Así se puede publicar la web con todo listo (por ejemplo, para `01-anuncio-fecha-y-lugar`) sin abrir la inscripción antes de tiempo. Desde ese momento cualquiera puede inscribirse: la preventa es un aviso, no una restricción. La próxima vez que se publique la web, pon `registrationOpens` en `null`.
 
 ## 4. Apertura de la inscripción
 
@@ -92,7 +92,7 @@ Además de lo que dice la [guía](guia-organizadores-pycamp.md) en _Cierre de ca
 - [ ] `edition.toml`: añade **Asistentes \<año\>** a `previous_attendees_groups`.
 - [ ] Sender: vacía el campo **Estado** de todo el mundo. Si no, el segmento «No inscritos» del año siguiente deja fuera a quien vino este año.
 - [ ] Web: crea la rama `<año>` desde `main` y actívala en Read the Docs (`pycamp.es/<año>/`). `main` pasa a ser la edición siguiente.
-- [ ] Añade a la página de ediciones anteriores ([`PreviousEditions.jsx`](../src/pages/PreviousEditions/PreviousEditions.jsx)) el proyecto ganador y la edición, con su álbum de fotos (el mismo enlace de `photos_url`).
+- [ ] Añade la edición a [`src/data/editions.js`](../src/data/editions.js), con su álbum de fotos (el mismo enlace de `photos_url`), y el proyecto ganador a la página de ediciones anteriores ([`PreviousEditions.jsx`](../src/pages/PreviousEditions/PreviousEditions.jsx)).
 - [ ] Revisa esta checklist: si algo cambió este año, actualízala.
 
 ## Si lo hace una IA

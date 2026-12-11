@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import Navbar from "../../components/Navbar/Navbar";
-import Footer from "../../components/Footer/Footer";
 import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
+import Icon from "../../components/Icon/Icon";
+import PageMeta from "../../components/PageMeta";
 import PhotoGallery from "../../components/PhotoGallery/PhotoGallery";
-import { iconCalendar, iconMapPin, iconArrowRight } from "../../assets";
+import SectionHead from "../../components/SectionHead";
 import { editions } from "../../data/editions";
+import { edition as next } from "../../data/edition";
 import Projects from "./Projects";
 import "./PastEdition.css";
 
@@ -14,27 +15,25 @@ import "./PastEdition.css";
 // The page shows it twice: under the intro and at the end.
 function Timeline({ edition, label }) {
   return (
-    <nav className="past-edition-timeline" aria-label={label}>
-      <div className="container">
-        <ol>
-          {[...editions].reverse().map((item) => (
-            <li key={item.year}>
-              <Link
-                to={`/previous-editions/${item.year}`}
-                aria-current={item === edition ? "page" : undefined}
-              >
-                {item.year}
-              </Link>
-            </li>
-          ))}
-          <li className="past-edition-timeline-next">
-            <Link to="/event">
-              Próxima
-              <img src={iconArrowRight} alt="" />
+    <nav className="timeline" aria-label={label}>
+      <ol className="container" role="list">
+        {[...editions].reverse().map((item) => (
+          <li key={item.year}>
+            <Link
+              to={`/previous-editions/${item.year}`}
+              aria-current={item === edition ? "page" : undefined}
+            >
+              {item.year}
             </Link>
           </li>
-        </ol>
-      </div>
+        ))}
+        <li className="timeline-next">
+          <Link to="/event">
+            Próxima
+            <Icon name="arrow" size={18} />
+          </Link>
+        </li>
+      </ol>
     </nav>
   );
 }
@@ -48,91 +47,91 @@ function PastEdition({ year }) {
   const number = editions.length - editions.indexOf(edition);
 
   return (
-    <div className="past-edition">
-      <Navbar />
+    <>
+      <PageMeta
+        title={`PyCamp ${edition.year}`}
+        description={`Así fue el PyCamp ${edition.year} en ${edition.venue} (${edition.location}): fotos y proyectos.`}
+      />
 
-      <main>
-        <section className="past-edition-intro">
-          <div className="container past-edition-intro-grid">
-            <div className="past-edition-intro-text">
-              <span className="past-edition-badge">
-                {number}.ª edición · finalizada
-              </span>
-              <h1 className="past-edition-title">
-                Así fue el{" "}
-                <span className="past-edition-title-highlight">
-                  PyCamp {edition.year}
+      <header className="past-intro">
+        <div className="container past-intro-grid">
+          <div className="past-intro-text">
+            <p className="past-badge">{number}.ª edición · finalizada</p>
+            <h1>
+              Así fue el{" "}
+              <span className="highlight">PyCamp {edition.year}</span>
+            </h1>
+            <p className="lead">
+              Cuatro días de proyectos, charlas y comunidad en {edition.venue}.
+              Un repaso a lo que vivimos, en fotos.
+            </p>
+            <ul className="past-meta" role="list">
+              <li>
+                <Icon name="calendar" size={20} />
+                {edition.date} de {edition.year}
+              </li>
+              <li>
+                <Icon name="pin" size={20} />
+                <span>
+                  <a
+                    href={edition.venueUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link"
+                  >
+                    {edition.venue}
+                  </a>
+                  , {edition.location}
                 </span>
-              </h1>
-              <p>
-                Cuatro días de proyectos, charlas y comunidad en {edition.venue}
-                . Un repaso a lo que vivimos, en fotos.
-              </p>
-              <ul className="past-edition-meta">
-                <li>
-                  <img src={iconCalendar} alt="" />
-                  {edition.date} de {edition.year}
-                </li>
-                <li>
-                  <img src={iconMapPin} alt="" />
-                  <span>
-                    <a
-                      href={edition.venueUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {edition.venue}
-                    </a>
-                    , {edition.location}
-                  </span>
-                </li>
-              </ul>
-              <Button variant="primary" href={edition.album}>
-                Ver el álbum completo
-              </Button>
-            </div>
-
-            {/* The group photo in front, the first photo of the list behind.
-                That one is left out of the wall, so no photo shows twice. */}
-            <div className="past-edition-stack">
-              <img src={photos[0].thumb} alt="" className="stack-back" />
-              <img
-                src={edition.cover}
-                alt={`Foto de grupo del PyCamp ${edition.year}`}
-                className="stack-front"
-              />
-            </div>
+              </li>
+            </ul>
+            <Button href={edition.album} arrow>
+              Ver el álbum completo
+            </Button>
           </div>
-        </section>
 
-        <Timeline edition={edition} label="Ediciones" />
-
-        <section className="past-edition-photos">
-          <div className="container">
-            <h2 className="past-edition-heading">
-              Momentos del PyCamp {edition.year}
-            </h2>
-            <PhotoGallery photos={photos.slice(1)} layout="masonry" />
+          {/* The group photo in front, the first photo of the list behind.
+              That one is left out of the wall, so no photo shows twice. */}
+          <div className="past-stack">
+            <img src={photos[0].thumb} alt="" className="past-stack-back" />
+            <img
+              src={edition.cover}
+              alt={`Foto de grupo del PyCamp ${edition.year}`}
+              className="past-stack-front"
+            />
           </div>
-        </section>
+        </div>
+      </header>
 
-        <Projects edition={edition} />
+      <Timeline edition={edition} label="Ediciones" />
 
-        <Timeline edition={edition} label="Ediciones (final de la página)" />
+      <section className="section section-alt" aria-labelledby="momentos-title">
+        <div className="container">
+          <SectionHead
+            center
+            id="momentos-title"
+            title={`Momentos del PyCamp ${edition.year}`}
+          />
+          <PhotoGallery photos={photos.slice(1)} layout="masonry" />
+        </div>
+      </section>
 
-        <CTA
-          title="¿Te lo perdiste?"
-          description="Mira cómo será la próxima edición y cómo apuntarte."
-          primaryButton={{ text: "Ver la próxima edición", to: "/event" }}
-          secondaryButton={{
-            text: "Todas las ediciones",
-            to: "/previous-editions",
-          }}
-        />
-      </main>
+      <Projects edition={edition} />
 
-      <Footer />
-    </div>
+      <Timeline edition={edition} label="Ediciones (final de la página)" />
+
+      <CTA
+        title="¿Te lo perdiste?"
+        text={`Mira cómo será el PyCamp ${next.year} y cómo apuntarte.`}
+      >
+        <Button to="/event" arrow>
+          Ver el PyCamp {next.year}
+        </Button>
+        <Button to="/previous-editions" variant="secondary">
+          Todas las ediciones
+        </Button>
+      </CTA>
+    </>
   );
 }
 

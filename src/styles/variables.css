@@ -1,69 +1,66 @@
+/* Design tokens. Colours, type and spacing come from here; components and
+   pages use these names, never raw values. */
 :root {
-  --surface-background: #faf8f5;
-  --surface-subtle: #f7f5ed;
-  --surface-muted: #efebe7;
-  --surface-accent: #eee7dd;
-  --surface-back2: #f6f4ee;
+  /* Surfaces: warm paper, as in a notebook left on a wooden table. */
+  --paper: #faf7f1;
+  --paper-2: #f2ece1;
+  --card: #fffdf9;
+  --line: #e5ddcf;
 
-  --text-primary: #30261d;
-  --text-secondary: #403326;
-  --text-muted: #756657;
-  --text-inverse: #faf8f5;
+  --ink: #1e1914;
+  --ink-2: #463b30;
+  --muted: #6b5e51; /* 5.6:1 on --paper */
 
-  --brand-green-light: #98da8b;
-  --brand-green-medium: #417d36;
-  --brand-green-dark: #2d5c23;
+  /* Forest greens: the brand. --green-300 only on --forest. */
+  --forest: #183a1c;
+  --forest-2: #20482a;
+  --green: #2f6b2a; /* 6.4:1 on --paper, for text and links */
+  --green-500: #417d36;
+  --green-300: #a5dc95;
+  --green-50: #e7f2e0;
 
-  --accent-neutral: #ead6c8;
-  --accent-earth: #6b472e;
-  --accent-campfire: #f47b25;
-  --accent-forest: #e8f3e2;
-  --accent-mustard: #edbf59;
+  /* Warm accents. Mustard for the main call to action, campfire orange for
+     small highlights (icons, numbers). */
+  --mustard: #f0c35a;
+  --mustard-2: #e6b244;
+  --campfire: #f47b25;
+  --campfire-50: #fdeee2;
 
-  --ui-border: #e2dacf;
-  --ui-border-subtle: #e8e2d9;
+  /* Type: Yeseva One for headings, Nunito for everything else. Sizes grow
+     with the viewport, from phone to desktop. */
+  --font-display: "Yeseva One", Georgia, serif;
+  --font-body: "Nunito", system-ui, sans-serif;
 
-  /* Font sizes. Change --font-size-base and the rest follow it. */
-  --font-size-base: 1rem; /* 16px */
-  --font-size-sm: calc(var(--font-size-base) * 0.875); /* 14px */
-  --font-size-md: calc(var(--font-size-base) * 1.125); /* 18px */
-  --font-size-lg: calc(var(--font-size-base) * 1.25); /* 20px */
-  --font-size-xl: calc(var(--font-size-base) * 1.5); /* 24px */
-  --font-size-2xl: calc(var(--font-size-base) * 1.75); /* 28px */
-  --font-size-3xl: calc(var(--font-size-base) * 2); /* 32px */
-  --font-size-4xl: calc(var(--font-size-base) * 2.25); /* 36px */
-  --font-size-5xl: calc(var(--font-size-base) * 2.5); /* 40px */
-  --font-size-6xl: calc(var(--font-size-base) * 3); /* 48px */
-  --font-size-7xl: calc(var(--font-size-base) * 3.75); /* 60px */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-3xl: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
 
-  --spacing-xs: 0.5rem; /* 8px */
-  --spacing-sm: 1rem; /* 16px */
-  --spacing-md: 1.5rem; /* 24px */
-  --spacing-lg: 2.5rem; /* 40px */
-  --spacing-xl: 4rem; /* 64px */
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --section: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
 
-  /* Height of the sticky navbar (see Navbar.css) */
-  --navbar-height: 3.75rem; /* 60px */
+  --radius-sm: 0.625rem;
+  --radius: 1.25rem;
+  --radius-lg: 2rem;
+  --radius-full: 999px;
 
-  --radius-sm: 0.5rem; /* 8px */
-  --radius-md: 1rem; /* 16px */
-  --radius-lg: 1.5rem; /* 24px */
+  --shadow: 0 1px 2px rgb(30 25 20 / 0.06), 0 8px 24px rgb(30 25 20 / 0.06);
+  --shadow-lg:
+    0 2px 4px rgb(30 25 20 / 0.06), 0 24px 48px -12px rgb(30 25 20 / 0.18);
 
-  /* How far the green fades down from the top of each page's first section.
-     A fixed length (not a %) so every page matches the homepage, however
-     tall its first section is. */
-  --hero-fade: 15.5rem; /* 248px */
-}
-
-/* Single column: the homepage hero is taller, so its fade is longer. */
-@media (max-width: 64em) {
-  :root {
-    --hero-fade: 28rem; /* 448px */
-  }
-}
-
-@media (max-width: 48em) {
-  :root {
-    --hero-fade: 23.75rem; /* 380px */
-  }
+  /* Height of the floating navbar plus its margin, so anchors don't hide
+     their target behind it. */
+  --navbar-space: 5.5rem;
 }

@@ -1,349 +1,227 @@
-.past-edition {
-  min-height: 100vh;
+/* Intro: text on the left, two stacked photos on the right */
+.past-intro {
+  padding-block: clamp(2.5rem, 2rem + 4vw, 5rem);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, var(--green-50), transparent 70%),
+    var(--paper);
 }
 
-.past-edition-heading {
-  font-size: var(--font-size-4xl);
-  text-align: center;
-  color: var(--text-primary);
-  margin-bottom: var(--spacing-lg);
-}
-
-/* Intro: text on the left, two stacked photos on the right. */
-.past-edition-intro {
-  /* Same green fade as the homepage: fixed length, see --hero-fade. */
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-background) 100%
-  );
-  padding: var(--spacing-xl) 0;
-}
-
-.past-edition-intro-grid {
+.past-intro-grid {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: var(--spacing-xl);
+  gap: var(--space-7);
   align-items: center;
 }
 
-/* Brown, not green: this edition is over. */
-.past-edition-badge {
-  display: inline-block;
+.past-intro-text {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+/* Brown, not green: this edition is over */
+.past-badge {
   padding: 0.375rem 0.875rem;
-  border-radius: 999px;
-  background: var(--surface-accent);
-  color: var(--accent-earth);
-  font-size: var(--font-size-sm);
+  border-radius: var(--radius-full);
+  background: var(--paper-2);
+  color: #6b472e;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.past-edition-title {
-  font-size: var(--font-size-7xl);
-  line-height: 1.15;
-  color: var(--text-primary);
-  margin: var(--spacing-sm) 0;
+.past-meta {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--muted);
 }
 
-.past-edition-title-highlight {
-  color: var(--brand-green-medium);
-}
-
-.past-edition-intro-text > p {
-  color: var(--text-muted);
-  font-size: var(--font-size-lg);
-  line-height: 1.6;
-  margin-bottom: var(--spacing-md);
-}
-
-.past-edition-meta {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--spacing-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-  color: var(--text-muted);
-  font-size: var(--font-size-md);
-}
-
-.past-edition-meta li {
+.past-meta li {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--space-2);
 }
 
-.past-edition-meta a {
-  color: var(--brand-green-medium);
-  font-weight: 600;
-}
-
-.past-edition-meta a:hover {
-  color: var(--brand-green-dark);
-}
-
-.past-edition-meta img {
-  width: 1.25rem;
-  height: 1.25rem;
+.past-meta .icon {
   flex-shrink: 0;
-  opacity: 0.7;
+  color: var(--green-500);
 }
 
-.past-edition-stack {
+.past-stack {
   position: relative;
   aspect-ratio: 4 / 3;
-  margin-right: var(--spacing-md);
+  margin-inline: var(--space-4);
 }
 
-.past-edition-stack img {
+.past-stack img {
   position: absolute;
   width: 88%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border: 0.5rem solid #fff;
   border-radius: var(--radius-lg);
-  border: 6px solid var(--surface-background);
-  box-shadow: 0 10px 40px rgba(107, 71, 46, 0.2);
+  box-shadow: var(--shadow-lg);
 }
 
-.past-edition-stack .stack-back {
+.past-stack-back {
   top: 0;
   right: 0;
   transform: rotate(4deg);
   filter: saturate(0.7);
 }
 
-.past-edition-stack .stack-front {
+.past-stack-front {
   bottom: 0;
   left: 0;
   transform: rotate(-2deg);
 }
 
-/* Timeline: the years joined by a line. */
-.past-edition-timeline {
-  background: var(--surface-background);
-  padding: var(--spacing-md) 0;
+@media (min-width: 62em) {
+  .past-intro-grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-8);
+  }
 }
 
-.past-edition-timeline ol {
-  list-style: none;
-  margin: 0 auto;
-  padding: 0;
-  max-width: 56rem;
+/* Timeline: the years joined by a line. Scrolls sideways if they don't
+   fit. */
+.timeline {
+  padding-block: var(--space-5);
+}
+
+.timeline ol {
+  position: relative;
   display: flex;
   justify-content: space-between;
-  gap: var(--spacing-xs);
-  position: relative;
+  gap: var(--space-2);
+  max-width: 56rem;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.past-edition-timeline ol::before {
+.timeline ol::before {
   content: "";
   position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
+  inset-inline: calc(var(--gutter) + 1.5rem);
   top: 50%;
   height: 2px;
-  background: var(--ui-border);
+  background: var(--line);
 }
 
-.past-edition-timeline li {
+.timeline li {
   position: relative;
 }
 
-.past-edition-timeline a {
+.timeline a {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.375rem 1rem;
-  border-radius: 999px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--ui-border);
-  color: var(--text-muted);
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  color: var(--muted);
   font-weight: 700;
   text-decoration: none;
   transition:
-    background 0.2s,
+    background-color 0.2s,
     color 0.2s;
 }
 
-.past-edition-timeline a:hover {
-  color: var(--brand-green-dark);
-  background: var(--accent-forest);
+.timeline a:hover {
+  background: var(--green-50);
+  color: var(--green);
 }
 
-.past-edition-timeline a[aria-current="page"] {
-  background: var(--brand-green-medium);
-  border-color: var(--brand-green-dark);
-  color: var(--text-inverse);
+.timeline a[aria-current="page"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--paper);
 }
 
-.past-edition-timeline-next a,
-.past-edition-timeline-next a:hover {
-  background: var(--accent-mustard);
-  border-color: var(--brand-green-dark);
-  color: var(--brand-green-dark);
+.timeline-next a,
+.timeline-next a:hover {
+  border-color: transparent;
+  background: var(--mustard);
+  color: var(--ink);
 }
 
-.past-edition-timeline-next img {
-  width: 1rem;
-  height: 1rem;
-}
-
-.past-edition-photos {
-  background: var(--surface-back2);
-  padding: var(--spacing-xl) 0;
-}
-
-/* Closing block: points to the edition being organized now. */
-@media (max-width: 64em) {
-  .past-edition-intro-grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
-  }
-
-  .past-edition-title {
-    font-size: var(--font-size-6xl);
-  }
-}
-
-@media (max-width: 48em) {
-  .past-edition-intro {
-    padding: var(--spacing-lg) 0;
-  }
-
-  .past-edition-title {
-    font-size: var(--font-size-4xl);
-  }
-
-  .past-edition-intro-text > p,
-  .past-edition-meta {
-    font-size: var(--font-size-base);
-  }
-
-  .past-edition-heading {
-    font-size: var(--font-size-2xl);
-  }
-
-  /* Scrolls sideways if the years don't fit. */
-  .past-edition-timeline ol {
-    overflow-x: auto;
-  }
-
-  .past-edition-timeline a {
-    padding: 0.25rem 0.75rem;
-  }
-}
-
-/* ---------- Projects ---------- */
-
-.past-edition-projects {
-  background: var(--surface-background);
-  padding: var(--spacing-xl) 0;
-}
-
-.past-edition-projects .past-edition-heading {
-  margin-bottom: var(--spacing-sm);
-}
-
-.projects-intro {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: var(--font-size-md);
-  line-height: 1.6;
-  max-width: 40rem;
-  margin: 0 auto var(--spacing-lg);
-}
-
-/* Photo of the board next to the list */
-.projects-photo-list {
+/* Projects: photo of the board next to the list */
+.board {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-xl);
+  gap: var(--space-7);
   align-items: start;
-  max-width: 72rem;
-  margin: 0 auto;
 }
 
-.projects-photo-list figure {
-  margin: 0;
-  position: sticky;
-  top: var(--spacing-md);
-}
-
-/* Same size on every edition's page, whatever the photo's shape. */
-.projects-photo-list figure img {
+/* Same size on every edition's page, whatever the photo's shape */
+.board img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius-lg);
-  box-shadow: 0 10px 40px rgba(107, 71, 46, 0.2);
+  box-shadow: var(--shadow-lg);
   transform: rotate(-1.5deg);
 }
 
-.projects-photo-list figcaption {
-  margin-top: var(--spacing-sm);
+.board figcaption {
+  margin-top: var(--space-4);
   text-align: center;
-  color: var(--text-muted);
-  font-size: var(--font-size-sm);
+  font-size: var(--text-sm);
+  color: var(--muted);
 }
 
-.projects-photo-list ol {
-  list-style: none;
+.board-list {
   counter-reset: project;
-  margin: 0;
-  padding: 0;
+  border-top: 1px solid var(--line);
 }
 
-.projects-photo-list li {
+.board-list li {
   counter-increment: project;
-  border-bottom: 1px solid var(--ui-border);
+  border-bottom: 1px solid var(--line);
 }
 
-.projects-photo-list a {
+.board-list a {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  column-gap: var(--spacing-sm);
-  padding: var(--spacing-sm) 0;
-  color: var(--text-muted);
+  grid-template-columns: 3rem 1fr;
+  padding-block: var(--space-4);
   text-decoration: none;
 }
 
-.projects-photo-list a::before {
+/* Orange numbers, as on every edition's page */
+.board-list a::before {
   content: counter(project, decimal-leading-zero);
   grid-row: span 2;
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-xl);
-  color: var(--accent-campfire);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  color: var(--campfire);
 }
 
-.projects-photo-list-name {
+.board-list-name {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  font-size: var(--font-size-lg);
+  gap: var(--space-2);
+  font-size: var(--text-lg);
   font-weight: 700;
-  color: var(--text-secondary);
 }
 
-.projects-photo-list-name img {
-  width: 1rem;
-  height: 1rem;
-  opacity: 0.5;
+.board-list-name .icon {
+  color: var(--muted);
 }
 
-.projects-photo-list a:hover .projects-photo-list-name {
-  color: var(--brand-green-dark);
+.board-list a:hover .board-list-name {
+  color: var(--green);
 }
 
-@media (max-width: 48em) {
-  .projects-photo-list {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
+@media (min-width: 62em) {
+  .board {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
   }
 
-  .projects-photo-list figure {
-    position: static;
+  .board figure {
+    position: sticky;
+    top: calc(var(--navbar-space) + var(--space-4));
   }
 }

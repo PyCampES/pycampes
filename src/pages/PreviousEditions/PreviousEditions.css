@@ -1,378 +1,150 @@
-.previous-editions {
-  min-height: 100vh;
+.editions-section {
+  padding-top: var(--space-4);
 }
 
-/* Same green fade as the homepage (see --hero-fade). It goes on main, not
-   on the hero, because the hero is shorter than the fade: the next
-   section is transparent so the fade carries on behind it. */
-.previous-editions main {
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade)
-  );
-}
-
-/* Hero Section */
-.editions-hero {
-  background: transparent; /* the fade is on main, see above */
-  padding-top: var(--spacing-xl);
-  padding-bottom: var(--spacing-xs);
-}
-
-.editions-hero-container {
-  text-align: center;
-}
-
-.editions-title {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-7xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
-  margin-bottom: var(--spacing-md);
-}
-
-.title-primary {
-  color: var(--text-primary);
-}
-
-.title-highlight {
-  color: var(--brand-green-medium);
-}
-
-.editions-description {
-  color: var(--text-muted);
-  font-size: var(--font-size-lg);
-  line-height: 1.5;
-  max-width: 48rem;
-  margin: 0 auto var(--spacing-lg);
-}
-
-.editions-subtitle {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-4xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
-  color: var(--text-primary);
-  margin: 0 auto var(--spacing-lg);
-  text-align: center;
-}
-
-/* Photo Gallery Section */
-.photo-gallery {
-  background: transparent;
-  padding: var(--spacing-lg) 0;
-}
-
-.photo-gallery-container {
+/* One card per edition; the newest one twice as wide on wide screens */
+.editions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
-  gap: var(--spacing-md);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5);
 }
 
-.photo-card {
+/* The newest one takes the left half, the other four a 2x2 grid on the
+   right */
+@media (min-width: 62em) {
+  .editions {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .editions li:not(:first-child) .edition-card-year {
+    font-size: var(--text-xl);
+  }
+
+  .editions li:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+.edition-card {
   position: relative;
-  background: var(--surface-subtle);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-md);
-  padding: var(--spacing-md) var(--spacing-md);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  align-items: end;
+  height: 100%;
+  min-height: 20rem;
+  padding: var(--space-5);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
 }
 
-.photo-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
-}
-
-.photo-placeholder {
-  width: 100%;
-  aspect-ratio: 1;
-  background: var(--surface-background);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  margin-bottom: var(--spacing-sm);
-}
-
-.photo-placeholder img {
+.edition-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-sm);
+  transition: transform 0.5s;
 }
 
-.photo-placeholder .placeholder-icon {
-  width: 4rem;
-  height: 4rem;
-  opacity: 0.5;
-  object-fit: contain;
-}
-
-.photo-label {
-  color: var(--text-muted);
-  font-size: var(--font-size-md);
-  font-weight: 500;
-  line-height: 1.5;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-xs);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-/* The link covers the whole card, so the card is clickable */
-.photo-label::after,
-.project-link::after {
+.edition-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-md);
+  z-index: -1;
+  background: linear-gradient(to top, rgb(10 20 10 / 0.9) 10%, transparent 70%);
 }
 
-.photo-card:hover .photo-label,
-.project-card:hover .project-link {
-  color: var(--brand-green-dark);
+.edition-card:hover img {
+  transform: scale(1.04);
 }
 
-.photo-label:focus-visible,
-.project-link:focus-visible {
-  outline: none;
+.edition-card-body {
+  display: grid;
+  gap: var(--space-1);
 }
 
-.photo-card:has(.photo-label:focus-visible),
-.project-card:has(.project-link:focus-visible) {
-  outline: 2px solid var(--brand-green-dark);
-  outline-offset: 2px;
+.edition-card-number {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-300);
 }
 
-.external-icon {
-  width: 1rem;
-  height: 1rem;
-  opacity: 0.7;
+.edition-card-year {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.1;
 }
 
-.photo-card:hover .external-icon {
-  opacity: 1;
-}
-
-.photo-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.25rem;
-  margin-top: 0.25rem;
-}
-
-.photo-meta-item {
+.edition-card-meta {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  color: var(--text-muted);
-  font-size: var(--font-size-sm);
-  line-height: 1.5;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  opacity: 0.9;
 }
 
-.photo-meta-item img {
-  width: 1rem;
-  height: 1rem;
+.edition-card-meta .icon {
   flex-shrink: 0;
-  opacity: 0.6;
 }
 
-/* Projects Section */
-.projects {
-  background: linear-gradient(
-    180deg,
-    rgba(250, 248, 245, 1) 0%,
-    rgba(246, 244, 238, 1) 37.5%
-  );
-  padding: var(--spacing-xl) 0;
-}
-
-.projects-title {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-4xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
-  color: var(--text-primary);
-  text-align: center;
-  margin-bottom: var(--spacing-md);
-}
-
-.projects-description {
-  color: var(--text-muted);
-  font-size: var(--font-size-md);
-  line-height: 1.67;
-  text-align: center;
-  max-width: 40rem;
-  margin: 0 auto var(--spacing-xl);
-}
-
-.projects-grid {
+.edition-card-arrow {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
-  gap: var(--spacing-md);
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--forest);
+  transition: transform 0.2s;
 }
 
-.project-card {
-  position: relative;
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
-  padding: var(--spacing-lg);
+.edition-card:hover .edition-card-arrow {
+  transform: rotate(-45deg);
+}
+
+/* Featured projects */
+.featured-projects {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-rows: auto auto auto;
-  gap: var(--spacing-xs) var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-4);
+}
+
+.featured-projects a {
+  display: flex;
+  align-items: start;
+  gap: var(--space-4);
+  height: 100%;
+  text-decoration: none;
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 }
 
-.project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
+.featured-projects a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
 }
 
-.project-icon {
-  grid-row: 1 / 4;
-  grid-column: 1;
-  width: 2.25rem;
-  height: 2.25rem;
-  background: var(--accent-forest);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand-green-medium);
+.featured-projects a > span {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+}
+
+.featured-projects strong {
+  font-size: var(--text-md);
+}
+
+.featured-projects .icon {
   flex-shrink: 0;
-}
-
-.project-name {
-  grid-row: 1;
-  grid-column: 2;
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: -0.45px;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.project-description {
-  grid-row: 2;
-  grid-column: 2 / 4;
-  font-size: var(--font-size-base);
-  line-height: 1.875;
-  letter-spacing: -0.45px;
-  color: var(--text-muted);
-  margin: 0;
-}
-
-.project-link {
-  grid-row: 3;
-  grid-column: 2;
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  color: var(--text-muted);
-  font-size: var(--font-size-base);
-  line-height: 1.875;
-  letter-spacing: -0.45px;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.project-link img {
-  transition: transform 0.2s ease;
-}
-
-.project-card:hover .project-link img {
-  transform: translateX(4px);
-}
-
-.external-link {
-  grid-row: 1;
-  grid-column: 3;
-  width: 1.25rem;
-  height: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.project-card:hover .external-link {
-  transform: translateY(-2px) scale(1.05);
-}
-
-/* Responsive Design */
-@media (max-width: 64em) {
-  .editions-hero-container,
-  .photo-gallery-container,
-  .projects-container {
-    padding: 0 var(--spacing-lg);
-  }
-
-  .editions-title {
-    font-size: var(--font-size-6xl);
-  }
-
-  .editions-subtitle {
-    font-size: var(--font-size-2xl);
-  }
-
-  .projects-grid {
-    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-  }
-}
-
-@media (max-width: 48em) {
-  .editions-hero-container,
-  .photo-gallery-container,
-  .projects-container {
-    padding: 0 var(--spacing-sm);
-  }
-
-  .editions-title {
-    font-size: var(--font-size-4xl);
-  }
-
-  .editions-description {
-    font-size: var(--font-size-md);
-  }
-
-  .editions-subtitle {
-    font-size: var(--font-size-xl);
-  }
-
-  .photo-gallery-container {
-    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .projects-title {
-    font-size: var(--font-size-2xl);
-  }
-
-  .projects-description {
-    font-size: var(--font-size-base);
-  }
+  color: var(--green);
 }

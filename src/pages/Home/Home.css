@@ -1,414 +1,406 @@
-.home {
-  min-height: 100vh;
-}
-
-/* Hero Section */
+/* Hero: text on the left and the group photo on the right, filling the
+   screen under the navbar. One column on narrow screens. */
 .hero {
-  /* Same green fade as the homepage: fixed length, see --hero-fade. */
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-back2) 100%
-  );
-  padding: var(--spacing-xl) var(--spacing-md);
-  /* The hero fills the screen under the navbar, so "¿Qué es el PyCamp?" only
-     shows after scrolling. svh: the height with the mobile browser's bars
-     shown, so nothing jumps when they hide. */
-  min-height: calc(100vh - var(--navbar-height));
-  min-height: calc(100svh - var(--navbar-height));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.hero-container {
-  width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-xl);
-  /* The photo spans the text column, from the "PyCamp España" label to the
-     bottom of the buttons */
-  align-items: stretch;
+  align-items: center;
+  min-height: calc(100svh - var(--navbar-space));
+  padding-block: var(--space-6) var(--space-8);
+  background:
+    radial-gradient(50rem 30rem at 0% 0%, var(--green-50), transparent 70%),
+    var(--paper);
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  background: var(--accent-forest);
-  color: var(--brand-green-dark);
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  margin-bottom: var(--spacing-md);
-}
-
-.hero-title {
-  font-size: var(--font-size-6xl);
-  line-height: 1.15;
-  color: var(--text-primary);
-  margin-bottom: var(--spacing-md);
-}
-
-.hero-title .highlight {
-  color: var(--brand-green-medium);
-}
-
-/* Key facts, in one line on desktop */
-.hero-facts {
-  list-style: none;
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: var(--spacing-lg);
-}
-
-.hero-facts li {
-  background: var(--surface-subtle);
-  border: 1px solid var(--ui-border);
-  border-radius: 999px;
-  padding: 0.4rem 0.9rem;
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.hero-description {
-  color: var(--text-muted);
-  font-size: var(--font-size-lg);
-  line-height: 1.8;
-  margin-bottom: var(--spacing-lg);
-  max-width: 38rem;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: var(--spacing-sm);
-  flex-wrap: wrap;
-}
-
-.hero-image img {
-  border-radius: var(--radius-lg);
-  border: 2px solid var(--surface-background);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* About Section */
-.about {
-  background: var(--surface-back2);
-  padding: var(--spacing-xl) var(--spacing-md);
-}
-
-.about-title {
-  font-size: var(--font-size-5xl);
-  text-align: center;
-  margin-bottom: var(--spacing-sm);
-  color: var(--text-primary);
-}
-
-.about-title .highlight {
-  color: var(--brand-green-medium);
-}
-
-.about-subtitle {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: var(--font-size-lg);
-  max-width: 40rem;
-  margin: 0 auto var(--spacing-xl);
-}
-
-/* "¿Qué es el PyCamp?" as the steps of an edition, each with a photo */
-.steps-grid {
-  list-style: none;
+.hero-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-md);
-}
-
-.step-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  margin-bottom: var(--spacing-sm);
-}
-
-/* "PASO 1", a small label above the title */
-.step-number {
-  display: block;
-  color: var(--brand-green-medium);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 0.3rem;
-}
-
-.step-title {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  color: var(--text-secondary);
-  margin-bottom: 0.25rem;
-}
-
-.step-description {
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-/* "¿Vienes sin conocer a nadie?" */
-.strangers {
-  background: var(--surface-background);
-  padding: var(--spacing-xl) var(--spacing-md);
-}
-
-.strangers-container {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: var(--spacing-xl);
+  gap: var(--space-7);
   align-items: center;
 }
 
-/* Two photos stacked like prints on a table */
-.strangers-photos {
+.hero-text {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+/* "Código, naturaleza" always fits on one line, as large as the column
+   allows */
+.hero h1 {
+  font-size: min(10.5cqi, 5.5rem);
+  line-height: 1.05;
+}
+
+.hero-lead {
+  max-width: 34rem;
+  font-size: var(--text-lg);
+  color: var(--ink-2);
+}
+
+.hero .buttons {
+  margin-top: var(--space-2);
+}
+
+.hero-media {
   position: relative;
-  height: 30rem;
+}
+
+.hero-media .photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Floating card on the photo that leads to the next edition */
+.hero-next {
+  position: absolute;
+  left: clamp(-1.5rem, -2vw, -0.75rem);
+  bottom: clamp(-1.75rem, -2vw, -1rem);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+  line-height: 1.3;
+  transition: transform 0.2s;
+}
+
+.hero-next:hover {
+  transform: translateY(-2px);
+}
+
+.hero-next > .icon {
+  color: var(--green);
+}
+
+.hero-next-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  background: var(--forest);
+  color: var(--green-300);
+}
+
+.hero-next strong,
+.hero-next-label,
+.hero-next-place {
+  display: block;
+}
+
+.hero-next-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.hero-next strong {
+  font-size: var(--text-md);
+}
+
+.hero-next-place {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+@media (min-width: 62em) {
+  .hero-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .hero-media .photo {
+    aspect-ratio: 5 / 6;
+    max-height: 70svh;
+  }
+}
+
+/* What it is not: three crossed-out words */
+.not-this {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.not-this li {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+@media (max-width: 40em) {
+  .not-this {
+    gap: var(--space-3);
+  }
+
+  .not-this li {
+    grid-template-columns: 7.5rem 1fr;
+    align-items: baseline;
+    padding: var(--space-4);
+  }
+
+  .not-this-name {
+    font-size: var(--text-lg);
+  }
+
+  .not-this p {
+    font-size: var(--text-base);
+  }
+}
+
+.not-this-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--muted);
+}
+
+.not-this s {
+  text-decoration-color: var(--campfire);
+  text-decoration-thickness: 3px;
+}
+
+.not-this p {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+/* The six steps of an edition */
+.steps-title {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-xl);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-7) var(--space-5);
+}
+
+.step .photo {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-4);
+}
+
+.step h4 {
+  margin-block: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+}
+
+/* "¿Vienes sin conocer a nadie?": two tilted selfies next to the text */
+.strangers {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.strangers-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 32rem;
+  margin-inline: auto;
 }
 
 .strangers-photos img {
-  position: absolute;
-  width: 62%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: var(--radius-lg);
-  border: 6px solid #fff;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  border: 0.5rem solid #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
 }
 
 .strangers-photos img:first-child {
-  top: 0;
-  left: 0;
-  transform: rotate(-4deg);
+  transform: rotate(-4deg) translateX(8%);
 }
 
 .strangers-photos img:last-child {
-  right: 0;
-  bottom: 0;
-  transform: rotate(3deg);
+  transform: rotate(3deg) translate(-8%, 10%);
 }
 
-/* The heading's size follows this column's width (cqi), see below */
+/* Always two lines, as large as the column allows */
 .strangers-text {
   container-type: inline-size;
 }
 
-/* Never bigger than 4xl, and small enough for the question to fit in one
-   line of the column */
 .strangers-title {
-  font-size: min(var(--font-size-4xl), 6.6cqi);
-  line-height: 1.2;
-  color: var(--text-primary);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--space-4);
+  font-size: min(6cqi, 3rem);
 }
 
-/* Always two lines: the question, then the green answer */
-.strangers-title-line {
+.strangers-title span {
   display: block;
-  white-space: nowrap;
 }
 
-.strangers-title .highlight {
-  color: var(--brand-green-medium);
-}
-
-.strangers-lead {
-  color: var(--text-muted);
-  font-size: var(--font-size-md);
-  line-height: 1.7;
-  margin-bottom: var(--spacing-md);
-}
-
-.strangers-list {
-  list-style: none;
+.checklist {
   display: grid;
-  gap: 0.9rem;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
 }
 
-.strangers-list li {
+.checklist li {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--ink-2);
+}
+
+.checklist .icon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--green-500);
+}
+
+@media (min-width: 62em) {
+  .strangers {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-8);
+  }
+}
+
+/* Past editions: numbers and one tile per edition */
+.editions-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-6);
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.editions-head .section-head {
+  margin-bottom: 0;
+}
+
+.stats {
+  display: flex;
+  gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats dd {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  color: var(--green-300);
+}
+
+.stats dt {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* A row that scrolls sideways on narrow screens */
+.edition-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(13rem, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+
+.edition-strip li {
+  scroll-snap-align: start;
+}
+
+.edition-tile {
   position: relative;
-  padding-left: 2rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-.strangers-list li::before {
-  content: "✓";
-  position: absolute;
-  top: 0.1rem;
-  left: 0;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  background: var(--accent-forest);
-  color: var(--brand-green-medium);
-  font-size: 0.8rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.strangers-list strong {
-  color: var(--text-secondary);
-}
-
-.strangers-list a {
-  color: var(--brand-green-medium);
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-/* Sponsors Section */
-.sponsors {
-  background: var(--surface-background);
-  padding: var(--spacing-xl) var(--spacing-md);
-}
-
-/* The three logos in a row, the same size, split by thin lines */
-.sponsors-list {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-}
-
-.sponsors-list li + li {
-  border-left: 1px solid var(--ui-border);
-}
-
-.sponsor {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-sm);
-  padding: 0 var(--spacing-xl);
+  justify-content: end;
+  aspect-ratio: 3 / 4;
+  padding: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: #fff;
   text-decoration: none;
+  isolation: isolate;
 }
 
-.sponsor-label {
-  color: var(--brand-green-medium);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.edition-tile img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
 }
 
-.sponsor img {
-  height: 8rem;
-  width: auto;
-  max-width: 13rem;
-  object-fit: contain;
-  transition: transform 0.2s ease;
+.edition-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.7), transparent 55%);
 }
 
-.sponsor:hover img {
+.edition-tile:hover img {
   transform: scale(1.05);
 }
 
-.sponsor-name {
-  color: var(--text-muted);
-  font-weight: 600;
+.edition-tile-year {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1;
 }
 
-.sponsor:hover .sponsor-name {
-  color: var(--brand-green-medium);
+.edition-tile-place {
+  font-size: var(--text-sm);
+  opacity: 0.9;
 }
 
-/* Responsive */
-@media (max-width: 64em) {
-  .hero-container,
-  .strangers-container {
-    grid-template-columns: 1fr;
-  }
-
-  /* The group photo first, so the page opens with people */
-  .hero-image {
-    order: -1;
-  }
-
-  .hero-title {
-    font-size: var(--font-size-4xl);
-  }
-
-  .steps-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .strangers-photos {
-    height: 22rem;
-  }
-
-  .hero-container,
-  .about-container {
-    padding: var(--spacing-md) var(--spacing-md);
-  }
+/* Community logos */
+.community {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-4);
+  max-width: 56rem;
+  margin-inline: auto;
 }
 
-@media (max-width: 48em) {
-  /* One logo under another, split by lines across */
-  .sponsors-list {
-    flex-direction: column;
-    align-items: center;
-  }
+.community a {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
 
-  .sponsors-list li {
-    width: 100%;
-    max-width: 20rem;
-    padding: var(--spacing-md) 0;
-  }
+.community a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
 
-  .sponsors-list li + li {
-    border-left: 0;
-    border-top: 1px solid var(--ui-border);
-  }
+.community img {
+  height: 6rem;
+  width: auto;
+  object-fit: contain;
+}
 
-  .hero-container,
-  .about-container {
-    padding: var(--spacing-sm) var(--spacing-sm);
-  }
-
-  .hero {
-    padding-top: var(--spacing-md);
-  }
-
-  .hero-container {
-    gap: var(--spacing-md);
-  }
-
-  .hero-title {
-    font-size: var(--font-size-3xl);
-  }
-
-  .hero-facts {
-    flex-wrap: wrap;
-  }
-
-  .strangers-title {
-    font-size: min(var(--font-size-3xl), 6.6cqi);
-  }
-
-  .hero-description {
-    font-size: var(--font-size-md);
-  }
-
-  .about-title {
-    font-size: var(--font-size-3xl);
-  }
-
-  .steps-grid {
-    grid-template-columns: 1fr;
-  }
+.community-name {
+  font-weight: 700;
+  color: var(--ink-2);
 }

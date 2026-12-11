@@ -1,39 +1,20 @@
-import Button from "../Button/Button";
 import "./CTA.css";
 
-function CTA({
-  title,
-  description,
-  primaryButton,
-  secondaryButton,
-  background = "green",
-}) {
+// The dark green card that closes a page: a title, a sentence and its
+// buttons (children). photo is optional and sits on the right on wide
+// screens.
+function CTA({ title, text, photo, children }) {
   return (
-    <section className={`cta-section cta-${background}`}>
-      <div className="container cta-container">
-        <h2 className="cta-title">{title}</h2>
-
-        {description && <p className="cta-description">{description}</p>}
-
-        <div className="cta-buttons">
-          {primaryButton && (
-            <Button
-              variant={primaryButton.variant || "primary"}
-              to={primaryButton.to}
-              href={primaryButton.href}
-            >
-              {primaryButton.text}
-            </Button>
-          )}
-
-          {secondaryButton && (
-            <Button
-              variant={secondaryButton.variant || "secondary"}
-              to={secondaryButton.to}
-              href={secondaryButton.href}
-            >
-              {secondaryButton.text}
-            </Button>
+    <section className="section cta" aria-labelledby="cta-title">
+      <div className="container">
+        <div className={`cta-card ${photo ? "cta-with-photo" : ""}`}>
+          <div className="cta-text">
+            <h2 id="cta-title">{title}</h2>
+            {text && <p>{text}</p>}
+            <div className="buttons">{children}</div>
+          </div>
+          {photo && (
+            <img src={photo} alt="" className="cta-photo" loading="lazy" />
           )}
         </div>
       </div>

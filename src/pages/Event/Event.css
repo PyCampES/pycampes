@@ -1,0 +1,321 @@
+/* Hero: title and facts on the left, the booking card on the right */
+.event-hero {
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) var(--space-6);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, var(--green-50), transparent 70%),
+    var(--paper);
+}
+
+.event-hero-grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.event-hero-text {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.event-hero h1 {
+  font-size: clamp(3rem, 2rem + 5vw, 6rem);
+  line-height: 1;
+}
+
+.event-facts {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.event-facts > div {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.event-facts dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.event-facts dd {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.event-facts strong,
+.event-facts .link {
+  font-size: var(--text-lg);
+}
+
+@media (min-width: 48em) {
+  .event-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+}
+
+.booking-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.booking-price {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2.5rem + 2vw, 4rem);
+  line-height: 1;
+  color: var(--forest);
+}
+
+.booking-price span {
+  margin-top: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--muted);
+}
+
+.booking-points {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--line);
+}
+
+.booking-points li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.booking-points .icon {
+  flex-shrink: 0;
+  color: var(--green-500);
+}
+
+.booking-note {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+@media (min-width: 62em) {
+  .event-hero-grid {
+    grid-template-columns: 1fr 24rem;
+    gap: var(--space-8);
+  }
+}
+
+/* What the ticket includes */
+.includes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-6) var(--space-5);
+}
+
+.includes li {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.includes h3 {
+  margin-bottom: var(--space-1);
+}
+
+/* How to book: four numbered cards */
+.booking-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-4);
+}
+
+.booking-steps li {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.booking-step-number {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--mustard);
+  font-weight: 700;
+}
+
+.booking-steps-action {
+  margin-top: var(--space-6);
+}
+
+.booking-steps-action .btn {
+  width: auto;
+}
+
+/* A typical day: a vertical list on narrow screens, five columns on wide
+   ones */
+.day {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.day-part {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  align-content: start;
+}
+
+.day-part img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.day-time {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--green-300);
+  color: var(--forest);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.day-part h3 {
+  margin-bottom: var(--space-1);
+}
+
+.day-footer {
+  margin-top: var(--space-7);
+  max-width: 40rem;
+}
+
+@media (min-width: 62em) {
+  .day {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .day-part {
+    grid-template-columns: 1fr;
+  }
+
+  .day-part img {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* Project idea and quick questions, side by side */
+.idea {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.idea-card {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  align-content: start;
+  padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+.idea-card h2,
+.quick-faqs h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+}
+
+.quick-faqs {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  align-content: start;
+}
+
+.quick-faqs ul {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.quick-faqs li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.quick-faqs li a .icon {
+  flex-shrink: 0;
+  color: var(--green);
+  transition: transform 0.2s;
+}
+
+.quick-faqs li a:hover {
+  color: var(--green);
+}
+
+.quick-faqs li a:hover .icon {
+  transform: translateX(4px);
+}
+
+@media (min-width: 62em) {
+  .idea {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+/* Bar at the bottom of the screen once the booking card is scrolled past */
+.booking-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(calc(100% - 2 * var(--space-3)), 34rem);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--forest);
+  color: var(--paper);
+  box-shadow: var(--shadow-lg);
+  transform: translate(-50%, calc(100% + 2rem));
+  transition: transform 0.3s ease;
+}
+
+.booking-bar.visible {
+  transform: translate(-50%, 0);
+}
+
+.booking-bar p {
+  display: grid;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.booking-bar span {
+  font-size: var(--text-sm);
+  color: #c9d6c3;
+}

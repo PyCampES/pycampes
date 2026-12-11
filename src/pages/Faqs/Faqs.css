@@ -1,259 +1,125 @@
-.faqs {
-  min-height: 100vh;
+.faqs-search {
+  position: relative;
+  width: min(100%, 36rem);
+  margin-top: var(--space-3);
 }
 
-/* Same green fade as the homepage (see --hero-fade). It goes on main, not
-   on the hero, because the hero is shorter than the fade: the next
-   section is transparent so the fade carries on behind it. */
-.faqs main {
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-back2) calc(var(--hero-fade) * 2)
-  );
+.faqs-search .icon {
+  position: absolute;
+  top: 50%;
+  left: 1.25rem;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
 }
 
-/* Hero Section */
-.faqs-hero {
-  background: transparent; /* the fade is on main, see above */
-  padding-top: var(--spacing-xl);
-  padding-bottom: var(--spacing-xs);
-}
-
-.faqs-hero-container {
-  text-align: center;
-}
-
-.faqs-title {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-7xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
-  margin-bottom: var(--spacing-md);
-}
-
-.title-primary {
-  color: var(--text-primary);
-}
-
-.title-highlight {
-  color: var(--brand-green-medium);
-}
-
-.faqs-description {
-  color: var(--text-muted);
-  font-size: var(--font-size-md);
-  line-height: 1.67;
-  letter-spacing: -0.45px;
-  margin-bottom: var(--spacing-lg);
-}
-
-/* FAQ List Section */
-.faqs-list-section {
-  background: transparent;
-  padding: var(--spacing-xl) 0;
-}
-
-.faqs-accordion {
-  max-width: 54rem;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-}
-
-.faq-item {
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
-  overflow: hidden;
-  transition: box-shadow 0.2s;
-}
-
-.faq-item:hover {
-  box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
-}
-
-.faq-question {
+.faqs-search input {
   width: 100%;
-  background: transparent;
-  border: none;
-  padding: var(--spacing-md) var(--spacing-lg);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 0.2s;
+  min-height: 3.5rem;
+  padding: 0 1.25rem 0 3.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  font-size: var(--text-md);
+  box-shadow: var(--shadow);
 }
 
-.faq-question:hover {
-  background: rgba(232, 243, 226, 0.3);
+.faqs-search input:focus-visible {
+  outline-offset: 0;
 }
 
-.faq-question-content {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  flex: 1;
+.faqs-section {
+  padding-top: var(--space-6);
 }
 
-.faq-question-content span {
-  color: var(--text-secondary);
-  font-size: var(--font-size-base);
-  font-weight: 700;
-  line-height: 1.875;
-  letter-spacing: -0.45px;
+/* Topics on the left (sticky) and the questions on the right. On narrow
+   screens the topics become a row of chips above. */
+.faqs-layout {
+  display: grid;
+  gap: var(--space-6);
 }
 
-.question-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex-shrink: 0;
-  color: var(--brand-green-medium);
-}
-
-.chevron-icon {
-  flex-shrink: 0;
-  color: var(--text-muted);
-  transition: transform 0.3s ease;
-}
-
-.faq-item.active .chevron-icon {
-  transform: rotate(180deg);
-}
-
-.faq-answer {
-  padding: 0 var(--spacing-lg) var(--spacing-md);
-  animation: slideDown 0.3s ease;
-}
-
-.faq-answer p {
-  color: var(--text-muted);
-  font-size: var(--font-size-base);
-  line-height: 1.875;
-  letter-spacing: -0.45px;
-  margin: 0 0 var(--spacing-sm) 0;
-  padding-left: 2.5rem;
-}
-
-.faq-answer p:last-child {
-  margin-bottom: 0;
-}
-
-.faq-answer ul {
-  color: var(--text-muted);
-  font-size: var(--font-size-base);
-  line-height: 1.875;
-  letter-spacing: -0.45px;
-  margin: 0 0 var(--spacing-sm) 0;
-  padding-left: 3.75rem;
-  list-style-type: disc;
-}
-
-.faq-answer ul:last-child {
-  margin-bottom: 0;
-}
-
-.faq-answer li {
-  margin-bottom: var(--spacing-xs);
-}
-
-.faq-answer li:last-child {
-  margin-bottom: 0;
-}
-
-.faq-answer strong {
-  color: var(--text-secondary);
-  font-weight: 700;
-}
-
-.faq-answer a,
-.scholarship-link {
-  color: var(--brand-green-medium);
-  font-weight: 700;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.faq-answer a:hover,
-.scholarship-link:hover {
-  color: var(--brand-green-dark);
-  text-decoration: underline;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    max-height: 0;
-  }
-  to {
-    opacity: 1;
-    max-height: 125rem;
-  }
-}
-
-@media (max-width: 64em) {
-  .faqs-hero-container,
-  .faqs-list-container,
-  .faqs-cta-container {
-    padding: 0 var(--spacing-lg);
-  }
-
-  .faqs-title {
-    font-size: var(--font-size-6xl);
-  }
-}
-
-@media (max-width: 48em) {
-  .faqs-hero-container,
-  .faqs-list-container {
-    padding: 0 var(--spacing-sm);
-  }
-
-  .faqs-title {
-    font-size: var(--font-size-4xl);
-  }
-
-  .faqs-description {
-    font-size: var(--font-size-base);
-  }
-
-  .faq-answer p,
-  .faq-answer ul {
-    padding-left: 0;
-  }
-}
-
-/* Links to each topic, under the title */
 .faqs-topics {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: var(--spacing-md);
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .faqs-topics a {
-  background: var(--surface-subtle);
-  border: 1px solid var(--ui-border);
-  border-radius: 999px;
-  padding: 0.45rem 1rem;
-  color: var(--brand-green-dark);
-  font-size: var(--font-size-sm);
+  display: block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  font-size: var(--text-sm);
   font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink-2);
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.faqs-topics a:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+@media (min-width: 62em) {
+  .faqs-layout {
+    grid-template-columns: 15rem 1fr;
+    gap: var(--space-8);
+  }
+
+  .faqs-aside nav {
+    position: sticky;
+    top: calc(var(--navbar-space) + var(--space-4));
+  }
+
+  .faqs-topics {
+    flex-direction: column;
+  }
+
+  .faqs-topics a {
+    border: 0;
+    background: none;
+    padding: 0.5rem 0;
+    font-size: var(--text-base);
+  }
+}
+
+.faqs-list {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 50rem;
 }
 
 .faqs-topic-title {
-  font-size: var(--font-size-2xl);
-  color: var(--text-primary);
-  margin: var(--spacing-lg) 0 var(--spacing-sm);
-  scroll-margin-top: 5rem;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
 }
 
-.faqs-accordion + .faqs-accordion {
-  margin-top: var(--spacing-sm);
+.faqs-empty {
+  font-size: var(--text-md);
+  color: var(--muted);
+}
+
+.faqs-contact {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.faqs-contact h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xl);
+}
+
+/* Let the row of topics scroll instead of widening the page */
+.faqs-aside,
+.faqs-list {
+  min-width: 0;
 }

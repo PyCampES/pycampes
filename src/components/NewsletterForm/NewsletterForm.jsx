@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { iconMail } from "../../assets";
+import Icon from "../Icon/Icon";
 import "./NewsletterForm.css";
 
 // Sender.net embedded form ("Newsletter").
@@ -32,21 +32,16 @@ function loadSender() {
   window.sender(SENDER_ACCOUNT_ID);
 }
 
-const DEFAULT_TITLE = "Únete a nuestra comunidad";
-const DEFAULT_DESCRIPTION = (
-  <>
-    Suscríbete a nuestra newsletter para recibir noticias sobre el próximo
-    PyCamp,
-    <br />
-    ¡te avisaremos cuando salgan las próximas entradas!
-  </>
-);
+const DEFAULT_TITLE = "Te avisamos del próximo PyCamp";
+const DEFAULT_DESCRIPTION =
+  "Un email cuando abra la inscripción y, de vez en cuando, las novedades del PyCamp. Nada más.";
 
 // `title` and `description` let a page adapt the text to its context (e.g. the
 // event page before registration opens). The form itself comes from Sender.
 function NewsletterForm({
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
+  id,
 }) {
   useEffect(() => {
     loadSender();
@@ -65,28 +60,29 @@ function NewsletterForm({
   }, []);
 
   return (
-    <section className="newsletter">
-      <div className="newsletter-container">
-        <div className="newsletter-text">
-          <div className="newsletter-icon">
-            <img src={iconMail} alt="" />
+    <section className="newsletter" id={id} aria-labelledby="newsletter-title">
+      <div className="container">
+        <div className="newsletter-card">
+          <div className="newsletter-text">
+            <span className="icon-badge icon-badge-warm">
+              <Icon name="mail" />
+            </span>
+            <h2 id="newsletter-title">{title}</h2>
+            <p className="muted">{description}</p>
           </div>
 
-          <h2 className="newsletter-title">{title}</h2>
-          <p className="newsletter-description">{description}</p>
-        </div>
-
-        <div className="newsletter-action">
-          <div
-            className="sender-form-field newsletter-form"
-            data-sender-form-id={SENDER_FORM_EMBED_HASH}
-          />
-
-          <p className="newsletter-legal">
-            Al suscribirte aceptas recibir emails informativos sobre el PyCamp.
-            Utilizamos Sender como plataforma de email marketing y puedes darte
-            de baja en cualquier momento desde el pie de nuestros emails.
-          </p>
+          <div className="newsletter-action">
+            <div
+              className="sender-form-field newsletter-form"
+              data-sender-form-id={SENDER_FORM_EMBED_HASH}
+            />
+            <p className="newsletter-legal">
+              Al suscribirte aceptas recibir emails informativos sobre el
+              PyCamp. Utilizamos Sender como plataforma de email marketing y
+              puedes darte de baja en cualquier momento desde el pie de nuestros
+              emails.
+            </p>
+          </div>
         </div>
       </div>
     </section>

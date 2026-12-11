@@ -1,108 +1,59 @@
 .newsletter {
-  background: linear-gradient(
-    180deg,
-    rgba(246, 244, 238, 1) 0%,
-    rgba(250, 248, 245, 1) 36%
-  );
-  padding: var(--spacing-xl) var(--spacing-md);
+  padding-block: var(--section);
+}
+
+/* No double gap when the next section has the same background */
+.newsletter + .section:not(.section-alt, .section-dark) {
+  padding-top: 0;
 }
 
 /* Text on one side, the form on the other. Sender's form is an iframe of
    fixed width (424px) with the field above the button, so it gets its own
    column. On narrow screens everything stacks. */
-.newsletter-container {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: var(--spacing-md);
-  text-align: center;
-  background: var(--surface-subtle);
-  border: 2px solid var(--surface-muted);
-  border-radius: var(--radius-md);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 1);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-}
-
-.newsletter-text,
-.newsletter-action {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-}
-
-.newsletter-icon {
-  width: 3.5rem;
-  height: 3.5rem;
-  background: rgba(244, 123, 37, 0.18);
-  border-radius: var(--radius-sm);
-  display: flex;
+.newsletter-card {
+  display: grid;
+  gap: var(--space-6);
   align-items: center;
-  justify-content: center;
-  margin: 0 auto;
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
 
-.newsletter-icon img {
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
+.newsletter-text {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
 }
 
-.newsletter-title {
-  font-size: var(--font-size-3xl);
-  margin: 0;
-  text-wrap: balance;
-}
-
-.newsletter-description {
-  color: var(--text-secondary);
-  font-size: var(--font-size-base);
-  line-height: 1.8;
-  margin: 0;
-  text-wrap: balance;
+.newsletter-text p {
+  max-width: 32rem;
+  font-size: var(--text-md);
 }
 
 .newsletter-action {
-  align-items: center;
+  display: grid;
+  gap: var(--space-3);
 }
 
+/* Room for Sender's form while it loads, so the page doesn't jump */
 .newsletter-form {
   width: 100%;
   max-width: 424px;
-  margin: 0 auto;
+  min-height: 8rem;
 }
 
 .newsletter-legal {
-  margin: 0;
+  max-width: 424px;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--text-muted);
+  color: var(--muted);
 }
 
 @media (min-width: 56em) {
-  .newsletter-container {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 28rem;
-    gap: var(--spacing-lg);
-    align-items: center;
-    padding: var(--spacing-md) var(--spacing-lg);
-    text-align: left;
-  }
-
-  .newsletter-icon {
-    margin: 0;
-  }
-
-  .newsletter-title,
-  .newsletter-description {
-    text-wrap: pretty;
-  }
-
-  .newsletter-action {
-    align-items: stretch;
-  }
-
-  .newsletter-form {
-    margin: 0;
+  .newsletter-card {
+    grid-template-columns: minmax(0, 1fr) 27rem;
+    gap: var(--space-7);
   }
 }
