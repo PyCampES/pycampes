@@ -195,7 +195,6 @@
    line of the column */
 .strangers-title {
   font-size: min(var(--font-size-4xl), 6.6cqi);
-  line-height: 1.2;
   color: var(--text-primary);
   margin-bottom: var(--spacing-sm);
 }

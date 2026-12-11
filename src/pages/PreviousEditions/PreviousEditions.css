@@ -27,9 +27,7 @@
 }
 
 .editions-subtitle {
-  font-family: "Yeseva One", serif;
   font-size: var(--font-size-4xl);
-  line-height: 1.2;
   letter-spacing: -0.45px;
   color: var(--text-primary);
   margin: 0 auto var(--spacing-lg);
@@ -50,15 +48,12 @@
 
 .photo-card {
   position: relative;
-  background: var(--surface-subtle);
   border: 1px solid var(--ui-border);
-  border-radius: var(--radius-md);
   padding: var(--spacing-md) var(--spacing-md);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
@@ -179,9 +174,7 @@
 }
 
 .projects-title {
-  font-family: "Yeseva One", serif;
   font-size: var(--font-size-4xl);
-  line-height: 1.2;
   letter-spacing: -0.45px;
   color: var(--text-primary);
   text-align: center;
@@ -205,15 +198,11 @@
 
 .project-card {
   position: relative;
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
   padding: var(--spacing-lg);
   display: grid;
   grid-template-columns: auto 1fr auto;
   grid-template-rows: auto auto auto;
   gap: var(--spacing-xs) var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
@@ -246,7 +235,6 @@
   line-height: 1.5;
   letter-spacing: -0.45px;
   color: var(--text-secondary);
-  margin: 0;
 }
 
 .project-description {
@@ -256,7 +244,6 @@
   line-height: 1.875;
   letter-spacing: -0.45px;
   color: var(--text-muted);
-  margin: 0;
 }
 
 .project-link {

@@ -106,7 +106,7 @@ function Diversity() {
 
             <div className="values-grid">
               {coreValues.map((value, index) => (
-                <article key={index} className="value-card">
+                <article key={index} className="card value-card">
                   <div className="value-icon">
                     <img src={value.icon} alt="" />
                   </div>
@@ -153,7 +153,7 @@ function Diversity() {
               {faqs.map((faq, index) => (
                 <article
                   key={index}
-                  className={`faq-item ${openAccordion === index ? "active" : ""}`}
+                  className={`card faq-item ${openAccordion === index ? "active" : ""}`}
                 >
                   <button
                     className="faq-question"
@@ -184,7 +184,7 @@ function Diversity() {
 
         {/* Report Section */}
         <section className="report-section">
-          <div className="report-container">
+          <div className="card report-container">
             <div className="report-icon">
               <img src={iconMail} alt="" />
             </div>

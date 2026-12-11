@@ -51,7 +51,6 @@
 
 .past-edition-meta {
   list-style: none;
-  padding: 0;
   margin: 0 0 var(--spacing-lg);
   display: flex;
   flex-direction: column;
@@ -120,7 +119,6 @@
 .past-edition-timeline ol {
   list-style: none;
   margin: 0 auto;
-  padding: 0;
   max-width: 56rem;
   display: flex;
   justify-content: space-between;
@@ -257,7 +255,6 @@
 }
 
 .projects-photo-list figure {
-  margin: 0;
   position: sticky;
   top: var(--spacing-md);
 }
@@ -282,8 +279,6 @@
 .projects-photo-list ol {
   list-style: none;
   counter-reset: project;
-  margin: 0;
-  padding: 0;
 }
 
 .projects-photo-list li {

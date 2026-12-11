@@ -101,7 +101,7 @@ function Event() {
 
             <div className="ticket-grid">
               {ticketIncludes.map((item, index) => (
-                <div key={index} className="ticket-card">
+                <div key={index} className="card ticket-card">
                   <div className="ticket-icon">
                     <img src={item.icon} alt="" />
                   </div>
@@ -135,7 +135,7 @@ function Event() {
                       <div className="timeline-line"></div>
                     )}
                   </div>
-                  <div className="timeline-card">
+                  <div className="card timeline-card">
                     <span className="timeline-day">{day.day}</span>
                     <h3>{day.title}</h3>
                     <p>{day.description}</p>

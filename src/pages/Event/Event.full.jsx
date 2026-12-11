@@ -261,7 +261,7 @@ function Event() {
             </p>
 
             <div className="event-info-cards">
-              <div className="info-card">
+              <div className="card info-card">
                 <div className="info-icon">
                   <img src={iconCalendar} alt="" />
                 </div>
@@ -270,7 +270,7 @@ function Event() {
                 <p className="info-description">{datesDescription}</p>
               </div>
 
-              <div className="info-card">
+              <div className="card info-card">
                 <div className="info-icon">
                   <img src={iconMapPin} alt="" />
                 </div>
@@ -363,7 +363,7 @@ function Event() {
 
             <div className="ticket-grid">
               {ticketIncludes.map((item, index) => (
-                <div key={index} className="ticket-card">
+                <div key={index} className="card ticket-card">
                   <div className="ticket-icon">
                     <img src={item.icon} alt="" />
                   </div>
@@ -437,7 +437,7 @@ function Event() {
             </p>
             <div className="day-schedule">
               {daySchedule.map((part) => (
-                <div key={part.time} className="day-part">
+                <div key={part.time} className="card day-part">
                   <img src={part.photo} alt={part.alt} loading="lazy" />
                   <span className="day-part-time">{part.time}</span>
                   <h3>{part.title}</h3>
@@ -457,7 +457,7 @@ function Event() {
 
         {/* Project Idea Section */}
         <section id="project-idea" className="project-idea-section">
-          <div className="project-idea-container">
+          <div className="card project-idea-container">
             <div className="idea-icon">
               <img src={iconBulb} alt="" />
             </div>

@@ -556,7 +556,7 @@ function Faqs() {
                     <article
                       id={`${FAQ_HASH_PREFIX}${faq.id}`}
                       key={faq.id}
-                      className={`faq-item ${openAccordion === index ? "active" : ""}`}
+                      className={`card faq-item ${openAccordion === index ? "active" : ""}`}
                     >
                       <button
                         className="faq-question"

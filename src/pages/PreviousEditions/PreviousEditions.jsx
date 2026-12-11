@@ -55,7 +55,7 @@ function PreviousEditions() {
           <h2 className="editions-subtitle">Momentos de PyCamps anteriores</h2>
           <div className="container photo-gallery-container">
             {editions.map((edition) => (
-              <article key={edition.year} className="photo-card">
+              <article key={edition.year} className="card photo-card">
                 <div className="photo-placeholder">
                   {edition.cover ? (
                     <img src={edition.cover} alt={`PyCamp ${edition.year}`} />
@@ -105,7 +105,7 @@ function PreviousEditions() {
 
             <div className="projects-grid">
               {projects.map((project, index) => (
-                <article key={index} className="project-card">
+                <article key={index} className="card project-card">
                   <div className="project-icon">
                     <img src={iconProjectGithub} alt="" />
                   </div>

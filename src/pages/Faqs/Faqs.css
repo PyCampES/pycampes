@@ -41,10 +41,6 @@
 }
 
 .faq-item {
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   overflow: hidden;
   transition: box-shadow 0.2s;
 }

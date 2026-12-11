@@ -69,11 +69,7 @@
 }
 
 .info-card {
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
   padding: var(--spacing-md);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   text-align: left;
 }
 
@@ -160,11 +156,7 @@
 }
 
 .ticket-card {
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
   padding: var(--spacing-md);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-sm);
@@ -348,12 +340,8 @@
 }
 
 .day-part {
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
   overflow: hidden;
   padding-bottom: var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
 }
 
 .day-part img {
@@ -426,9 +414,6 @@
   max-width: 56rem;
   margin: 0 auto;
   padding: var(--spacing-xl) var(--spacing-lg);
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
   text-align: center;
   box-shadow: 0 1px 20px rgba(238, 231, 221, 1);
 }
