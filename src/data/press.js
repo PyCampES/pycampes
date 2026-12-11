@@ -145,6 +145,7 @@ export const press = [
     type: "video",
     title: "Lightning Talk",
     source: "PyConES 2019",
+    author: "Manuel Kaufmann",
     date: "2019-10",
     lang: "es",
     url: "https://www.youtube.com/watch?v=4Bi8iJkRs4g",
