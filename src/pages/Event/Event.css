@@ -1,9 +1,5 @@
 /* Styles shared by both versions of the event page (see Event.jsx). */
 
-.event-page {
-  min-height: 100vh;
-}
-
 /* Same background as the sections around it, instead of its own gradient */
 .event-page .newsletter {
   background: var(--surface-back2);

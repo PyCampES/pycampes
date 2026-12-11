@@ -1,17 +1,11 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import Navbar from "../../components/Navbar/Navbar";
+import { Link } from "react-router-dom";
 import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
-import Footer from "../../components/Footer/Footer";
+import Accordion from "../../components/Accordion/Accordion";
 import { iconQuestionCircle } from "../../assets";
 import "./Faqs.css";
 
-const FAQ_HASH_PREFIX = "faq-";
-
 function Faqs() {
-  const location = useLocation();
-
   const faqs = [
     {
       id: "que-es",
@@ -460,23 +454,6 @@ function Faqs() {
     },
   ];
 
-  // Each FAQ is linkable as /faqs#faq-<id> (the 13-que-llevo email links to
-  // #faq-comida-y-bebida). Don't change an id once it's been shared.
-  let selectedFaq = 0;
-  if (location.hash.startsWith(`#${FAQ_HASH_PREFIX}`)) {
-    const anchor = location.hash.slice(FAQ_HASH_PREFIX.length + 1);
-    const found = faqs.findIndex((faq) => faq.id === anchor);
-    if (found !== -1) {
-      selectedFaq = found;
-    }
-  }
-
-  const [openAccordion, setOpenAccordion] = useState(selectedFaq);
-
-  const toggleAccordion = (index) => {
-    setOpenAccordion(openAccordion === index ? null : index);
-  };
-
   // The FAQs grouped by topic, by id, in this order. A FAQ that is in no
   // group is not shown.
   const topics = [
@@ -517,8 +494,6 @@ function Faqs() {
 
   return (
     <div className="faqs">
-      <Navbar />
-
       <main className="page-fade">
         <section className="faqs-hero">
           <div className="container faqs-hero-container">
@@ -540,58 +515,21 @@ function Faqs() {
 
         <section className="faqs-list-section">
           <div className="container faqs-list-container">
-            {topics.map((topic) => (
+            {topics.map((topic, index) => (
               <div
                 className="faqs-accordion"
                 key={topic.id}
                 id={`tema-${topic.id}`}
               >
                 <h2 className="faqs-topic-title">{topic.title}</h2>
-                {topic.faqs.map((id) => {
-                  const index = faqs.findIndex((faq) => faq.id === id);
-                  const faq = faqs[index];
-                  return (
-                    <article
-                      id={`${FAQ_HASH_PREFIX}${faq.id}`}
-                      key={faq.id}
-                      className={`card faq-item ${openAccordion === index ? "active" : ""}`}
-                    >
-                      <button
-                        className="faq-question"
-                        onClick={() => toggleAccordion(index)}
-                        aria-expanded={openAccordion === index}
-                      >
-                        <div className="faq-question-content">
-                          <img
-                            src={iconQuestionCircle}
-                            alt=""
-                            className="question-icon"
-                          />
-                          <span>{faq.question}</span>
-                        </div>
-                        <svg
-                          className="chevron-icon"
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                        >
-                          <polyline
-                            points="18 15 12 9 6 15"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </button>
-
-                      {openAccordion === index && (
-                        <div className="faq-answer">{faq.answer}</div>
-                      )}
-                    </article>
-                  );
-                })}
+                <Accordion
+                  name="faqs"
+                  icon={iconQuestionCircle}
+                  items={topic.faqs.map((id) =>
+                    faqs.find((faq) => faq.id === id)
+                  )}
+                  openFirst={index === 0}
+                />
               </div>
             ))}
           </div>
@@ -617,8 +555,6 @@ function Faqs() {
           }}
         />
       </main>
-
-      <Footer />
     </div>
   );
 }

@@ -1,0 +1,121 @@
+.accordion-item {
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
+  }
+
+  & summary {
+    padding: var(--spacing-md) var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    /* Without the triangle that browsers add by default */
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: rgba(232, 243, 226, 0.3);
+    }
+  }
+
+  & summary span {
+    flex: 1;
+    color: var(--text-secondary);
+    font-weight: 700;
+    line-height: 1.875;
+    letter-spacing: -0.45px;
+  }
+}
+
+.accordion-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.accordion-chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-left: var(--spacing-xs);
+  opacity: 0.6;
+  transition: transform 0.3s ease;
+
+  [open] > summary & {
+    transform: rotate(180deg);
+  }
+}
+
+/* The answer's text lines up with the question's, after the icon */
+.accordion-answer {
+  padding: 0 var(--spacing-lg) var(--spacing-md);
+  animation: slideDown 0.3s ease;
+
+  & p,
+  & ul {
+    color: var(--text-muted);
+    line-height: 1.875;
+    letter-spacing: -0.45px;
+    margin-bottom: var(--spacing-sm);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  & p {
+    padding-left: 2.5rem;
+  }
+
+  & ul {
+    padding-left: 3.75rem;
+  }
+
+  @media (max-width: 48em) {
+    & p,
+    & ul {
+      padding-left: 0;
+    }
+  }
+
+  & li {
+    margin-bottom: var(--spacing-xs);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  & strong {
+    color: var(--text-secondary);
+  }
+
+  & a {
+    color: var(--brand-green-medium);
+    font-weight: 700;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--brand-green-dark);
+      text-decoration: underline;
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 125rem;
+  }
+}

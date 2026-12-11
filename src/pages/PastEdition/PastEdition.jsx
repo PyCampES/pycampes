@@ -1,6 +1,4 @@
 import { Link } from "react-router-dom";
-import Navbar from "../../components/Navbar/Navbar";
-import Footer from "../../components/Footer/Footer";
 import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
 import PhotoGallery from "../../components/PhotoGallery/PhotoGallery";
@@ -49,8 +47,6 @@ function PastEdition({ year }) {
 
   return (
     <div className="past-edition">
-      <Navbar />
-
       <main>
         <section className="page-fade past-edition-intro">
           <div className="container past-edition-intro-grid">
@@ -128,8 +124,6 @@ function PastEdition({ year }) {
           }}
         />
       </main>
-
-      <Footer />
     </div>
   );
 }

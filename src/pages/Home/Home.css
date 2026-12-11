@@ -1,7 +1,3 @@
-.home {
-  min-height: 100vh;
-}
-
 /* Hero Section */
 .hero {
   padding: var(--spacing-xl) var(--spacing-md);

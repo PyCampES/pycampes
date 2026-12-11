@@ -1,8 +1,6 @@
-import { useState } from "react";
-import Navbar from "../../components/Navbar/Navbar";
 import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
-import Footer from "../../components/Footer/Footer";
+import Accordion from "../../components/Accordion/Accordion";
 import {
   iconHeart,
   iconUsersGroup,
@@ -10,19 +8,12 @@ import {
   iconMessage,
   iconCheckCircle,
   iconDangerTriangle,
-  iconChevronUp,
   iconMail,
   iconExternalLinkGreen,
 } from "../../assets";
 import "./Diversity.css";
 
 function Diversity() {
-  const [openAccordion, setOpenAccordion] = useState(0);
-
-  const toggleAccordion = (index) => {
-    setOpenAccordion(openAccordion === index ? null : index);
-  };
-
   const coreValues = [
     {
       title: "Respeto Mutuo",
@@ -82,8 +73,6 @@ function Diversity() {
 
   return (
     <div className="diversity">
-      <Navbar />
-
       <main>
         <section className="page-fade diversity-hero">
           <div className="container diversity-hero-container">
@@ -147,34 +136,12 @@ function Diversity() {
             </p>
 
             <div className="faq-list">
-              {faqs.map((faq, index) => (
-                <article
-                  key={index}
-                  className={`card faq-item ${openAccordion === index ? "active" : ""}`}
-                >
-                  <button
-                    className="faq-question"
-                    onClick={() => toggleAccordion(index)}
-                    aria-expanded={openAccordion === index}
-                  >
-                    <div className="faq-question-content">
-                      <img
-                        src={iconDangerTriangle}
-                        alt=""
-                        className="warning-icon"
-                      />
-                      <span>{faq.question}</span>
-                    </div>
-                    <img src={iconChevronUp} alt="" className="chevron-icon" />
-                  </button>
-
-                  {openAccordion === index && (
-                    <div className="faq-answer">
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
-                </article>
-              ))}
+              <Accordion
+                name="conducta"
+                icon={iconDangerTriangle}
+                items={faqs}
+                openFirst
+              />
             </div>
           </div>
         </section>
@@ -231,8 +198,6 @@ function Diversity() {
           }}
         />
       </main>
-
-      <Footer />
     </div>
   );
 }
