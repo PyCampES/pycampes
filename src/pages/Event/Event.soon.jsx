@@ -41,7 +41,7 @@ function Event() {
     {
       icon: iconPuzzle,
       title: "Actividades complementarias",
-      subtitle: "juegos de rol y de mesa, basket, ping pong...",
+      subtitle: "juegos de rol y de mesa, truco, basket, ping pong...",
     },
   ];
 
