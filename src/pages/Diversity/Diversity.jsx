@@ -86,11 +86,10 @@ function Diversity() {
 
       <main>
         {/* Hero / Intro Section */}
-        <section className="diversity-hero">
+        <section className="page-fade diversity-hero">
           <div className="container diversity-hero-container">
-            <h1 className="diversity-title">
-              <span className="title-primary">Código de</span>{" "}
-              <span className="title-highlight">Conducta</span>
+            <h1 className="page-title">
+              Código de <span className="highlight">Conducta</span>
             </h1>
             <p className="diversity-description">
               PyCamp es un evento de la comunidad que busca mejorar la

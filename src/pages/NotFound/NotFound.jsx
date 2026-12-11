@@ -10,16 +10,15 @@ function NotFound() {
       <Navbar />
 
       <main>
-        <section className="not-found-hero">
+        <section className="page-fade not-found-hero">
           <div className="container not-found-container">
             <p className="not-found-code">404</p>
-            <h1 className="not-found-title">
-              <span className="title-primary">Página</span>{" "}
-              <span className="title-highlight">no encontrada</span>
+            <h1 className="page-title not-found-title">
+              Página <span className="highlight">no encontrada</span>
             </h1>
             <p className="not-found-description">
-              La página que buscas no existe o se ha movido. Puede que el
-              enlace esté roto o que la dirección sea incorrecta.
+              La página que buscas no existe o se ha movido. Puede que el enlace
+              esté roto o que la dirección sea incorrecta.
             </p>
             <div className="not-found-actions">
               <Button

@@ -2,42 +2,20 @@
   min-height: 100vh;
 }
 
-/* Same green fade as the homepage (see --hero-fade). It goes on main, not
-   on the hero, because the hero is shorter than the fade: the next
-   section is transparent so the fade carries on behind it. */
+/* The green fade goes on main (see .page-fade), not on the hero, because the
+   hero is shorter than the fade. */
 .previous-editions main {
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade)
-  );
+  --fade-to: var(--surface-background);
 }
 
 /* Hero Section */
 .editions-hero {
-  background: transparent; /* the fade is on main, see above */
   padding-top: var(--spacing-xl);
   padding-bottom: var(--spacing-xs);
 }
 
 .editions-hero-container {
   text-align: center;
-}
-
-.editions-title {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-7xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
-  margin-bottom: var(--spacing-md);
-}
-
-.title-primary {
-  color: var(--text-primary);
-}
-
-.title-highlight {
-  color: var(--brand-green-medium);
 }
 
 .editions-description {
@@ -322,11 +300,6 @@
 
 /* Responsive Design */
 @media (max-width: 64em) {
-
-  .editions-title {
-    font-size: var(--font-size-6xl);
-  }
-
   .editions-subtitle {
     font-size: var(--font-size-2xl);
   }
@@ -337,11 +310,6 @@
 }
 
 @media (max-width: 48em) {
-
-  .editions-title {
-    font-size: var(--font-size-4xl);
-  }
-
   .editions-description {
     font-size: var(--font-size-md);
   }

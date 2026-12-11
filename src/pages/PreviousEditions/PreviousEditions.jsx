@@ -37,13 +37,12 @@ function PreviousEditions() {
     <div className="previous-editions">
       <Navbar />
 
-      <main>
+      <main className="page-fade">
         {/* Hero Section */}
         <section className="editions-hero">
           <div className="container editions-hero-container">
-            <h1 className="editions-title">
-              <span className="title-primary">Ediciones</span>{" "}
-              <span className="title-highlight">Anteriores</span>
+            <h1 className="page-title">
+              Ediciones <span className="highlight">Anteriores</span>
             </h1>
             <p className="editions-description">
               Descubre todo lo que vivimos en ediciones pasadas

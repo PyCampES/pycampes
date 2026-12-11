@@ -75,11 +75,10 @@ function Event() {
 
       <main>
         {/* Coming Soon Intro */}
-        <section className="event-intro">
+        <section className="page-fade event-intro">
           <div className="container event-intro-container">
-            <h1 className="event-main-title">
-              <span className="primary-text">PyCamp</span>
-              <span className="highlight-text"> 2027</span>
+            <h1 className="page-title event-main-title">
+              PyCamp <span className="highlight">2027</span>
             </h1>
             <p className="event-subtitle">
               Estamos planeando la próxima edición. Las fechas, el venue y la

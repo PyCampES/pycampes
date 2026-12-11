@@ -125,7 +125,7 @@ function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="hero">
+        <section className="page-fade hero">
           <div className="container hero-container">
             <div className="hero-content">
               <p className="hero-eyebrow">PyCamp España</p>

@@ -250,11 +250,10 @@ function Event() {
 
       <main>
         {/* Intro Section */}
-        <section className="event-intro">
+        <section className="page-fade event-intro">
           <div className="container event-intro-container">
-            <h1 className="event-main-title">
-              <span className="primary-text">PyCamp</span>
-              <span className="highlight-text"> {year}</span>
+            <h1 className="page-title event-main-title">
+              PyCamp <span className="highlight">{year}</span>
             </h1>
             <p className="event-subtitle">
               Prepárate para una experiencia inmersiva de programación en la

@@ -11,13 +11,7 @@
 
 /* Intro: text on the left, two stacked photos on the right. */
 .past-edition-intro {
-  /* Same green fade as the homepage: fixed length, see --hero-fade. */
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-background) 100%
-  );
+  --fade-to: var(--surface-background);
   padding: var(--spacing-xl) 0;
 }
 
@@ -46,10 +40,6 @@
   line-height: 1.15;
   color: var(--text-primary);
   margin: var(--spacing-sm) 0;
-}
-
-.past-edition-title-highlight {
-  color: var(--brand-green-medium);
 }
 
 .past-edition-intro-text > p {

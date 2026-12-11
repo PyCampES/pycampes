@@ -11,13 +11,6 @@
 
 /* Intro Section */
 .event-intro {
-  /* Same green fade as the homepage: fixed length, see --hero-fade. */
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-back2) 100%
-  );
   /* Same top padding as the other pages, so the title sits at the same height. */
   padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
 }
@@ -27,18 +20,7 @@
 }
 
 .event-main-title {
-  font-size: var(--font-size-7xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
   margin-bottom: var(--spacing-sm);
-}
-
-.primary-text {
-  color: var(--text-primary);
-}
-
-.highlight-text {
-  color: var(--brand-green-medium);
 }
 
 .event-subtitle {
@@ -485,11 +467,6 @@
 
 /* Responsive */
 @media (max-width: 64em) {
-
-  .event-main-title {
-    font-size: var(--font-size-6xl);
-  }
-
   .event-info-cards,
   .booking {
     grid-template-columns: 1fr;
@@ -501,11 +478,6 @@
 }
 
 @media (max-width: 48em) {
-
-  .event-main-title {
-    font-size: var(--font-size-4xl);
-  }
-
   .section-title {
     font-size: var(--font-size-2xl);
   }

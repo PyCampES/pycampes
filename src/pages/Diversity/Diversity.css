@@ -4,34 +4,11 @@
 
 /* Hero Section */
 .diversity-hero {
-  /* Same green fade as the homepage: fixed length, see --hero-fade. */
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-back2) 100%
-  );
   padding: var(--spacing-xl) 0;
 }
 
 .diversity-hero-container {
   text-align: center;
-}
-
-.diversity-title {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-7xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
-  margin-bottom: var(--spacing-md);
-}
-
-.title-primary {
-  color: var(--text-primary);
-}
-
-.title-highlight {
-  color: var(--brand-green-medium);
 }
 
 .diversity-description {
@@ -421,22 +398,12 @@
 
 /* Responsive Design */
 @media (max-width: 64em) {
-
-  .diversity-title {
-    font-size: var(--font-size-6xl);
-  }
-
   .values-grid {
     grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
   }
 }
 
 @media (max-width: 48em) {
-
-  .diversity-title {
-    font-size: var(--font-size-4xl);
-  }
-
   .diversity-description {
     font-size: var(--font-size-md);
   }
