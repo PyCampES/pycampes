@@ -171,3 +171,21 @@
 .navbar-link.navbar-cta:hover {
   background: #f3cd77;
 }
+
+/* In the mobile menu: a real button, lined up with the links above it */
+@media (max-width: 68em) {
+  .navbar-link.navbar-cta {
+    width: auto;
+    margin: var(--spacing-md) var(--spacing-lg) 0;
+    padding: 0.85rem var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-size: var(--font-size-base);
+  }
+
+  .navbar-link.navbar-cta.active {
+    border-left: 0;
+    background: var(--accent-mustard);
+    color: var(--text-primary);
+  }
+}
