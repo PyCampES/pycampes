@@ -14,7 +14,7 @@ import {
   photoWhiteboard2023,
   photoDemo2024,
   photoSelfie2026,
-  photoSharedTable2026,
+  photoSharedTable2024,
 } from "../../assets";
 import "./Home.css";
 
@@ -50,7 +50,7 @@ function Home() {
         "Mañana y tarde, en equipos pequeños. Puedes cambiar de proyecto cuando quieras.",
     },
     {
-      photo: photoSharedTable2026,
+      photo: photoSharedTable2024,
       alt: "Participantes comiendo juntos en una mesa larga",
       title: "Comemos (mucho) juntos",
       description:
