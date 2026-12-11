@@ -1,8 +1,5 @@
 .cta-section {
   padding: var(--spacing-xl) 0;
-}
-
-.cta-green {
   background: var(--brand-green-medium);
   color: var(--text-inverse);
 }

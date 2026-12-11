@@ -519,13 +519,11 @@ function Faqs() {
     <div className="faqs">
       <Navbar />
 
-      <main>
-        {/* Hero Section */}
+      <main className="page-fade">
         <section className="faqs-hero">
           <div className="container faqs-hero-container">
-            <h1 className="faqs-title">
-              <span className="title-primary">Preguntas</span>{" "}
-              <span className="title-highlight">Frecuentes</span>
+            <h1 className="page-title">
+              Preguntas <span className="highlight">Frecuentes</span>
             </h1>
             <p className="faqs-description">
               Todo lo que suele preguntar quien viene por primera vez.
@@ -540,7 +538,6 @@ function Faqs() {
           </div>
         </section>
 
-        {/* FAQ Accordion Section */}
         <section className="faqs-list-section">
           <div className="container faqs-list-container">
             {topics.map((topic) => (
@@ -557,7 +554,7 @@ function Faqs() {
                     <article
                       id={`${FAQ_HASH_PREFIX}${faq.id}`}
                       key={faq.id}
-                      className={`faq-item ${openAccordion === index ? "active" : ""}`}
+                      className={`card faq-item ${openAccordion === index ? "active" : ""}`}
                     >
                       <button
                         className="faq-question"

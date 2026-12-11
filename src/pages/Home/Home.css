@@ -4,13 +4,6 @@
 
 /* Hero Section */
 .hero {
-  /* Same green fade as the homepage: fixed length, see --hero-fade. */
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-back2) 100%
-  );
   padding: var(--spacing-xl) var(--spacing-md);
   /* The hero fills the screen under the navbar, so "¿Qué es el PyCamp?" only
      shows after scrolling. svh: the height with the mobile browser's bars
@@ -48,10 +41,6 @@
   line-height: 1.15;
   color: var(--text-primary);
   margin-bottom: var(--spacing-md);
-}
-
-.hero-title .highlight {
-  color: var(--brand-green-medium);
 }
 
 /* Key facts, in one line on desktop */
@@ -106,10 +95,6 @@
   text-align: center;
   margin-bottom: var(--spacing-sm);
   color: var(--text-primary);
-}
-
-.about-title .highlight {
-  color: var(--brand-green-medium);
 }
 
 .about-subtitle {
@@ -210,7 +195,6 @@
    line of the column */
 .strangers-title {
   font-size: min(var(--font-size-4xl), 6.6cqi);
-  line-height: 1.2;
   color: var(--text-primary);
   margin-bottom: var(--spacing-sm);
 }
@@ -219,10 +203,6 @@
 .strangers-title-line {
   display: block;
   white-space: nowrap;
-}
-
-.strangers-title .highlight {
-  color: var(--brand-green-medium);
 }
 
 .strangers-lead {
@@ -327,7 +307,6 @@
   color: var(--brand-green-medium);
 }
 
-/* Responsive */
 @media (max-width: 64em) {
   .hero-container,
   .strangers-container {
@@ -350,11 +329,6 @@
   .strangers-photos {
     height: 22rem;
   }
-
-  .hero-container,
-  .about-container {
-    padding: var(--spacing-md) var(--spacing-md);
-  }
 }
 
 @media (max-width: 48em) {
@@ -373,11 +347,6 @@
   .sponsors-list li + li {
     border-left: 0;
     border-top: 1px solid var(--ui-border);
-  }
-
-  .hero-container,
-  .about-container {
-    padding: var(--spacing-sm) var(--spacing-sm);
   }
 
   .hero {

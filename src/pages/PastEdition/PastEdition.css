@@ -11,13 +11,7 @@
 
 /* Intro: text on the left, two stacked photos on the right. */
 .past-edition-intro {
-  /* Same green fade as the homepage: fixed length, see --hero-fade. */
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-background) 100%
-  );
+  --fade-to: var(--surface-background);
   padding: var(--spacing-xl) 0;
 }
 
@@ -48,10 +42,6 @@
   margin: var(--spacing-sm) 0;
 }
 
-.past-edition-title-highlight {
-  color: var(--brand-green-medium);
-}
-
 .past-edition-intro-text > p {
   color: var(--text-muted);
   font-size: var(--font-size-lg);
@@ -61,7 +51,6 @@
 
 .past-edition-meta {
   list-style: none;
-  padding: 0;
   margin: 0 0 var(--spacing-lg);
   display: flex;
   flex-direction: column;
@@ -130,7 +119,6 @@
 .past-edition-timeline ol {
   list-style: none;
   margin: 0 auto;
-  padding: 0;
   max-width: 56rem;
   display: flex;
   justify-content: space-between;
@@ -196,7 +184,6 @@
   padding: var(--spacing-xl) 0;
 }
 
-/* Closing block: points to the edition being organized now. */
 @media (max-width: 64em) {
   .past-edition-intro-grid {
     grid-template-columns: 1fr;
@@ -267,7 +254,6 @@
 }
 
 .projects-photo-list figure {
-  margin: 0;
   position: sticky;
   top: var(--spacing-md);
 }
@@ -292,8 +278,6 @@
 .projects-photo-list ol {
   list-style: none;
   counter-reset: project;
-  margin: 0;
-  padding: 0;
 }
 
 .projects-photo-list li {

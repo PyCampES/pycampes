@@ -40,6 +40,7 @@ import {
   photoBoardGames2022,
 } from "../../assets";
 
+import "./Event.css";
 import "./Event.full.css";
 
 const subscribeToNothing = () => () => {};
@@ -249,12 +250,10 @@ function Event() {
       <Navbar />
 
       <main>
-        {/* Intro Section */}
-        <section className="event-intro">
+        <section className="page-fade event-intro">
           <div className="container event-intro-container">
-            <h1 className="event-main-title">
-              <span className="primary-text">PyCamp</span>
-              <span className="highlight-text"> {year}</span>
+            <h1 className="page-title event-main-title">
+              PyCamp <span className="highlight">{year}</span>
             </h1>
             <p className="event-subtitle">
               Prepárate para una experiencia inmersiva de programación en la
@@ -262,7 +261,7 @@ function Event() {
             </p>
 
             <div className="event-info-cards">
-              <div className="info-card">
+              <div className="card info-card">
                 <div className="info-icon">
                   <img src={iconCalendar} alt="" />
                 </div>
@@ -271,7 +270,7 @@ function Event() {
                 <p className="info-description">{datesDescription}</p>
               </div>
 
-              <div className="info-card">
+              <div className="card info-card">
                 <div className="info-icon">
                   <img src={iconMapPin} alt="" />
                 </div>
@@ -340,7 +339,6 @@ function Event() {
           />
         )}
 
-        {/* Venue Section */}
         <section className="venue-section">
           <div className="container venue-container">
             <h2 className="section-title">Conoce Can Masriera</h2>
@@ -353,7 +351,6 @@ function Event() {
           </div>
         </section>
 
-        {/* Ticket Section */}
         <section className="ticket-section">
           <div className="container ticket-container">
             <h2 className="section-title">¿Qué incluye la entrada?</h2>
@@ -364,7 +361,7 @@ function Event() {
 
             <div className="ticket-grid">
               {ticketIncludes.map((item, index) => (
-                <div key={index} className="ticket-card">
+                <div key={index} className="card ticket-card">
                   <div className="ticket-icon">
                     <img src={item.icon} alt="" />
                   </div>
@@ -427,7 +424,6 @@ function Event() {
           </div>
         </section>
 
-        {/* Roadmap Section */}
         <section className="roadmap-section">
           <div className="container roadmap-container">
             <h2 className="section-title">Un día en el PyCamp</h2>
@@ -438,7 +434,7 @@ function Event() {
             </p>
             <div className="day-schedule">
               {daySchedule.map((part) => (
-                <div key={part.time} className="day-part">
+                <div key={part.time} className="card day-part">
                   <img src={part.photo} alt={part.alt} loading="lazy" />
                   <span className="day-part-time">{part.time}</span>
                   <h3>{part.title}</h3>
@@ -456,9 +452,8 @@ function Event() {
           </div>
         </section>
 
-        {/* Project Idea Section */}
         <section id="project-idea" className="project-idea-section">
-          <div className="project-idea-container">
+          <div className="card project-idea-container">
             <div className="idea-icon">
               <img src={iconBulb} alt="" />
             </div>

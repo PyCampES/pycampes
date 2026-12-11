@@ -1,15 +1,11 @@
 import Button from "../Button/Button";
 import "./CTA.css";
 
-function CTA({
-  title,
-  description,
-  primaryButton,
-  secondaryButton,
-  background = "green",
-}) {
+// Green block at the end of a page, with a title and one or two buttons:
+// primaryButton and secondaryButton are { text, to } or { text, href }.
+function CTA({ title, description, primaryButton, secondaryButton }) {
   return (
-    <section className={`cta-section cta-${background}`}>
+    <section className="cta-section">
       <div className="container cta-container">
         <h2 className="cta-title">{title}</h2>
 
@@ -18,7 +14,7 @@ function CTA({
         <div className="cta-buttons">
           {primaryButton && (
             <Button
-              variant={primaryButton.variant || "primary"}
+              variant="primary"
               to={primaryButton.to}
               href={primaryButton.href}
             >
@@ -28,7 +24,7 @@ function CTA({
 
           {secondaryButton && (
             <Button
-              variant={secondaryButton.variant || "secondary"}
+              variant="secondary"
               to={secondaryButton.to}
               href={secondaryButton.href}
             >

@@ -2,42 +2,20 @@
   min-height: 100vh;
 }
 
-/* Same green fade as the homepage (see --hero-fade). It goes on main, not
-   on the hero, because the hero is shorter than the fade: the next
-   section is transparent so the fade carries on behind it. */
+/* The green fade goes on main (see .page-fade), not on the hero, because the
+   hero is shorter than the fade. */
 .previous-editions main {
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade)
-  );
+  --fade-to: var(--surface-background);
 }
 
 /* Hero Section */
 .editions-hero {
-  background: transparent; /* the fade is on main, see above */
   padding-top: var(--spacing-xl);
   padding-bottom: var(--spacing-xs);
 }
 
 .editions-hero-container {
   text-align: center;
-}
-
-.editions-title {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-7xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
-  margin-bottom: var(--spacing-md);
-}
-
-.title-primary {
-  color: var(--text-primary);
-}
-
-.title-highlight {
-  color: var(--brand-green-medium);
 }
 
 .editions-description {
@@ -49,9 +27,7 @@
 }
 
 .editions-subtitle {
-  font-family: "Yeseva One", serif;
   font-size: var(--font-size-4xl);
-  line-height: 1.2;
   letter-spacing: -0.45px;
   color: var(--text-primary);
   margin: 0 auto var(--spacing-lg);
@@ -72,15 +48,12 @@
 
 .photo-card {
   position: relative;
-  background: var(--surface-subtle);
   border: 1px solid var(--ui-border);
-  border-radius: var(--radius-md);
   padding: var(--spacing-md) var(--spacing-md);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
@@ -201,9 +174,7 @@
 }
 
 .projects-title {
-  font-family: "Yeseva One", serif;
   font-size: var(--font-size-4xl);
-  line-height: 1.2;
   letter-spacing: -0.45px;
   color: var(--text-primary);
   text-align: center;
@@ -227,15 +198,11 @@
 
 .project-card {
   position: relative;
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
   padding: var(--spacing-lg);
   display: grid;
   grid-template-columns: auto 1fr auto;
   grid-template-rows: auto auto auto;
   gap: var(--spacing-xs) var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
@@ -268,7 +235,6 @@
   line-height: 1.5;
   letter-spacing: -0.45px;
   color: var(--text-secondary);
-  margin: 0;
 }
 
 .project-description {
@@ -278,7 +244,6 @@
   line-height: 1.875;
   letter-spacing: -0.45px;
   color: var(--text-muted);
-  margin: 0;
 }
 
 .project-link {
@@ -320,18 +285,7 @@
   transform: translateY(-2px) scale(1.05);
 }
 
-/* Responsive Design */
 @media (max-width: 64em) {
-  .editions-hero-container,
-  .photo-gallery-container,
-  .projects-container {
-    padding: 0 var(--spacing-lg);
-  }
-
-  .editions-title {
-    font-size: var(--font-size-6xl);
-  }
-
   .editions-subtitle {
     font-size: var(--font-size-2xl);
   }
@@ -342,16 +296,6 @@
 }
 
 @media (max-width: 48em) {
-  .editions-hero-container,
-  .photo-gallery-container,
-  .projects-container {
-    padding: 0 var(--spacing-sm);
-  }
-
-  .editions-title {
-    font-size: var(--font-size-4xl);
-  }
-
   .editions-description {
     font-size: var(--font-size-md);
   }
