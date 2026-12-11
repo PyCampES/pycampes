@@ -1,6 +1,4 @@
 .press {
-  min-height: 100vh;
-
   /* The fade goes on main (see .page-fade) so it carries on behind the
      timeline, which starts before the fade ends. */
   & main {

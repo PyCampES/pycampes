@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import Navbar from "../../components/Navbar/Navbar";
-import Footer from "../../components/Footer/Footer";
 import CTA from "../../components/CTA/CTA";
 import { iconArrowRightBrown, iconExternalLink } from "../../assets";
 import { editions } from "../../data/editions";
@@ -105,8 +103,6 @@ function Press() {
 
   return (
     <div className="press">
-      <Navbar />
-
       <main className="page-fade">
         <section className="press-hero">
           <div className="container press-hero-container">
@@ -217,8 +213,6 @@ function Press() {
           }}
         />
       </main>
-
-      <Footer />
     </div>
   );
 }
