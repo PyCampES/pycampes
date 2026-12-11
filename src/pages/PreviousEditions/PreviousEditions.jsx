@@ -1,5 +1,3 @@
-import Navbar from "../../components/Navbar/Navbar";
-import Footer from "../../components/Footer/Footer";
 import CTA from "../../components/CTA/CTA";
 import {
   iconCamera,
@@ -35,8 +33,6 @@ function PreviousEditions() {
 
   return (
     <div className="previous-editions">
-      <Navbar />
-
       <main className="page-fade">
         <section className="editions-hero">
           <div className="container editions-hero-container">
@@ -137,8 +133,6 @@ function PreviousEditions() {
           secondaryButton={{ text: "Preguntas frecuentes", to: "/faqs" }}
         />
       </main>
-
-      <Footer />
     </div>
   );
 }

@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
-import Navbar from "../../components/Navbar/Navbar";
 import Button from "../../components/Button/Button";
-import Footer from "../../components/Footer/Footer";
 import CTA from "../../components/CTA/CTA";
 import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
 import {
@@ -121,8 +119,6 @@ function Home() {
 
   return (
     <div className="home">
-      <Navbar />
-
       <main>
         <section className="page-fade hero">
           <div className="container hero-container">
@@ -289,8 +285,6 @@ function Home() {
           }}
         />
       </main>
-
-      <Footer />
     </div>
   );
 }

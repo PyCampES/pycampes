@@ -1,14 +1,10 @@
-import Navbar from "../../components/Navbar/Navbar";
 import Button from "../../components/Button/Button";
-import Footer from "../../components/Footer/Footer";
 import { iconArrowRight } from "../../assets";
 import "./NotFound.css";
 
 function NotFound() {
   return (
     <div className="not-found">
-      <Navbar />
-
       <main>
         <section className="page-fade not-found-hero">
           <div className="container not-found-container">
@@ -36,8 +32,6 @@ function NotFound() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   );
 }

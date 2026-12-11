@@ -1,7 +1,5 @@
-import Navbar from "../../components/Navbar/Navbar";
 import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
-import Footer from "../../components/Footer/Footer";
 import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
 import PhotoGallery from "../../components/PhotoGallery/PhotoGallery";
 import { useSyncExternalStore } from "react";
@@ -247,8 +245,6 @@ function Event() {
 
   return (
     <div className="event-page">
-      <Navbar />
-
       <main>
         <section className="page-fade event-intro">
           <div className="container event-intro-container">
@@ -500,8 +496,6 @@ function Event() {
           }}
         />
       </main>
-
-      <Footer />
     </div>
   );
 }
