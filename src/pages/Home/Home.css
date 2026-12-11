@@ -110,10 +110,6 @@
   flex-wrap: wrap;
 }
 
-.hero-buttons .btn {
-  font-size: var(--font-size-md);
-}
-
 /* The secondary button, white on the dark photo */
 .hero-buttons .btn-secondary {
   background: transparent;
