@@ -64,6 +64,7 @@ export const press = [
     type: "video",
     title: "Lightning talks de PyConES 2023",
     source: "PyConES 2023",
+    author: "Tony y Jordi",
     date: "2023",
     lang: "es",
     url: "https://www.youtube.com/watch?v=6jDp1NqFf9U&t=1079s",
