@@ -61,6 +61,7 @@ export { default as photoAfternoonHack2023 } from "./images/experience/2023-hack
 export { default as photoDemo2024 } from "./images/experience/2024-demo.webp";
 export { default as photoBreakfast2024 } from "./images/experience/2024-desayuno.webp";
 export { default as photoLunch2024 } from "./images/experience/2024-comida.webp";
+export { default as photoSharedTable2026 } from "./images/experience/2026-mesa-compartida.webp";
 export { default as photoSelfie2026 } from "./images/experience/2026-selfie.webp";
 export { default as photoBoardGames2022 } from "./images/experience/2022-juegos-de-mesa.webp";
 
