@@ -39,11 +39,12 @@ export const press = [
     type: "article",
     title: "Pycamp.ES 2024",
     source: "Medium",
-    author: "Jamescolin",
-    date: "2024",
+    author: "James Colin",
+    date: "2024-03-28",
     lang: "en",
     url: "https://medium.com/@jamescolin426/pycamp-es-2024-1bb7aaaf117c",
-    summary: "Artículo sobre la edición de 2024 del PyCamp España.",
+    summary:
+      "Previa de la edición de 2024 que explica qué es el PyCamp: de 20 a 30 personas, cuatro días en una casa rural, proyectos de código abierto y comidas y ratos libres compartidos.",
   },
   {
     edition: "2022",
