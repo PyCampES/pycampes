@@ -1,8 +1,9 @@
 import { ViteReactSSG } from "vite-react-ssg";
-import { routes } from "./App.jsx";
+// Global styles first, so the styles of pages and components can override them.
 import "./styles/fonts.css";
 import "./styles/variables.css";
 import "./styles/global.css";
+import { routes } from "./App.jsx";
 
 // BASE_URL is "/" in dev and the value of `vite build --base` in production.
 // On Read the Docs that's the canonical URL (e.g. https://pycamp.es/2026/),

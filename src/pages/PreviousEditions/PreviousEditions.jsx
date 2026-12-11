@@ -37,13 +37,11 @@ function PreviousEditions() {
     <div className="previous-editions">
       <Navbar />
 
-      <main>
-        {/* Hero Section */}
+      <main className="page-fade">
         <section className="editions-hero">
           <div className="container editions-hero-container">
-            <h1 className="editions-title">
-              <span className="title-primary">Ediciones</span>{" "}
-              <span className="title-highlight">Anteriores</span>
+            <h1 className="page-title">
+              Ediciones <span className="highlight">Anteriores</span>
             </h1>
             <p className="editions-description">
               Descubre todo lo que vivimos en ediciones pasadas
@@ -51,12 +49,11 @@ function PreviousEditions() {
           </div>
         </section>
 
-        {/* Photo Gallery Section */}
         <section className="photo-gallery">
           <h2 className="editions-subtitle">Momentos de PyCamps anteriores</h2>
           <div className="container photo-gallery-container">
             {editions.map((edition) => (
-              <article key={edition.year} className="photo-card">
+              <article key={edition.year} className="card photo-card">
                 <div className="photo-placeholder">
                   {edition.cover ? (
                     <img src={edition.cover} alt={`PyCamp ${edition.year}`} />
@@ -94,7 +91,6 @@ function PreviousEditions() {
           </div>
         </section>
 
-        {/* Projects Section */}
         <section className="projects">
           <div className="container projects-container">
             <h2 className="projects-title">Proyectos de la comunidad</h2>
@@ -106,7 +102,7 @@ function PreviousEditions() {
 
             <div className="projects-grid">
               {projects.map((project, index) => (
-                <article key={index} className="project-card">
+                <article key={index} className="card project-card">
                   <div className="project-icon">
                     <img src={iconProjectGithub} alt="" />
                   </div>

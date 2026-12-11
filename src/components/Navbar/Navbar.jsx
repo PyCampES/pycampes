@@ -26,7 +26,6 @@ function Navbar() {
           <img src={logoPycampWhite} alt="PyCamp España" />
         </Link>
 
-        {/* Button Burger */}
         <button
           className={`hamburger ${isMenuOpen ? "active" : ""}`}
           onClick={toggleMenu}
@@ -38,7 +37,6 @@ function Navbar() {
           <span></span>
         </button>
 
-        {/* Navegation menu */}
         <ul className={`navbar-links ${isMenuOpen ? "active" : ""}`}>
           <li>
             <Link
@@ -88,7 +86,6 @@ function Navbar() {
         </ul>
       </div>
 
-      {/* Overlay */}
       {isMenuOpen && <div className="navbar-overlay" onClick={closeMenu}></div>}
     </nav>
   );

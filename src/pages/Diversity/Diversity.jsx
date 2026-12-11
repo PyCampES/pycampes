@@ -85,12 +85,10 @@ function Diversity() {
       <Navbar />
 
       <main>
-        {/* Hero / Intro Section */}
-        <section className="diversity-hero">
+        <section className="page-fade diversity-hero">
           <div className="container diversity-hero-container">
-            <h1 className="diversity-title">
-              <span className="title-primary">Código de</span>{" "}
-              <span className="title-highlight">Conducta</span>
+            <h1 className="page-title">
+              Código de <span className="highlight">Conducta</span>
             </h1>
             <p className="diversity-description">
               PyCamp es un evento de la comunidad que busca mejorar la
@@ -107,7 +105,7 @@ function Diversity() {
 
             <div className="values-grid">
               {coreValues.map((value, index) => (
-                <article key={index} className="value-card">
+                <article key={index} className="card value-card">
                   <div className="value-icon">
                     <img src={value.icon} alt="" />
                   </div>
@@ -119,7 +117,6 @@ function Diversity() {
           </div>
         </section>
 
-        {/* Short Version Section */}
         <section className="short-version">
           <div className="container short-version-container">
             <h2 className="section-title">La versión corta</h2>
@@ -142,7 +139,6 @@ function Diversity() {
           </div>
         </section>
 
-        {/* Long Version / FAQ Section */}
         <section className="long-version">
           <div className="container long-version-container">
             <h2 className="section-title">La versión larga</h2>
@@ -154,7 +150,7 @@ function Diversity() {
               {faqs.map((faq, index) => (
                 <article
                   key={index}
-                  className={`faq-item ${openAccordion === index ? "active" : ""}`}
+                  className={`card faq-item ${openAccordion === index ? "active" : ""}`}
                 >
                   <button
                     className="faq-question"
@@ -183,9 +179,8 @@ function Diversity() {
           </div>
         </section>
 
-        {/* Report Section */}
         <section className="report-section">
-          <div className="report-container">
+          <div className="card report-container">
             <div className="report-icon">
               <img src={iconMail} alt="" />
             </div>

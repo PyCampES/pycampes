@@ -1,10 +1,11 @@
 .cta-section {
   padding: var(--spacing-xl) 0;
-}
-
-.cta-green {
   background: var(--brand-green-medium);
   color: var(--text-inverse);
+
+  @media (max-width: 48em) {
+    padding: var(--spacing-lg) 0;
+  }
 }
 
 .cta-container {
@@ -12,15 +13,18 @@
 }
 
 .cta-title {
-  font-size: var(--font-size-4xl);
+  font-size: var(--font-size-h2);
   margin-bottom: var(--spacing-sm);
 }
 
 .cta-description {
   max-width: 45rem;
   margin: 0 auto var(--spacing-lg);
-  line-height: 1.6;
   font-size: var(--font-size-base);
+
+  @media (max-width: 48em) {
+    margin-bottom: var(--spacing-md);
+  }
 }
 
 .cta-buttons {
@@ -28,36 +32,16 @@
   gap: var(--spacing-md);
   justify-content: center;
   flex-wrap: wrap;
-}
 
-@media (max-width: 64em) {
-  .cta-title {
-    font-size: var(--font-size-3xl);
-  }
-}
-
-@media (max-width: 48em) {
-  .cta-section {
-    padding: var(--spacing-lg) 0;
-  }
-
-  .cta-title {
-    font-size: var(--font-size-2xl);
-  }
-
-  .cta-description {
-    margin-bottom: var(--spacing-md);
-  }
-
-  .cta-buttons {
+  /* One button under the other */
+  @media (max-width: 48em) {
     flex-direction: column;
     align-items: center;
     gap: var(--spacing-sm);
-  }
 
-  .cta-buttons a,
-  .cta-buttons button {
-    width: 100%;
-    max-width: 20rem;
+    & > * {
+      width: 100%;
+      max-width: 20rem;
+    }
   }
 }

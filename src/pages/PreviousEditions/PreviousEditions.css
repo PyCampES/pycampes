@@ -1,21 +1,15 @@
 .previous-editions {
   min-height: 100vh;
-}
 
-/* Same green fade as the homepage (see --hero-fade). It goes on main, not
-   on the hero, because the hero is shorter than the fade: the next
-   section is transparent so the fade carries on behind it. */
-.previous-editions main {
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade)
-  );
+  /* The green fade goes on main (see .page-fade), not on the hero, because
+     the hero is shorter than the fade. */
+  & main {
+    --fade-to: var(--surface-background);
+  }
 }
 
 /* Hero Section */
 .editions-hero {
-  background: transparent; /* the fade is on main, see above */
   padding-top: var(--spacing-xl);
   padding-bottom: var(--spacing-xs);
 }
@@ -24,43 +18,32 @@
   text-align: center;
 }
 
-.editions-title {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-7xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
-  margin-bottom: var(--spacing-md);
-}
-
-.title-primary {
-  color: var(--text-primary);
-}
-
-.title-highlight {
-  color: var(--brand-green-medium);
-}
-
 .editions-description {
   color: var(--text-muted);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-lead);
   line-height: 1.5;
   max-width: 48rem;
   margin: 0 auto var(--spacing-lg);
 }
 
 .editions-subtitle {
-  font-family: "Yeseva One", serif;
   font-size: var(--font-size-4xl);
-  line-height: 1.2;
   letter-spacing: -0.45px;
-  color: var(--text-primary);
   margin: 0 auto var(--spacing-lg);
   text-align: center;
+
+  @media (max-width: 64em) {
+    font-size: var(--font-size-2xl);
+  }
+
+  @media (max-width: 48em) {
+    font-size: var(--font-size-xl);
+  }
 }
 
-/* Photo Gallery Section */
+/* Photo Gallery Section: one card per edition. The link covers the whole
+   card, so the card is clickable. */
 .photo-gallery {
-  background: transparent;
   padding: var(--spacing-lg) 0;
 }
 
@@ -68,27 +51,33 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
   gap: var(--spacing-md);
+
+  @media (max-width: 48em) {
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  }
 }
 
 .photo-card {
   position: relative;
-  background: var(--surface-subtle);
   border: 1px solid var(--ui-border);
-  border-radius: var(--radius-md);
-  padding: var(--spacing-md) var(--spacing-md);
+  padding: var(--spacing-md);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
-}
 
-.photo-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
+  }
+
+  &:has(.photo-label:focus-visible) {
+    outline: 2px solid var(--brand-green-dark);
+    outline-offset: 2px;
+  }
 }
 
 .photo-placeholder {
@@ -101,20 +90,20 @@
   justify-content: center;
   color: var(--text-muted);
   margin-bottom: var(--spacing-sm);
-}
 
-.photo-placeholder img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-}
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
 
-.photo-placeholder .placeholder-icon {
-  width: 4rem;
-  height: 4rem;
-  opacity: 0.5;
-  object-fit: contain;
+  & .placeholder-icon {
+    width: 4rem;
+    height: 4rem;
+    opacity: 0.5;
+    object-fit: contain;
+  }
 }
 
 .photo-label {
@@ -127,43 +116,32 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-xs);
-  text-decoration: none;
   transition: color 0.2s;
-}
 
-/* The link covers the whole card, so the card is clickable */
-.photo-label::after,
-.project-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-md);
-}
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+  }
 
-.photo-card:hover .photo-label,
-.project-card:hover .project-link {
-  color: var(--brand-green-dark);
-}
+  .photo-card:hover & {
+    color: var(--brand-green-dark);
+  }
 
-.photo-label:focus-visible,
-.project-link:focus-visible {
-  outline: none;
-}
-
-.photo-card:has(.photo-label:focus-visible),
-.project-card:has(.project-link:focus-visible) {
-  outline: 2px solid var(--brand-green-dark);
-  outline-offset: 2px;
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 .external-icon {
   width: 1rem;
   height: 1rem;
   opacity: 0.7;
-}
 
-.photo-card:hover .external-icon {
-  opacity: 1;
+  .photo-card:hover & {
+    opacity: 1;
+  }
 }
 
 .photo-meta {
@@ -181,38 +159,35 @@
   color: var(--text-muted);
   font-size: var(--font-size-sm);
   line-height: 1.5;
+
+  & img {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
 }
 
-.photo-meta-item img {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-  opacity: 0.6;
-}
-
-/* Projects Section */
+/* Projects Section: one card per project, also clickable as a whole */
 .projects {
   background: linear-gradient(
     180deg,
-    rgba(250, 248, 245, 1) 0%,
-    rgba(246, 244, 238, 1) 37.5%
+    var(--surface-background) 0%,
+    var(--surface-back2) 37.5%
   );
   padding: var(--spacing-xl) 0;
 }
 
 .projects-title {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-4xl);
-  line-height: 1.2;
+  font-size: var(--font-size-h2);
   letter-spacing: -0.45px;
-  color: var(--text-primary);
   text-align: center;
   margin-bottom: var(--spacing-md);
 }
 
 .projects-description {
   color: var(--text-muted);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-text);
   line-height: 1.67;
   text-align: center;
   max-width: 40rem;
@@ -223,27 +198,36 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
   gap: var(--spacing-md);
+
+  @media (max-width: 64em) {
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  }
+
+  @media (max-width: 48em) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-card {
   position: relative;
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
   padding: var(--spacing-lg);
   display: grid;
   grid-template-columns: auto 1fr auto;
   grid-template-rows: auto auto auto;
   gap: var(--spacing-xs) var(--spacing-sm);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
-}
 
-.project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
+  }
+
+  &:has(.project-link:focus-visible) {
+    outline: 2px solid var(--brand-green-dark);
+    outline-offset: 2px;
+  }
 }
 
 .project-icon {
@@ -268,17 +252,14 @@
   line-height: 1.5;
   letter-spacing: -0.45px;
   color: var(--text-secondary);
-  margin: 0;
 }
 
 .project-description {
   grid-row: 2;
   grid-column: 2 / 4;
-  font-size: var(--font-size-base);
   line-height: 1.875;
   letter-spacing: -0.45px;
   color: var(--text-muted);
-  margin: 0;
 }
 
 .project-link {
@@ -288,19 +269,32 @@
   align-items: center;
   gap: var(--spacing-xs);
   color: var(--text-muted);
-  font-size: var(--font-size-base);
   line-height: 1.875;
   letter-spacing: -0.45px;
-  text-decoration: none;
   transition: color 0.2s;
-}
 
-.project-link img {
-  transition: transform 0.2s ease;
-}
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+  }
 
-.project-card:hover .project-link img {
-  transform: translateX(4px);
+  &:focus-visible {
+    outline: none;
+  }
+
+  & img {
+    transition: transform 0.2s ease;
+  }
+
+  .project-card:hover & {
+    color: var(--brand-green-dark);
+  }
+
+  .project-card:hover & img {
+    transform: translateX(4px);
+  }
 }
 
 .external-link {
@@ -314,65 +308,8 @@
   transition:
     transform 0.2s ease,
     opacity 0.2s ease;
-}
 
-.project-card:hover .external-link {
-  transform: translateY(-2px) scale(1.05);
-}
-
-/* Responsive Design */
-@media (max-width: 64em) {
-  .editions-hero-container,
-  .photo-gallery-container,
-  .projects-container {
-    padding: 0 var(--spacing-lg);
-  }
-
-  .editions-title {
-    font-size: var(--font-size-6xl);
-  }
-
-  .editions-subtitle {
-    font-size: var(--font-size-2xl);
-  }
-
-  .projects-grid {
-    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-  }
-}
-
-@media (max-width: 48em) {
-  .editions-hero-container,
-  .photo-gallery-container,
-  .projects-container {
-    padding: 0 var(--spacing-sm);
-  }
-
-  .editions-title {
-    font-size: var(--font-size-4xl);
-  }
-
-  .editions-description {
-    font-size: var(--font-size-md);
-  }
-
-  .editions-subtitle {
-    font-size: var(--font-size-xl);
-  }
-
-  .photo-gallery-container {
-    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .projects-title {
-    font-size: var(--font-size-2xl);
-  }
-
-  .projects-description {
-    font-size: var(--font-size-base);
+  .project-card:hover & {
+    transform: translateY(-2px) scale(1.05);
   }
 }

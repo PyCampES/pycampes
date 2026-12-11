@@ -52,7 +52,7 @@ function PastEdition({ year }) {
       <Navbar />
 
       <main>
-        <section className="past-edition-intro">
+        <section className="page-fade past-edition-intro">
           <div className="container past-edition-intro-grid">
             <div className="past-edition-intro-text">
               <span className="past-edition-badge">
@@ -60,9 +60,7 @@ function PastEdition({ year }) {
               </span>
               <h1 className="past-edition-title">
                 Así fue el{" "}
-                <span className="past-edition-title-highlight">
-                  PyCamp {edition.year}
-                </span>
+                <span className="highlight">PyCamp {edition.year}</span>
               </h1>
               <p>
                 Cuatro días de proyectos, charlas y comunidad en {edition.venue}

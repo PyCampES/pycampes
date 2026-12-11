@@ -1,0 +1,117 @@
+/* Styles shared by both versions of the event page (see Event.jsx). */
+
+.event-page {
+  min-height: 100vh;
+}
+
+/* Same background as the sections around it, instead of its own gradient */
+.event-page .newsletter {
+  background: var(--surface-back2);
+}
+
+.event-intro-container {
+  text-align: center;
+}
+
+.event-main-title {
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-title {
+  font-size: var(--font-size-h2);
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-md);
+  max-width: 40rem;
+  margin: 0 auto var(--spacing-xl);
+}
+
+/* Ticket Section */
+.ticket-section {
+  background: var(--surface-back2);
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: var(--spacing-md);
+  max-width: 62.5rem;
+  margin: 0 auto;
+}
+
+.ticket-card {
+  padding: var(--spacing-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.ticket-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--accent-forest);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  & img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+.ticket-content {
+  color: var(--text-secondary);
+  line-height: 1.4;
+
+  & h3 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    line-height: inherit;
+    margin-bottom: 0.25rem;
+    font-family: "Nunito", sans-serif;
+  }
+}
+
+/* Roadmap Section */
+.roadmap-section {
+  background: linear-gradient(
+    180deg,
+    var(--surface-back2) 0%,
+    var(--surface-background) 24%
+  );
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.roadmap-footer {
+  text-align: center;
+  color: var(--brand-green-medium);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.roadmap-link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  color: var(--brand-green-medium);
+
+  &:hover {
+    color: var(--brand-green-dark);
+  }
+}

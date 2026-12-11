@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import "./Button.css";
 
+// A link to a page of the site (to), a link to another site (href, opens in a
+// new tab) or a button (onClick), all with the same look.
 function Button({
   children,
   variant = "primary",
@@ -11,18 +13,21 @@ function Button({
   type = "button",
 }) {
   const className = `btn btn-${variant}`;
+  const content = (
+    <>
+      {children}
+      {icon && <span className="btn-icon">{icon}</span>}
+    </>
+  );
 
-  // Button (React Router Link - for internal navigation)
   if (to) {
     return (
       <Link to={to} className={className}>
-        {children}
-        {icon && <span className="btn-icon">{icon}</span>}
+        {content}
       </Link>
     );
   }
 
-  // Button fo external links
   if (href) {
     return (
       <a
@@ -31,17 +36,14 @@ function Button({
         target="_blank"
         rel="noopener noreferrer"
       >
-        {children}
-        {icon && <span className="btn-icon">{icon}</span>}
+        {content}
       </a>
     );
   }
 
-  // Button for actions or forms
   return (
     <button type={type} className={className} onClick={onClick}>
-      {children}
-      {icon && <span className="btn-icon">{icon}</span>}
+      {content}
     </button>
   );
 }

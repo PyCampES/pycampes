@@ -13,6 +13,7 @@ import {
   iconClock,
 } from "../../assets";
 
+import "./Event.css";
 import "./Event.soon.css";
 
 function Event() {
@@ -41,7 +42,7 @@ function Event() {
     {
       icon: iconPuzzle,
       title: "Actividades complementarias",
-      subtitle: "juegos de rol y de mesa, basket, ping pong...",
+      subtitle: "juegos de rol y de mesa, truco, basket, ping pong...",
     },
   ];
 
@@ -74,12 +75,10 @@ function Event() {
       <Navbar />
 
       <main>
-        {/* Coming Soon Intro */}
-        <section className="event-intro">
+        <section className="page-fade event-intro">
           <div className="container event-intro-container">
-            <h1 className="event-main-title">
-              <span className="primary-text">PyCamp</span>
-              <span className="highlight-text"> 2027</span>
+            <h1 className="page-title event-main-title">
+              PyCamp <span className="highlight">2027</span>
             </h1>
             <p className="event-subtitle">
               Estamos planeando la próxima edición. Las fechas, el venue y la
@@ -102,7 +101,7 @@ function Event() {
 
             <div className="ticket-grid">
               {ticketIncludes.map((item, index) => (
-                <div key={index} className="ticket-card">
+                <div key={index} className="card ticket-card">
                   <div className="ticket-icon">
                     <img src={item.icon} alt="" />
                   </div>
@@ -116,7 +115,6 @@ function Event() {
           </div>
         </section>
 
-        {/* Roadmap Section */}
         <section className="roadmap-section">
           <div className="container roadmap-container">
             <h2 className="section-title">¿Cómo funciona?</h2>
@@ -136,7 +134,7 @@ function Event() {
                       <div className="timeline-line"></div>
                     )}
                   </div>
-                  <div className="timeline-card">
+                  <div className="card timeline-card">
                     <span className="timeline-day">{day.day}</span>
                     <h3>{day.title}</h3>
                     <p>{day.description}</p>
