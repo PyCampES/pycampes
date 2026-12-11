@@ -42,7 +42,7 @@ function formatDate(date) {
 function PressCard({ item }) {
   const type = TYPES[item.type];
   return (
-    <article className={`press-card press-card-${item.type}`}>
+    <article className={`card press-card press-card-${item.type}`}>
       <div className="press-card-top">
         <span className="press-card-type">{type.label}</span>
         <span className="press-card-source">{item.source}</span>
@@ -107,12 +107,12 @@ function Press() {
     <div className="press">
       <Navbar />
 
-      <main>
+      <main className="page-fade">
         <section className="press-hero">
           <div className="container press-hero-container">
             <span className="press-eyebrow">Repercusiones</span>
-            <h1 className="press-title">
-              Se habla del <span className="press-title-highlight">PyCamp</span>
+            <h1 className="page-title">
+              Se habla del <span className="highlight">PyCamp</span>
             </h1>
             <p className="press-description">
               Crónicas, artículos y podcasts que publicaron personas y medios

@@ -1,27 +1,21 @@
 .press {
   min-height: 100vh;
+
+  /* The fade goes on main (see .page-fade) so it carries on behind the
+     timeline, which starts before the fade ends. */
+  & main {
+    --fade-to: var(--surface-background);
+  }
 }
 
-/* Same green fade as the homepage (see --hero-fade), on main so it carries
-   on behind the timeline. */
-.press main {
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade)
-  );
-}
-
-/* Hero */
 .press-hero {
   padding: var(--spacing-xl) 0 var(--spacing-lg);
-}
-
-.press-hero-container {
   text-align: center;
 }
 
 .press-eyebrow {
+  display: block;
+  margin-bottom: var(--spacing-xs);
   color: var(--brand-green-medium);
   font-size: var(--font-size-sm);
   font-weight: 800;
@@ -29,26 +23,13 @@
   text-transform: uppercase;
 }
 
-.press-title {
-  font-size: var(--font-size-7xl);
-  letter-spacing: -0.45px;
-  color: var(--text-primary);
-  margin: var(--spacing-xs) 0 var(--spacing-md);
-}
-
-.press-title-highlight {
-  color: var(--brand-green-medium);
-}
-
 .press-description {
   color: var(--text-muted);
-  font-size: var(--font-size-lg);
-  line-height: 1.6;
+  font-size: var(--font-size-lead);
   max-width: 42rem;
   margin: 0 auto var(--spacing-lg);
 }
 
-/* Filters */
 .press-filters {
   display: flex;
   flex-wrap: wrap;
@@ -65,28 +46,27 @@
   border: 1px solid var(--ui-border);
   background: var(--surface-background);
   color: var(--text-secondary);
-  font-size: var(--font-size-base);
   font-weight: 600;
   transition:
     background 0.2s,
     border-color 0.2s,
     color 0.2s;
-}
 
-.press-filter:hover {
-  border-color: var(--brand-green-medium);
-  color: var(--brand-green-dark);
-}
+  &:hover {
+    border-color: var(--brand-green-medium);
+    color: var(--brand-green-dark);
+  }
 
-.press-filter.active {
-  background: var(--brand-green-dark);
-  border-color: var(--brand-green-dark);
-  color: var(--text-inverse);
-}
+  &.active {
+    background: var(--brand-green-dark);
+    border-color: var(--brand-green-dark);
+    color: var(--text-inverse);
+  }
 
-.press-filter:focus-visible {
-  outline: 2px solid var(--brand-green-dark);
-  outline-offset: 2px;
+  &:focus-visible {
+    outline: 2px solid var(--brand-green-dark);
+    outline-offset: 2px;
+  }
 }
 
 .press-filter-count {
@@ -98,20 +78,21 @@
   font-size: var(--font-size-sm);
   font-weight: 700;
   line-height: 1.5rem;
+
+  .active & {
+    background: var(--brand-green-light);
+  }
 }
 
-.press-filter.active .press-filter-count {
-  background: var(--brand-green-light);
-}
-
-/* Timeline: one row per edition, the edition on the left (sticky) and its
-   publications on the right, joined by a green line. */
+/* One row per edition: the edition on the left, sticky, and its
+   publications on the right, along a green line. In a single column the
+   edition becomes a header with a small photo. */
 .press-timeline {
   padding: var(--spacing-lg) 0 var(--spacing-xl);
-}
 
-.press-timeline .container {
-  max-width: 64rem;
+  & .container {
+    max-width: 64rem;
+  }
 }
 
 .press-edition {
@@ -119,15 +100,30 @@
   grid-template-columns: 15rem 1fr;
   gap: var(--spacing-xl);
   padding-bottom: var(--spacing-xl);
-}
 
-.press-edition-aside {
-  position: relative;
+  @media (max-width: 64em) {
+    grid-template-columns: 14rem 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  @media (max-width: 48em) {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-lg);
+  }
 }
 
 .press-edition-sticky {
   position: sticky;
   top: calc(var(--navbar-height) + var(--spacing-md));
+
+  @media (max-width: 48em) {
+    position: static;
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    column-gap: var(--spacing-sm);
+    align-items: center;
+  }
 }
 
 .press-edition-cover {
@@ -136,17 +132,28 @@
   object-fit: cover;
   border-radius: var(--radius-md);
   margin-bottom: var(--spacing-sm);
+
+  @media (max-width: 48em) {
+    grid-row: 1 / 4;
+    aspect-ratio: 1;
+    margin-bottom: 0;
+    border-radius: var(--radius-sm);
+  }
 }
 
 .press-edition-year {
   font-size: var(--font-size-3xl);
-  color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .press-edition-meta {
   color: var(--text-muted);
   font-size: var(--font-size-sm);
   margin: 0.25rem 0 var(--spacing-xs);
+
+  @media (max-width: 48em) {
+    margin: 0;
+  }
 }
 
 .press-edition-link {
@@ -156,54 +163,46 @@
   color: var(--brand-green-medium);
   font-weight: 700;
   font-size: var(--font-size-sm);
+
+  & img {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.2s;
+  }
+
+  &:hover {
+    color: var(--brand-green-dark);
+  }
+
+  &:hover img {
+    transform: translateX(4px);
+  }
 }
 
-.press-edition-link img {
-  width: 1rem;
-  height: 1rem;
-  transition: transform 0.2s;
-}
-
-.press-edition-link:hover {
-  color: var(--brand-green-dark);
-}
-
-.press-edition-link:hover img {
-  transform: translateX(4px);
-}
-
+/* --line-gap: from the line to the cards, to put each dot on the line. */
 .press-edition-items {
-  position: relative;
+  --line-gap: var(--spacing-lg);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
-  padding-left: var(--spacing-lg);
+  padding-left: var(--line-gap);
   border-left: 2px solid var(--brand-green-light);
+
+  @media (max-width: 48em) {
+    --line-gap: var(--spacing-md);
+  }
 }
 
-/* Card */
-.press-card {
-  position: relative;
-  background: var(--surface-subtle);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-md);
-  padding: var(--spacing-md);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    border-color 0.2s;
-}
-
-/* The dot on the timeline line. border-box: the global reset in
-   global.css doesn't reach pseudo-elements, and the dot has to be exactly
-   1.25rem wide, border included, to sit centered on the line. */
-.press-card::before {
+/* The dot on the line. border-box because the global reset doesn't reach
+   pseudo-elements, and the dot must be 1.25rem wide, border included.
+   --border: the width of the box's own border, which "left" starts after. */
+.press-card::before,
+.press-empty::before {
   content: "";
   box-sizing: border-box;
   position: absolute;
   top: 1.45rem;
-  left: calc(-1 * var(--spacing-lg) - 2px - 0.625rem);
+  left: calc(-1 * var(--line-gap) - 1px - var(--border) - 0.625rem);
   width: 1.25rem;
   height: 1.25rem;
   border-radius: 50%;
@@ -211,15 +210,26 @@
   border: 3px solid var(--brand-green-medium);
 }
 
-.press-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--brand-green-light);
-  box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
-}
+.press-card {
+  --border: 1px;
+  position: relative;
+  border-color: var(--ui-border);
+  padding: var(--spacing-md);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
 
-.press-card:has(a:focus-visible) {
-  outline: 2px solid var(--brand-green-dark);
-  outline-offset: 2px;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--brand-green-light);
+    box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
+  }
+
+  &:has(a:focus-visible) {
+    outline: 2px solid var(--brand-green-dark);
+    outline-offset: 2px;
+  }
 }
 
 .press-card-top {
@@ -241,12 +251,6 @@
   text-transform: uppercase;
 }
 
-/* Mentions are lighter: a line in someone else's post. */
-.press-card-mention .press-card-type {
-  background: var(--surface-accent);
-  color: var(--accent-earth);
-}
-
 .press-card-source {
   color: var(--text-secondary);
   font-weight: 700;
@@ -264,34 +268,32 @@
   letter-spacing: 0.06em;
 }
 
+/* The link covers the whole card, so the card is clickable. */
 .press-card-title {
   font-size: var(--font-size-xl);
   line-height: 1.3;
-  color: var(--text-primary);
   margin-bottom: var(--spacing-xs);
-}
 
-/* The link covers the whole card, so the card is clickable. */
-.press-card-title a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-md);
-}
+  & a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+  }
 
-.press-card-title a:focus-visible {
-  outline: none;
+  & a:focus-visible {
+    outline: none;
+  }
 }
 
 .press-card-summary {
   color: var(--text-muted);
-  font-size: var(--font-size-base);
-  line-height: 1.6;
   margin-bottom: var(--spacing-sm);
 }
 
 .press-card-bottom {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-sm);
@@ -306,128 +308,35 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  flex-shrink: 0;
   color: var(--brand-green-medium);
   font-weight: 700;
+
+  & img {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .press-card:hover & {
+    color: var(--brand-green-dark);
+  }
 }
 
-.press-card-action img {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
-.press-card:hover .press-card-action {
-  color: var(--brand-green-dark);
-}
-
-/* An edition with nothing yet. */
 .press-empty {
+  --border: 2px;
   position: relative;
-  border: 2px dashed var(--ui-border);
+  border: var(--border) dashed var(--ui-border);
   border-radius: var(--radius-md);
   padding: var(--spacing-md);
   color: var(--text-muted);
-}
 
-.press-empty::before {
-  content: "";
-  box-sizing: border-box;
-  position: absolute;
-  top: 1.45rem;
-  left: calc(-1 * var(--spacing-lg) - 2px - 0.625rem);
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 50%;
-  background: var(--surface-background);
-  border: 3px solid var(--ui-border);
-}
-
-.press-empty a {
-  color: var(--brand-green-medium);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* Responsive */
-@media (max-width: 64em) {
-  .press-hero-container,
-  .press-timeline .container {
-    padding: 0 var(--spacing-lg);
+  &::before {
+    border-color: var(--ui-border);
   }
 
-  .press-title {
-    font-size: var(--font-size-6xl);
-  }
-
-  .press-edition {
-    grid-template-columns: 12rem 1fr;
-    gap: var(--spacing-lg);
-  }
-}
-
-/* Single column: the edition becomes a header with a small photo. */
-@media (max-width: 48em) {
-  .press-hero-container,
-  .press-timeline .container {
-    padding: 0 var(--spacing-sm);
-  }
-
-  .press-title {
-    font-size: var(--font-size-4xl);
-  }
-
-  .press-description {
-    font-size: var(--font-size-md);
-  }
-
-  .press-edition {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-md);
-    padding-bottom: var(--spacing-lg);
-  }
-
-  .press-edition-sticky {
-    position: static;
-    display: grid;
-    grid-template-columns: 5rem 1fr;
-    grid-template-rows: auto auto auto;
-    column-gap: var(--spacing-sm);
-    align-items: center;
-  }
-
-  .press-edition-cover {
-    grid-row: 1 / 4;
-    aspect-ratio: 1;
-    margin-bottom: 0;
-    border-radius: var(--radius-sm);
-  }
-
-  .press-edition-year {
-    font-size: var(--font-size-2xl);
-  }
-
-  .press-edition-meta {
-    margin: 0;
-  }
-
-  .press-edition-items {
-    padding-left: var(--spacing-md);
-  }
-
-  .press-card::before {
-    left: calc(-1 * var(--spacing-md) - 2px - 0.625rem);
-  }
-
-  .press-empty::before {
-    left: calc(-1 * var(--spacing-md) - 2px - 0.625rem);
-  }
-
-  .press-card-title {
-    font-size: var(--font-size-lg);
-  }
-
-  .press-card-bottom {
-    flex-wrap: wrap;
+  & a {
+    color: var(--brand-green-medium);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 }

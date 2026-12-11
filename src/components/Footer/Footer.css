@@ -25,13 +25,7 @@
   max-width: 19rem;
 }
 
-.footer-social h3 {
-  font-size: var(--font-size-base);
-  font-weight: 700;
-  margin-bottom: var(--spacing-sm);
-  font-family: "Nunito", sans-serif;
-}
-
+.footer-social h3,
 .footer-links h3 {
   font-size: var(--font-size-base);
   font-weight: 700;
@@ -39,23 +33,24 @@
   font-family: "Nunito", sans-serif;
 }
 
-.footer-links ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-  font-size: var(--font-size-sm);
-}
+.footer-links {
+  & ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+  }
 
-.footer-links a {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s;
-}
+  & a {
+    text-decoration: underline transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
 
-.footer-links a:hover {
-  text-decoration-color: currentColor;
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
 }
 
 .social-icons {
