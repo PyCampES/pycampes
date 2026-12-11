@@ -52,6 +52,19 @@ export { default as photo2024 } from "./images/pycamp-cover-2024.webp";
 export { default as photo2025 } from "./images/pycamp-cover-2025.webp";
 export { default as photo2026 } from "./images/pycamp-cover-2026.webp";
 
+// Photos from the past editions' albums for the home page ("¿Qué es el
+// PyCamp?") and the event page ("Un día en el PyCamp"), 1000px on the long
+// side.
+export { default as photoBoard2023 } from "./images/experience/2023-tablero.webp";
+export { default as photoWhiteboard2023 } from "./images/experience/2023-pizarra.webp";
+export { default as photoAfternoonHack2023 } from "./images/experience/2023-hack-tarde.webp";
+export { default as photoDemo2024 } from "./images/experience/2024-demo.webp";
+export { default as photoBreakfast2024 } from "./images/experience/2024-desayuno.webp";
+export { default as photoLunch2024 } from "./images/experience/2024-comida.webp";
+export { default as photoSharedTable2024 } from "./images/experience/2024-mesa-compartida.webp";
+export { default as photoSelfie2026 } from "./images/experience/2026-selfie.webp";
+export { default as photoBoardGames2022 } from "./images/experience/2022-juegos-de-mesa.webp";
+
 // Venue photos (Can Masriera, courtesy of the venue): 1600px wide for the
 // lightbox, and a *Small version for the mosaic.
 export { default as venueAerial } from "./images/venue/can-masriera-aerea.webp";

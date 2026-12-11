@@ -273,6 +273,80 @@
   margin-bottom: var(--spacing-xs);
 }
 
+/* Price card next to "Cómo se reserva" */
+.booking {
+  display: grid;
+  grid-template-columns: minmax(18rem, 26rem) 1fr;
+  gap: var(--spacing-lg);
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.booking .price-card {
+  max-width: none;
+}
+
+.booking-steps {
+  background: var(--surface-subtle);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+}
+
+.booking-steps h3 {
+  font-size: var(--font-size-xl);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.booking-steps ol {
+  counter-reset: booking-step;
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.booking-steps li {
+  counter-increment: booking-step;
+  position: relative;
+  padding-left: 2.4rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.booking-steps li::before {
+  content: counter(booking-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--accent-mustard);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.booking-steps strong {
+  color: var(--text-secondary);
+}
+
+.booking-help {
+  margin-top: var(--spacing-md);
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.booking-help a {
+  color: var(--brand-green-medium);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /* Roadmap Section */
 .roadmap-section {
   background: linear-gradient(
@@ -283,79 +357,51 @@
   padding: var(--spacing-xl) var(--spacing-md);
 }
 
-.roadmap-timeline {
-  max-width: 50rem;
-  margin: 0 auto var(--spacing-xl);
-}
-
-.timeline-item {
+/* "Un día en el PyCamp": one card with a photo for each part of the day */
+.day-schedule {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-lg);
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0 var(--spacing-xl);
 }
 
-.timeline-marker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-}
-
-.timeline-circle {
-  width: 3.25rem;
-  height: 3.25rem;
-  background: var(--accent-forest);
-  border-radius: 50%;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 2;
-}
-
-.timeline-icon {
-  width: 2rem;
-  height: 2rem;
-  position: absolute;
-  top: 0.625rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-}
-
-.timeline-line {
-  width: 2px;
-  flex: 1;
-  background: var(--surface-accent);
-  margin-top: var(--spacing-xs);
-}
-
-.timeline-card {
+.day-part {
   background: var(--surface-subtle);
   border: 1px solid var(--surface-muted);
   border-radius: var(--radius-md);
-  padding: var(--spacing-md);
+  overflow: hidden;
+  padding-bottom: var(--spacing-sm);
   box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
 }
 
-.timeline-day {
-  color: var(--accent-campfire);
-  font-size: var(--font-size-base);
+.day-part img {
   display: block;
-  margin-bottom: var(--spacing-xs);
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 
-.timeline-card h3 {
-  font-size: var(--font-size-lg);
+.day-part-time {
+  display: inline-block;
+  margin: 0.75rem 0.9rem 0.25rem;
+  color: var(--brand-green-medium);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+}
+
+.day-part h3 {
+  font-family: "Nunito", sans-serif;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: var(--text-secondary);
-  margin-bottom: var(--spacing-xs);
-  font-family: "Nunito", sans-serif;
+  margin: 0 0.9rem 0.25rem;
 }
 
-.timeline-card p {
+.day-part p {
+  margin: 0 0.9rem;
   color: var(--text-muted);
-  font-size: var(--font-size-base);
-  line-height: 1.8;
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
 }
 
 .roadmap-footer {
@@ -450,8 +496,13 @@
     font-size: var(--font-size-6xl);
   }
 
-  .event-info-cards {
+  .event-info-cards,
+  .booking {
     grid-template-columns: 1fr;
+  }
+
+  .day-schedule {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -475,8 +526,7 @@
     grid-template-columns: 1fr;
   }
 
-  .timeline-item {
-    grid-template-columns: auto 1fr;
-    gap: var(--spacing-md);
+  .day-schedule {
+    grid-template-columns: 1fr;
   }
 }
