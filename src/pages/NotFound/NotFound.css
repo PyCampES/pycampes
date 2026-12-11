@@ -1,79 +1,20 @@
 .not-found {
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-}
-
-.not-found main {
-  flex: 1;
-  display: flex;
-}
-
-.not-found-hero {
-  flex: 1;
-  display: flex;
+  display: grid;
   align-items: center;
-  /* Same green fade as the homepage: fixed length, see --hero-fade. */
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-back2) 100%
-  );
-  padding-top: var(--spacing-xl);
-  padding-bottom: var(--spacing-xl);
-}
-
-.not-found-container {
+  min-height: 70svh;
+  padding-block: var(--section);
   text-align: center;
 }
 
+.not-found .container {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+}
+
 .not-found-code {
-  font-family: "Yeseva One", serif;
-  font-size: calc(var(--font-size-7xl) * 2);
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 4rem + 10vw, 12rem);
   line-height: 1;
-  color: var(--brand-green-light);
-  margin-bottom: var(--spacing-sm);
-}
-
-.not-found-title {
-  font-family: "Yeseva One", serif;
-  font-size: var(--font-size-7xl);
-  line-height: 1.2;
-  letter-spacing: -0.45px;
-  margin-bottom: var(--spacing-md);
-}
-
-.not-found-title .title-primary {
-  color: var(--text-primary);
-}
-
-.not-found-title .title-highlight {
-  color: var(--brand-green-medium);
-}
-
-.not-found-description {
-  max-width: 34rem;
-  margin: 0 auto var(--spacing-lg);
-  color: var(--text-muted);
-  font-size: var(--font-size-md);
-  line-height: 1.67;
-  letter-spacing: -0.45px;
-}
-
-.not-found-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
-  justify-content: center;
-}
-
-@media (max-width: 37.5em) {
-  .not-found-code {
-    font-size: calc(var(--font-size-5xl) * 2.2);
-  }
-
-  .not-found-title {
-    font-size: var(--font-size-5xl);
-  }
+  color: var(--green-500);
 }

@@ -1,24 +1,54 @@
-* {
+/* Base styles and the few building blocks every page shares. Reuse these
+   classes before writing new ones in a page's CSS. */
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-space);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family: "Nunito", sans-serif;
-  color: var(--text-primary);
-  background: var(--surface-background);
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Yeseva One", serif;
-  line-height: 1.2;
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-3xl);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+  line-height: 1.25;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 img {
@@ -28,21 +58,326 @@ img {
 }
 
 a {
-  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
   color: inherit;
 }
 
 button {
-  font-family: inherit;
   cursor: pointer;
   border: none;
   background: none;
 }
 
-/* Shared page container. New code should use this instead of redefining
-   max-width / centering / horizontal padding per section. */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--campfire);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--green-300);
+  color: var(--forest);
+}
+
+/* Layout */
+
 .container {
-  max-width: 86rem;
-  margin: 0 auto;
-  padding: 0 var(--spacing-md);
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container-narrow {
+  max-width: 52rem;
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.section-alt {
+  background: var(--paper-2);
+}
+
+/* Dark green band. Text, highlights and links switch to light colours. */
+.section-dark {
+  background: var(--forest);
+  color: var(--paper);
+  --muted: #c9d6c3;
+  --green: var(--green-300);
+  --line: rgb(255 255 255 / 0.14);
+  --card: var(--forest-2);
+}
+
+/* The eyebrow, title and lead text that open a section. */
+.section-head {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.section-head.center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+.lead {
+  font-size: var(--text-md);
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.highlight {
+  color: var(--green);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Links inside text */
+.link {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Cards */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+
+/* Small rounded labels ("4 días", "Todo incluido"…) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Round icon badge, green by default, orange with .icon-badge-warm */
+.icon-badge {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  background: var(--green-50);
+  color: var(--green-500);
+}
+
+.icon-badge-warm {
+  background: var(--campfire-50);
+  color: var(--campfire);
+}
+
+/* On an orange box, a white badge */
+.box-warm .icon-badge {
+  background: var(--card);
+}
+
+/* Orange box for "ask us" and "propose" blocks */
+.box-warm {
+  border-radius: var(--radius-lg);
+  background: var(--campfire-50);
+}
+
+/* Photos with rounded corners that fill their box */
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+
+/* Long text (answers, code of conduct) */
+.prose {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--ink-2);
+}
+
+.prose ul {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.25rem;
+}
+
+.prose li::marker {
+  color: var(--green-500);
+}
+
+.prose a {
+  color: var(--green);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+/* Questions that open and close by themselves (<details class="faq">) */
+.faq {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  font-size: var(--text-md);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:hover {
+  color: var(--green);
+}
+
+/* A + that turns into a − when open */
+.faq-toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--green-50);
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--green);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s;
+}
+
+.faq-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq[open] .faq-toggle::after {
+  transform: translate(-50%, -50%);
+}
+
+.faq-answer {
+  padding-bottom: var(--space-6);
+}
+
+/* Accessibility helpers */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--mustard);
+  color: var(--ink);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Sections fade in as they scroll into view, where the browser can tie an
+   animation to scrolling. Nothing moves for people who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

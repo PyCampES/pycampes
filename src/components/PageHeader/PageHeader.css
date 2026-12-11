@@ -1,0 +1,21 @@
+.page-header {
+  padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--space-4);
+  /* A soft green glow in the top corner, the same on every page */
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, var(--green-50), transparent 70%),
+    var(--paper);
+}
+
+.page-header .container {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.page-header h1 {
+  max-width: 18ch;
+}
+
+.page-header .lead {
+  font-size: var(--text-lg);
+}

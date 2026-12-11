@@ -1,46 +1,78 @@
 .btn {
-  padding: 0.75rem 2rem;
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-lg);
-  font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
-  cursor: pointer;
-  border: none;
-  font-family: "Nunito", sans-serif;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: none;
+}
+
+.btn .icon {
+  transition: transform 0.2s;
+}
+
+.btn:hover .icon {
+  transform: translateX(3px);
 }
 
 .btn-primary {
-  background: var(--accent-mustard);
-  color: var(--brand-green-dark);
-  border: 2px solid var(--brand-green-dark);
+  background: var(--mustard);
+  color: var(--ink);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 4px 12px rgba(237, 191, 89, 0.4);
+  background: var(--mustard-2);
 }
 
 .btn-secondary {
-  background: var(--surface-background);
-  color: var(--brand-green-medium);
-  border: 2px solid var(--brand-green-dark);
+  border-color: currentColor;
+  color: var(--green);
 }
 
 .btn-secondary:hover {
-  background: var(--accent-forest);
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
-.btn-icon {
+.btn-light {
+  background: var(--paper);
+  color: var(--forest);
+}
+
+.btn-light:hover {
+  background: #fff;
+}
+
+.btn-lg {
+  min-height: 3.5rem;
+  padding-inline: 2rem;
+  font-size: var(--text-md);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.buttons {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }

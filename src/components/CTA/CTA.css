@@ -1,63 +1,45 @@
-.cta-section {
-  padding: var(--spacing-xl) 0;
+.cta-card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(
+      40rem 20rem at 0% 100%,
+      rgb(165 220 149 / 0.18),
+      transparent 70%
+    ),
+    var(--forest);
+  color: var(--paper);
 }
 
-.cta-green {
-  background: var(--brand-green-medium);
-  color: var(--text-inverse);
+.cta-text {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  align-content: center;
+  padding: clamp(2rem, 1.5rem + 3vw, 4.5rem);
 }
 
-.cta-container {
-  text-align: center;
+.cta-text p {
+  max-width: 34rem;
+  font-size: var(--text-md);
+  color: #d7e2d2;
 }
 
-.cta-title {
-  font-size: var(--font-size-4xl);
-  margin-bottom: var(--spacing-sm);
+.cta .btn-secondary {
+  color: var(--paper);
 }
 
-.cta-description {
-  max-width: 45rem;
-  margin: 0 auto var(--spacing-lg);
-  line-height: 1.6;
-  font-size: var(--font-size-base);
+.cta-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 16rem;
+  object-fit: cover;
 }
 
-.cta-buttons {
-  display: flex;
-  gap: var(--spacing-md);
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 64em) {
-  .cta-title {
-    font-size: var(--font-size-3xl);
-  }
-}
-
-@media (max-width: 48em) {
-  .cta-section {
-    padding: var(--spacing-lg) 0;
-  }
-
-  .cta-title {
-    font-size: var(--font-size-2xl);
-  }
-
-  .cta-description {
-    margin-bottom: var(--spacing-md);
-  }
-
-  .cta-buttons {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-sm);
-  }
-
-  .cta-buttons a,
-  .cta-buttons button {
-    width: 100%;
-    max-width: 20rem;
+@media (min-width: 56em) {
+  .cta-with-photo {
+    grid-template-columns: 1.2fr 1fr;
   }
 }

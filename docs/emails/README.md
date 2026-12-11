@@ -150,7 +150,7 @@ Las campañas son los emails que no dependen de cada persona sino de la edición
 - **Las demás** se programan solas: el momento sale de su encabezado (`days_before_event` o `days_after_event` y `send_time`) y de `event_start` y `event_end` de `edition.toml`.
 - Las que van a **Asistentes AAAA** llegan a quien está en ese grupo: el workflow _Pagados_ añade a cada persona al marcarla como `Pagado`. Sender no deja programar una campaña para un grupo vacío, así que estas se saltan hasta que haya alguien: vuelve a ejecutar `--apply` después del primer pago.
 - `audience` puede tener varios grupos o segmentos separados por comas. La preventa usa `previous_attendees_groups` de `edition.toml`: al cerrar cada edición, añade ahí su grupo.
-- Los botones «Inscribirme» de las campañas de inscripción (02, 03 y 03a a 03d) enlazan a https://pycamp.es/event, nunca al formulario de inscripción: queremos que todo el mundo pase por la página del evento antes de reservar. Por eso la web tiene que mostrar los botones de reserva desde que sale la preventa (02): `registrationOpens` en la página del evento es la hora de envío de la 02. Si `scholarships_form_url` está definido, muestran también el botón de becas.
+- Los botones «Inscribirme» de las campañas de inscripción (02, 03 y 03a a 03d) enlazan a https://pycamp.es/event, nunca al formulario de inscripción: queremos que todo el mundo pase por la página del evento antes de reservar. Por eso la web tiene que mostrar los botones de reserva desde que sale la preventa (02): `registrationOpens` (en `src/data/edition.js`) es la hora de envío de la 02. Si `scholarships_form_url` está definido, muestran también el botón de becas.
 
 ```
 npm run emails:schedule              # muestra el plan; no cambia nada
