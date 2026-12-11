@@ -192,7 +192,7 @@ function Home() {
               {steps.map((step, index) => (
                 <li key={step.title} className="step-card">
                   <img src={step.photo} alt={step.alt} loading="lazy" />
-                  <span className="step-number">{index + 1}</span>
+                  <span className="step-number">Paso {index + 1}</span>
                   <h3 className="step-title">{step.title}</h3>
                   <p className="step-description">{step.description}</p>
                 </li>

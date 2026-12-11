@@ -116,51 +116,36 @@
   gap: var(--spacing-md);
 }
 
-.step-card {
-  position: relative;
-  background: var(--surface-subtle);
-  border: 1px solid var(--surface-muted);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  padding-bottom: var(--spacing-md);
-  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
-}
-
 .step-card img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: var(--radius-md);
   margin-bottom: var(--spacing-sm);
 }
 
+/* "PASO 1", a small label above the title */
 .step-number {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: var(--accent-mustard);
-  color: var(--text-primary);
+  display: block;
+  color: var(--brand-green-medium);
+  font-size: 0.8rem;
   font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
 }
 
 .step-title {
   font-size: var(--font-size-lg);
   font-weight: 700;
   color: var(--text-secondary);
-  padding: 0 var(--spacing-md);
   margin-bottom: 0.25rem;
 }
 
 .step-description {
   color: var(--text-muted);
   line-height: 1.6;
-  padding: 0 var(--spacing-md);
 }
 
 /* "¿Vienes sin conocer a nadie?" */
