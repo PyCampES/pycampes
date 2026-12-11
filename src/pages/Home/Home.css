@@ -278,28 +278,53 @@
   padding: var(--spacing-xl) var(--spacing-md);
 }
 
-.sponsors-container {
+/* The three logos in a row, the same size, split by thin lines */
+.sponsors-list {
+  list-style: none;
   display: flex;
   justify-content: center;
-  gap: var(--spacing-xl);
-  flex-wrap: wrap;
 }
 
-.sponsor-group {
-  text-align: center;
+.sponsors-list li + li {
+  border-left: 1px solid var(--ui-border);
+}
+
+.sponsor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0 var(--spacing-xl);
+  text-decoration: none;
 }
 
 .sponsor-label {
-  font-size: var(--font-size-xl);
-  font-weight: 700;
-  color: var(--brand-green-dark);
-  margin-bottom: var(--spacing-sm);
-  font-family: "Nunito", sans-serif;
+  color: var(--brand-green-medium);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.sponsor-group img {
-  max-width: 12.5rem;
-  height: auto;
+.sponsor img {
+  height: 8rem;
+  width: auto;
+  max-width: 13rem;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.sponsor:hover img {
+  transform: scale(1.05);
+}
+
+.sponsor-name {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.sponsor:hover .sponsor-name {
+  color: var(--brand-green-medium);
 }
 
 /* Responsive */
@@ -327,16 +352,31 @@
   }
 
   .hero-container,
-  .about-container,
-  .sponsors-container {
+  .about-container {
     padding: var(--spacing-md) var(--spacing-md);
   }
 }
 
 @media (max-width: 48em) {
+  /* One logo under another, split by lines across */
+  .sponsors-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sponsors-list li {
+    width: 100%;
+    max-width: 20rem;
+    padding: var(--spacing-md) 0;
+  }
+
+  .sponsors-list li + li {
+    border-left: 0;
+    border-top: 1px solid var(--ui-border);
+  }
+
   .hero-container,
-  .about-container,
-  .sponsors-container {
+  .about-container {
     padding: var(--spacing-sm) var(--spacing-sm);
   }
 

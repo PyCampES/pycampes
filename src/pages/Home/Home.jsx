@@ -246,20 +246,30 @@ function Home() {
 
         {/* Sponsors Section */}
         <section className="sponsors">
-          <div className="container sponsors-container">
-            {sponsors.map((sponsor, index) => (
-              <div key={index} className="sponsor-group">
-                <h3 className="sponsor-label">{sponsor.category}:</h3>
-                <a
-                  href={sponsor.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={sponsor.name}
-                >
-                  <img src={sponsor.logo} alt={sponsor.name} />
-                </a>
-              </div>
-            ))}
+          <div className="container">
+            <h2 className="about-title">
+              Hecho por la <span className="highlight">comunidad</span>
+            </h2>
+            <p className="about-subtitle">
+              El PyCamp es un evento sin ánimo de lucro: lo organizan
+              voluntarios y existe gracias a estas comunidades.
+            </p>
+            <ul className="sponsors-list">
+              {sponsors.map((sponsor) => (
+                <li key={sponsor.name}>
+                  <a
+                    className="sponsor"
+                    href={sponsor.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="sponsor-label">{sponsor.category}</span>
+                    <img src={sponsor.logo} alt="" />
+                    <span className="sponsor-name">{sponsor.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
