@@ -307,9 +307,9 @@
 }
 
 .sponsor img {
-  height: 6rem;
+  height: 8rem;
   width: auto;
-  max-width: 10rem;
+  max-width: 13rem;
   object-fit: contain;
   transition: transform 0.2s ease;
 }
