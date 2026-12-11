@@ -3,7 +3,7 @@
 // Grouped by the edition they talk about (edition: the year of the
 // edition, as in src/data/editions.js, or "2019" for what was published
 // before the first one), newest first inside each edition.
-// - type: "article", "podcast", "newsletter", "video" or "mention" (a short mention
+// - type: "article", "podcast", "newsletter", "video", "post" (social networks) or "mention" (a short mention
 //   inside a longer post or a list of events).
 // - date: publication date, "YYYY-MM-DD". Use "YYYY-MM" when only the month
 //   is known, or "YYYY" when only the year is.
@@ -37,6 +37,18 @@ export const press = [
   },
   {
     edition: "2025",
+    type: "post",
+    title: "¡Qué grande experiencia la PyCamp de este año!",
+    source: "LinkedIn",
+    author: "Javier Alonso Silva",
+    date: "2025-05-05",
+    lang: "es",
+    url: "https://www.linkedin.com/posts/javinator9889_qu%C3%A9-grande-experiencia-la-pycamp-de-este-activity-7325200547987222528-m8fa",
+    summary:
+      "Fue sin tenerlo claro y vuelve con nuevas amistades, las ideas más locas de la gente y ganas de repetir: «100% repito el año que viene».",
+  },
+  {
+    edition: "2025",
     type: "article",
     title: "PyCamp España 2025: The Ultimate Python Retreat in Spain",
     source: "Computer Languages (clcoding)",
@@ -46,6 +58,18 @@ export const press = [
     url: "https://www.clcoding.com/2025/02/pycamp-espana-2025the-ultimate-python.html",
     summary:
       "Presenta la edición de Sevilla como un retiro para programar en Python en plena naturaleza y anima a inscribirse.",
+  },
+  {
+    edition: "2024",
+    type: "video",
+    title: "PyCamp (lightning talk)",
+    source: "PyConES 2024",
+    author: "Alex Gómez Martín",
+    date: "2024-10-05",
+    lang: "es",
+    url: "https://www.youtube.com/watch?v=wfZNcfc430M&t=689s",
+    summary:
+      "En las lightning talks de la PyCon España de Vigo presenta el PyCamp (minuto 11:29).",
   },
   {
     edition: "2024",
@@ -70,6 +94,18 @@ export const press = [
     url: "https://www.youtube.com/watch?v=6jDp1NqFf9U&t=1079s",
     summary:
       "Lightning talk en la PyCon España de 2023 en la que se presenta el PyCamp (minuto 17:59).",
+  },
+  {
+    edition: "2023",
+    type: "video",
+    title: "PyCamp (lightning talk)",
+    source: "DjangoCon Europe 2023",
+    author: "Alex Gómez Martín",
+    date: "2023-05-29",
+    lang: "en",
+    url: "https://www.youtube.com/watch?v=ECpY36IcLkc&t=639s",
+    summary:
+      "En DjangoCon Europe, en Edimburgo, presenta el PyCamp: unas 30 personas alquilan una casa en el bosque y trabajan en proyectos que se eligen el primer día (minuto 10:39).",
   },
   {
     edition: "2022",
