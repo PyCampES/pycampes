@@ -12,9 +12,18 @@
     var(--surface-back2) 100%
   );
   padding: var(--spacing-xl) var(--spacing-md);
+  /* The hero fills the screen under the navbar, so "¿Qué es el PyCamp?" only
+     shows after scrolling. svh: the height with the mobile browser's bars
+     shown, so nothing jumps when they hide. */
+  min-height: calc(100vh - var(--navbar-height));
+  min-height: calc(100svh - var(--navbar-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .hero-container {
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--spacing-xl);
