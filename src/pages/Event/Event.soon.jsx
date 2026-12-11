@@ -13,6 +13,7 @@ import {
   iconClock,
 } from "../../assets";
 
+import "./Event.css";
 import "./Event.soon.css";
 
 function Event() {

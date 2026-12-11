@@ -40,6 +40,7 @@ import {
   photoBoardGames2022,
 } from "../../assets";
 
+import "./Event.css";
 import "./Event.full.css";
 
 const subscribeToNothing = () => () => {};

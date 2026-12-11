@@ -1,26 +1,7 @@
-.event-page {
-  min-height: 100vh;
-}
-
-/* Newsletter (shown until registration opens) sits between event-intro (ends
-   #f6f4ee) and ticket-section (solid #f6f4ee). Override its default
-   Home-tuned gradient so the section blends seamlessly with both neighbours. */
-.event-page .newsletter {
-  background: var(--surface-back2);
-}
-
 /* Intro Section */
 .event-intro {
   /* Same top padding as the other pages, so the title sits at the same height. */
   padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
-}
-
-.event-intro-container {
-  text-align: center;
-}
-
-.event-main-title {
-  margin-bottom: var(--spacing-sm);
 }
 
 .event-subtitle {
@@ -123,28 +104,6 @@
   padding-top: 0;
 }
 
-/* Ticket Section */
-.ticket-section {
-  background: var(--surface-back2);
-  padding: var(--spacing-xl) var(--spacing-md);
-}
-
-.section-title {
-  font-size: var(--font-size-4xl);
-  text-align: center;
-  color: var(--text-primary);
-  margin-bottom: var(--spacing-sm);
-}
-
-.section-subtitle {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: var(--font-size-md);
-  line-height: 1.6;
-  max-width: 40rem;
-  margin: 0 auto var(--spacing-xl);
-}
-
 .ticket-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
@@ -153,45 +112,6 @@
   max-width: 62.5rem;
   margin-left: auto;
   margin-right: auto;
-}
-
-.ticket-card {
-  padding: var(--spacing-md);
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-sm);
-}
-
-.ticket-icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  background: var(--accent-forest);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.ticket-icon img {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.ticket-content h3 {
-  font-size: var(--font-size-base);
-  font-weight: 600;
-  color: var(--text-secondary);
-  line-height: 1.4;
-  margin-bottom: 0.25rem;
-  font-family: "Nunito", sans-serif;
-}
-
-.ticket-content p {
-  font-size: var(--font-size-base);
-  color: var(--text-secondary);
-  line-height: 1.4;
-  font-weight: 400;
 }
 
 .price-card {
@@ -321,16 +241,6 @@
   text-decoration: underline;
 }
 
-/* Roadmap Section */
-.roadmap-section {
-  background: linear-gradient(
-    180deg,
-    rgba(246, 244, 238, 1) 0%,
-    rgba(250, 248, 245, 1) 24%
-  );
-  padding: var(--spacing-xl) var(--spacing-md);
-}
-
 /* "Un día en el PyCamp": one card with a photo for each part of the day */
 .day-schedule {
   display: grid;
@@ -372,30 +282,6 @@
   color: var(--text-muted);
   font-size: var(--font-size-sm);
   line-height: 1.55;
-}
-
-.roadmap-footer {
-  text-align: center;
-  color: var(--brand-green-medium);
-  font-size: var(--font-size-base);
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-xs);
-  flex-wrap: wrap;
-}
-
-.roadmap-link {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  font-weight: 600;
-  color: var(--brand-green-medium);
-}
-
-.roadmap-link:hover {
-  color: var(--brand-green-dark);
 }
 
 .inline-link {
@@ -463,14 +349,6 @@
 }
 
 @media (max-width: 48em) {
-  .section-title {
-    font-size: var(--font-size-2xl);
-  }
-
-  .ticket-grid {
-    grid-template-columns: 1fr;
-  }
-
   .day-schedule {
     grid-template-columns: 1fr;
   }
