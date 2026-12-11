@@ -10,6 +10,7 @@ const TYPES = {
   article: { label: "Artículo", plural: "Artículos", action: "Leer" },
   podcast: { label: "Podcast", plural: "Podcasts", action: "Escuchar" },
   newsletter: { label: "Newsletter", plural: "Newsletters", action: "Leer" },
+  video: { label: "Vídeo", plural: "Vídeos", action: "Ver" },
   mention: { label: "Mención", plural: "Menciones", action: "Ver" },
 };
 
@@ -111,7 +112,7 @@ function Press() {
               Se habla del <span className="highlight">PyCamp</span>
             </h1>
             <p className="press-description">
-              Crónicas, artículos y podcasts que publicaron personas y medios
+              Crónicas, podcasts y vídeos que publicaron personas y medios
               ajenos a la organización. Un archivo de lo que se ha contado de
               cada edición desde 2022.
             </p>

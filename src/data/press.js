@@ -2,7 +2,7 @@
 // media outside the organization, for the "En la prensa" page (/press).
 // Grouped by the edition they talk about (edition: the year of the
 // edition, as in src/data/editions.js), newest first inside each edition.
-// - type: "article", "podcast", "newsletter" or "mention" (a short mention
+// - type: "article", "podcast", "newsletter", "video" or "mention" (a short mention
 //   inside a longer post or a list of events).
 // - date: publication date, "YYYY-MM-DD". Use "YYYY-MM" when only the month
 //   is known, or "YYYY" when only the year is.
@@ -57,6 +57,17 @@ export const press = [
     url: "https://medium.com/@jamescolin426/pycamp-es-2024-1bb7aaaf117c",
     summary:
       "Previa de la edición de 2024 que explica qué es el PyCamp: de 20 a 30 personas, cuatro días en una casa rural, proyectos de código abierto y comidas y ratos libres compartidos.",
+  },
+  {
+    edition: "2023",
+    type: "video",
+    title: "Lightning talks de PyConES 2023",
+    source: "PyConES 2023",
+    date: "2023",
+    lang: "es",
+    url: "https://www.youtube.com/watch?v=6jDp1NqFf9U&t=1079s",
+    summary:
+      "Lightning talk en la PyCon España de 2023 en la que se presenta el PyCamp (minuto 17:59).",
   },
   {
     edition: "2022",
