@@ -13,6 +13,7 @@ import {
   photoBoard2023,
   photoWhiteboard2023,
   photoDemo2024,
+  photoSelfie2026,
 } from "../../assets";
 import "./Home.css";
 
@@ -204,14 +205,16 @@ function Home() {
           <div className="container strangers-container">
             <div className="strangers-photos">
               <img
-                src={editionPhoto("2023", "01")}
-                alt="Un grupo abrazado mira a la cámara desde arriba"
+                src={editionPhoto("2024", "06")}
+                alt="Selfie de dos participantes brindando"
                 loading="lazy"
               />
               <img
-                src={editionPhoto("2024", "06")}
-                alt="Dos participantes brindan sonriendo"
+                src={photoSelfie2026}
+                alt="Selfie de tres participantes al aire libre"
                 loading="lazy"
+                // keep the three faces, on the right of the photo, in the crop
+                style={{ objectPosition: "75% center" }}
               />
             </div>
             <div>
