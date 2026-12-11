@@ -201,11 +201,24 @@
   transform: rotate(3deg);
 }
 
+/* The heading's size follows this column's width (cqi), see below */
+.strangers-text {
+  container-type: inline-size;
+}
+
+/* Never bigger than 4xl, and small enough for the question to fit in one
+   line of the column */
 .strangers-title {
-  font-size: var(--font-size-4xl);
+  font-size: min(var(--font-size-4xl), 6.6cqi);
   line-height: 1.2;
   color: var(--text-primary);
   margin-bottom: var(--spacing-sm);
+}
+
+/* Always two lines: the question, then the green answer */
+.strangers-title-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .strangers-title .highlight {
@@ -344,7 +357,7 @@
   }
 
   .strangers-title {
-    font-size: var(--font-size-3xl);
+    font-size: min(var(--font-size-3xl), 6.6cqi);
   }
 
   .hero-description {

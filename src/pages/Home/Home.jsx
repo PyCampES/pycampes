@@ -218,10 +218,14 @@ function Home() {
                 style={{ objectPosition: "75% center" }}
               />
             </div>
-            <div>
+            <div className="strangers-text">
               <h2 className="strangers-title">
-                ¿Vienes sin conocer a nadie?{" "}
-                <span className="highlight">Como casi todos.</span>
+                <span className="strangers-title-line">
+                  ¿Vienes sin conocer a nadie?
+                </span>{" "}
+                <span className="strangers-title-line highlight">
+                  Como casi todos.
+                </span>
               </h2>
               <p className="strangers-lead">
                 Compartir casa con 30 personas que no conoces suena raro. A las
