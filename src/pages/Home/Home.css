@@ -2,19 +2,14 @@
   min-height: 100vh;
 }
 
-/* Hero Section */
+/* Hero Section: the group photo fills the screen under the navbar, with the
+   text on top of it, on the right. "¿Qué es el PyCamp?" only shows after
+   scrolling. svh: the height with the mobile browser's bars shown, so nothing
+   jumps when they hide. */
 .hero {
-  /* Same green fade as the homepage: fixed length, see --hero-fade. */
-  background: linear-gradient(
-    180deg,
-    var(--accent-forest) 0,
-    var(--surface-background) var(--hero-fade),
-    var(--surface-back2) 100%
-  );
-  padding: var(--spacing-xl) var(--spacing-md);
-  /* The hero fills the screen under the navbar, so "¿Qué es el PyCamp?" only
-     shows after scrolling. svh: the height with the mobile browser's bars
-     shown, so nothing jumps when they hide. */
+  position: relative;
+  overflow: hidden;
+  background: var(--text-primary);
   min-height: calc(100vh - var(--navbar-height));
   min-height: calc(100svh - var(--navbar-height));
   display: flex;
@@ -22,20 +17,48 @@
   justify-content: center;
 }
 
+.hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Darkens the photo under the text so it can be read */
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(20, 30, 15, 0.88) 0%,
+    rgba(20, 30, 15, 0.6) 45%,
+    rgba(20, 30, 15, 0.1) 75%
+  );
+}
+
 .hero-container {
   width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-xl);
-  /* The photo spans the text column, from the "PyCamp España" label to the
-     bottom of the buttons */
-  align-items: stretch;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 40rem;
 }
 
 .hero-eyebrow {
   display: inline-block;
-  background: var(--accent-forest);
-  color: var(--brand-green-dark);
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-inverse);
   font-size: var(--font-size-sm);
   font-weight: 700;
   padding: 0.35rem 0.9rem;
@@ -44,14 +67,21 @@
 }
 
 .hero-title {
-  font-size: var(--font-size-6xl);
+  font-size: var(--font-size-7xl);
   line-height: 1.15;
-  color: var(--text-primary);
+  color: var(--text-inverse);
   margin-bottom: var(--spacing-md);
 }
 
 .hero-title .highlight {
-  color: var(--brand-green-medium);
+  color: var(--brand-green-light);
+}
+
+.hero-description {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: var(--font-size-lg);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-lg);
 }
 
 /* Key facts, in one line on desktop */
@@ -63,21 +93,13 @@
 }
 
 .hero-facts li {
-  background: var(--surface-subtle);
-  border: 1px solid var(--ui-border);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 999px;
   padding: 0.4rem 0.9rem;
   font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+  color: var(--text-inverse);
   white-space: nowrap;
-}
-
-.hero-description {
-  color: var(--text-muted);
-  font-size: var(--font-size-lg);
-  line-height: 1.8;
-  margin-bottom: var(--spacing-lg);
-  max-width: 38rem;
 }
 
 .hero-buttons {
@@ -86,13 +108,15 @@
   flex-wrap: wrap;
 }
 
-.hero-image img {
-  border-radius: var(--radius-lg);
-  border: 2px solid var(--surface-background);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* The secondary button, white on the dark photo */
+.hero-buttons .btn-secondary {
+  background: transparent;
+  color: var(--text-inverse);
+  border-color: var(--text-inverse);
+}
+
+.hero-buttons .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
 }
 
 /* About Section */
@@ -291,18 +315,30 @@
 
 /* Responsive */
 @media (max-width: 64em) {
-  .hero-container,
   .strangers-container {
     grid-template-columns: 1fr;
   }
 
-  /* The group photo first, so the page opens with people */
-  .hero-image {
-    order: -1;
+  /* The text at the bottom, over the darkest part of the photo */
+  .hero {
+    justify-content: flex-end;
+  }
+
+  .hero-image::after {
+    background: linear-gradient(
+      0deg,
+      rgba(20, 30, 15, 0.9) 0%,
+      rgba(20, 30, 15, 0.7) 55%,
+      rgba(20, 30, 15, 0.25) 100%
+    );
+  }
+
+  .hero-container {
+    justify-content: flex-start;
   }
 
   .hero-title {
-    font-size: var(--font-size-4xl);
+    font-size: var(--font-size-5xl);
   }
 
   .steps-grid {
@@ -325,14 +361,6 @@
   .about-container,
   .sponsors-container {
     padding: var(--spacing-sm) var(--spacing-sm);
-  }
-
-  .hero {
-    padding-top: var(--spacing-md);
-  }
-
-  .hero-container {
-    gap: var(--spacing-md);
   }
 
   .hero-title {
