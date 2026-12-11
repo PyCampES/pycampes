@@ -6,6 +6,7 @@ import {
   iconSocialGithub,
   iconSocialLinkedin,
 } from "../../assets";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 function Footer() {
@@ -51,6 +52,18 @@ function Footer() {
             Comunidad, proyectos reales y aprendizaje colaborativo.
           </p>
         </div>
+
+        <nav className="footer-links" aria-label="Archivo">
+          <h3>Archivo</h3>
+          <ul>
+            <li>
+              <Link to="/previous-editions">Ediciones anteriores</Link>
+            </li>
+            <li>
+              <Link to="/press">Se habla del PyCamp</Link>
+            </li>
+          </ul>
+        </nav>
 
         <div className="footer-social">
           <h3>Síguenos</h3>

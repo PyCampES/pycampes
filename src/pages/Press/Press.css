@@ -1,0 +1,429 @@
+.press {
+  min-height: 100vh;
+}
+
+/* Same green fade as the homepage (see --hero-fade), on main so it carries
+   on behind the timeline. */
+.press main {
+  background: linear-gradient(
+    180deg,
+    var(--accent-forest) 0,
+    var(--surface-background) var(--hero-fade)
+  );
+}
+
+/* Hero */
+.press-hero {
+  padding: var(--spacing-xl) 0 var(--spacing-lg);
+}
+
+.press-hero-container {
+  text-align: center;
+}
+
+.press-eyebrow {
+  color: var(--brand-green-medium);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.press-title {
+  font-size: var(--font-size-7xl);
+  letter-spacing: -0.45px;
+  color: var(--text-primary);
+  margin: var(--spacing-xs) 0 var(--spacing-md);
+}
+
+.press-title-highlight {
+  color: var(--brand-green-medium);
+}
+
+.press-description {
+  color: var(--text-muted);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  max-width: 42rem;
+  margin: 0 auto var(--spacing-lg);
+}
+
+/* Filters */
+.press-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+.press-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border);
+  background: var(--surface-background);
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.press-filter:hover {
+  border-color: var(--brand-green-medium);
+  color: var(--brand-green-dark);
+}
+
+.press-filter.active {
+  background: var(--brand-green-dark);
+  border-color: var(--brand-green-dark);
+  color: var(--text-inverse);
+}
+
+.press-filter:focus-visible {
+  outline: 2px solid var(--brand-green-dark);
+  outline-offset: 2px;
+}
+
+.press-filter-count {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--accent-forest);
+  color: var(--brand-green-dark);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+.press-filter.active .press-filter-count {
+  background: var(--brand-green-light);
+}
+
+/* Timeline: one row per edition, the edition on the left (sticky) and its
+   publications on the right, joined by a green line. */
+.press-timeline {
+  padding: var(--spacing-lg) 0 var(--spacing-xl);
+}
+
+.press-timeline .container {
+  max-width: 64rem;
+}
+
+.press-edition {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
+
+.press-edition-aside {
+  position: relative;
+}
+
+.press-edition-sticky {
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--spacing-md));
+}
+
+.press-edition-cover {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.press-edition-year {
+  font-size: var(--font-size-3xl);
+  color: var(--text-primary);
+}
+
+.press-edition-meta {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0.25rem 0 var(--spacing-xs);
+}
+
+.press-edition-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--brand-green-medium);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.press-edition-link img {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s;
+}
+
+.press-edition-link:hover {
+  color: var(--brand-green-dark);
+}
+
+.press-edition-link:hover img {
+  transform: translateX(4px);
+}
+
+.press-edition-items {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-left: var(--spacing-lg);
+  border-left: 2px solid var(--brand-green-light);
+}
+
+/* Card */
+.press-card {
+  position: relative;
+  background: var(--surface-subtle);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  box-shadow: 0 1px 20px rgba(238, 231, 221, 0.6);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+/* The dot on the timeline line. */
+.press-card::before {
+  content: "";
+  position: absolute;
+  top: 1.6rem;
+  left: calc(-1 * var(--spacing-lg) - 2px - 0.4375rem);
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--surface-background);
+  border: 3px solid var(--brand-green-medium);
+}
+
+.press-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-green-light);
+  box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
+}
+
+.press-card:has(a:focus-visible) {
+  outline: 2px solid var(--brand-green-dark);
+  outline-offset: 2px;
+}
+
+.press-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.press-card-type {
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--accent-forest);
+  color: var(--brand-green-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Mentions are lighter: a line in someone else's post. */
+.press-card-mention .press-card-type {
+  background: var(--surface-accent);
+  color: var(--accent-earth);
+}
+
+.press-card-source {
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.press-card-lang {
+  margin-left: auto;
+  padding: 0 0.4rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.press-card-title {
+  font-size: var(--font-size-xl);
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* The link covers the whole card, so the card is clickable. */
+.press-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.press-card-title a:focus-visible {
+  outline: none;
+}
+
+.press-card-summary {
+  color: var(--text-muted);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-sm);
+}
+
+.press-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+}
+
+.press-card-meta {
+  color: var(--text-muted);
+}
+
+.press-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  color: var(--brand-green-medium);
+  font-weight: 700;
+}
+
+.press-card-action img {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.press-card:hover .press-card-action {
+  color: var(--brand-green-dark);
+}
+
+/* An edition with nothing yet. */
+.press-empty {
+  position: relative;
+  border: 2px dashed var(--ui-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  color: var(--text-muted);
+}
+
+.press-empty::before {
+  content: "";
+  position: absolute;
+  top: 1.6rem;
+  left: calc(-1 * var(--spacing-lg) - 2px - 0.4375rem);
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--surface-background);
+  border: 3px solid var(--ui-border);
+}
+
+.press-empty a {
+  color: var(--brand-green-medium);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 64em) {
+  .press-hero-container,
+  .press-timeline .container {
+    padding: 0 var(--spacing-lg);
+  }
+
+  .press-title {
+    font-size: var(--font-size-6xl);
+  }
+
+  .press-edition {
+    grid-template-columns: 12rem 1fr;
+    gap: var(--spacing-lg);
+  }
+}
+
+/* Single column: the edition becomes a header with a small photo. */
+@media (max-width: 48em) {
+  .press-hero-container,
+  .press-timeline .container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .press-title {
+    font-size: var(--font-size-4xl);
+  }
+
+  .press-description {
+    font-size: var(--font-size-md);
+  }
+
+  .press-edition {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-lg);
+  }
+
+  .press-edition-sticky {
+    position: static;
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: var(--spacing-sm);
+    align-items: center;
+  }
+
+  .press-edition-cover {
+    grid-row: 1 / 4;
+    aspect-ratio: 1;
+    margin-bottom: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .press-edition-year {
+    font-size: var(--font-size-2xl);
+  }
+
+  .press-edition-meta {
+    margin: 0;
+  }
+
+  .press-edition-items {
+    padding-left: var(--spacing-md);
+  }
+
+  .press-card::before {
+    left: calc(-1 * var(--spacing-md) - 2px - 0.4375rem);
+  }
+
+  .press-empty::before {
+    left: calc(-1 * var(--spacing-md) - 2px - 0.4375rem);
+  }
+
+  .press-card-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .press-card-bottom {
+    flex-wrap: wrap;
+  }
+}
