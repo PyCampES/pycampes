@@ -77,9 +77,22 @@ function PressCard({ item }) {
 function Press() {
   const [filter, setFilter] = useState("all");
 
-  // Oldest edition is the 1st.
-  const editionNumber = (year) =>
-    editions.length - editions.findIndex((e) => e.year === year);
+  // One group per edition (the oldest is the 1st) and a last one for what
+  // was published before the first edition, when the idea was announced.
+  const groups = [
+    ...editions.map((edition, index) => ({
+      year: edition.year,
+      title: `PyCamp ${edition.year}`,
+      meta: `${editions.length - index}.ª edición · ${edition.location}`,
+      cover: edition.cover,
+      link: `/previous-editions/${edition.year}`,
+    })),
+    {
+      year: "2019",
+      title: "La idea",
+      meta: "2019 · Antes de la primera edición",
+    },
+  ];
 
   const counts = Object.fromEntries(
     Object.keys(TYPES).map((type) => [
@@ -114,7 +127,7 @@ function Press() {
             <p className="press-description">
               Crónicas, podcasts y vídeos que publicaron personas y medios
               ajenos a la organización. Un archivo de lo que se ha contado de
-              cada edición desde 2022.
+              cada edición.
             </p>
 
             <div
@@ -140,40 +153,38 @@ function Press() {
 
         <section className="press-timeline">
           <div className="container">
-            {editions.map((edition) => {
-              const items = visible.filter((i) => i.edition === edition.year);
-              // When filtering, hide the editions with nothing of that type.
+            {groups.map((group) => {
+              const items = visible.filter((i) => i.edition === group.year);
+              // When filtering, hide the groups with nothing of that type.
               if (filter !== "all" && items.length === 0) return null;
               return (
                 <section
-                  key={edition.year}
+                  key={group.year}
                   className="press-edition"
-                  aria-labelledby={`press-${edition.year}`}
+                  aria-labelledby={`press-${group.year}`}
                 >
                   <div className="press-edition-aside">
                     <div className="press-edition-sticky">
-                      <img
-                        src={edition.cover}
-                        alt=""
-                        className="press-edition-cover"
-                      />
+                      {group.cover && (
+                        <img
+                          src={group.cover}
+                          alt=""
+                          className="press-edition-cover"
+                        />
+                      )}
                       <h2
-                        id={`press-${edition.year}`}
+                        id={`press-${group.year}`}
                         className="press-edition-year"
                       >
-                        PyCamp {edition.year}
+                        {group.title}
                       </h2>
-                      <p className="press-edition-meta">
-                        {editionNumber(edition.year)}.ª edición ·{" "}
-                        {edition.location}
-                      </p>
-                      <Link
-                        to={`/previous-editions/${edition.year}`}
-                        className="press-edition-link"
-                      >
-                        Ver la edición
-                        <img src={iconArrowRightBrown} alt="" />
-                      </Link>
+                      <p className="press-edition-meta">{group.meta}</p>
+                      {group.link && (
+                        <Link to={group.link} className="press-edition-link">
+                          Ver la edición
+                          <img src={iconArrowRightBrown} alt="" />
+                        </Link>
+                      )}
                     </div>
                   </div>
 
@@ -186,7 +197,7 @@ function Press() {
                       <div className="press-empty">
                         <p>
                           Aún no hay nada publicado sobre esta edición.
-                          ¿Escribiste algo sobre el PyCamp {edition.year}?{" "}
+                          ¿Escribiste algo sobre el PyCamp {group.year}?{" "}
                           <a href="mailto:pycampes@gmail.com">
                             Mándanos el enlace
                           </a>

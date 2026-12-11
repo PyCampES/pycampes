@@ -115,12 +115,17 @@
   position: sticky;
   top: calc(var(--navbar-height) + var(--spacing-md));
 
+  /* In a single column it stops being sticky, and the photo goes beside
+     the text. */
   @media (max-width: 48em) {
     position: static;
-    display: grid;
-    grid-template-columns: 5rem 1fr;
-    column-gap: var(--spacing-sm);
-    align-items: center;
+
+    &:has(.press-edition-cover) {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      column-gap: var(--spacing-sm);
+      align-items: center;
+    }
   }
 }
 

@@ -1,7 +1,8 @@
 // Articles, podcasts and mentions about PyCamp España written by people and
 // media outside the organization, for the "En la prensa" page (/press).
 // Grouped by the edition they talk about (edition: the year of the
-// edition, as in src/data/editions.js), newest first inside each edition.
+// edition, as in src/data/editions.js, or "2019" for what was published
+// before the first one), newest first inside each edition.
 // - type: "article", "podcast", "newsletter", "video" or "mention" (a short mention
 //   inside a longer post or a list of events).
 // - date: publication date, "YYYY-MM-DD". Use "YYYY-MM" when only the month
@@ -126,5 +127,28 @@ export const press = [
     url: "https://pythonbytes.fm/episodes/show/272/the-tools-episode",
     summary:
       "Brian Okken anuncia el primer PyCamp Spain en los extras del episodio (minuto 36:36).",
+  },
+  {
+    edition: "2019",
+    type: "article",
+    title: "PyCon ES 2019 Alicante Highlights",
+    source: "Pybites",
+    author: "Bob Belderbos",
+    date: "2019-10-08",
+    lang: "en",
+    url: "https://pybit.es/articles/pycones-2019/",
+    summary:
+      "Entre lo mejor de la PyConES de Alicante destaca la iniciativa de juntar a un grupo de pythonistas en primavera de 2020: el futuro PyCamp España.",
+  },
+  {
+    edition: "2019",
+    type: "video",
+    title: "Lightning talk sobre el PyCamp en PyConES 2019",
+    source: "PyConES 2019",
+    date: "2019-10",
+    lang: "es",
+    url: "https://www.youtube.com/watch?v=4Bi8iJkRs4g",
+    summary:
+      "En la PyCon España de Alicante se presenta por primera vez la idea de hacer un PyCamp en España.",
   },
 ];
