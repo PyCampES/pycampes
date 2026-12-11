@@ -1,0 +1,314 @@
+/* Propuesta C · Bento oscuro: fondo verde noche, todo en baldosas
+   redondeadas y un acento lima. Etiquetas en monoespaciada, guiño a la
+   terminal. */
+[data-tema="c"] {
+  --paper: #0d1a0f;
+  --paper-2: #0d1a0f;
+  --card: #15281a;
+  --line: rgb(255 255 255 / 0.08);
+  --ink: #eef3e8;
+  --ink-2: #d5dece;
+  --muted: #a6b5a0;
+  --green: #c8f06a;
+  --green-500: #c8f06a;
+  --green-50: rgb(200 240 106 / 0.12);
+  --forest: #15281a;
+  --forest-2: #1d3523;
+  --mustard: #c8f06a;
+  --mustard-2: #b5e04f;
+  --campfire-50: #2a2216;
+  --radius: 1.5rem;
+  --radius-lg: 1.75rem;
+  --shadow: none;
+  --shadow-lg: none;
+  color-scheme: dark;
+}
+
+[data-tema="c"] .eyebrow,
+[data-tema="c"] .chip,
+[data-tema="c"] .hero-next-label,
+[data-tema="c"] .day-time,
+[data-tema="c"] .event-facts dt {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+[data-tema="c"] .eyebrow::before {
+  content: "> ";
+  opacity: 0.6;
+}
+
+[data-tema="c"] .navbar-bar {
+  background: rgb(21 40 26 / 0.85);
+  border: 1px solid var(--line);
+}
+
+[data-tema="c"] .btn-primary {
+  color: #0d1a0f;
+}
+
+[data-tema="c"] .chip {
+  background: rgb(255 255 255 / 0.04);
+}
+
+[data-tema="c"] .section-alt,
+[data-tema="c"] .section-dark {
+  background: var(--paper);
+}
+
+[data-tema="c"] .section {
+  padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+/* Home hero: three tiles. Text, photo and the next edition in lime. */
+[data-tema="c"] .hero {
+  min-height: 0;
+  padding-block: var(--space-5);
+  background: none;
+}
+
+[data-tema="c"] .hero-grid {
+  gap: var(--space-3);
+}
+
+[data-tema="c"] .hero-text {
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+[data-tema="c"] .hero-media {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-rows: 1fr auto;
+}
+
+[data-tema="c"] .hero-media .photo {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 18rem;
+  max-height: none;
+  border-radius: var(--radius-lg);
+}
+
+[data-tema="c"] .hero-next {
+  position: static;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--green);
+  color: #0d1a0f;
+}
+
+[data-tema="c"] .hero-next-label,
+[data-tema="c"] .hero-next-place,
+[data-tema="c"] .hero-next > .icon {
+  color: #0d1a0f;
+}
+
+[data-tema="c"] .hero-next strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+[data-tema="c"] .hero-next-icon {
+  background: #0d1a0f;
+  color: var(--green);
+}
+
+@media (min-width: 62em) {
+  [data-tema="c"] .hero-grid {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+[data-tema="c"] .not-this s {
+  text-decoration-color: var(--green);
+}
+
+/* Steps as a bento: the first and the fourth twice as wide */
+[data-tema="c"] .steps {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-3);
+}
+
+[data-tema="c"] .step {
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+[data-tema="c"] .step > :not(.photo) {
+  padding-inline: var(--space-3);
+}
+
+[data-tema="c"] .step .photo {
+  border-radius: calc(var(--radius-lg) - 0.75rem);
+}
+
+@media (min-width: 62em) {
+  [data-tema="c"] .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  [data-tema="c"] .step:nth-child(1),
+  [data-tema="c"] .step:nth-child(4) {
+    grid-column: span 2;
+  }
+
+  [data-tema="c"] .step:nth-child(1) .photo,
+  [data-tema="c"] .step:nth-child(4) .photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Each section is a tile too */
+[data-tema="c"] .strangers,
+[data-tema="c"] .section-dark > .container,
+[data-tema="c"] .newsletter-card {
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+[data-tema="c"] .section-dark > .container {
+  max-width: calc(78rem - 2 * var(--gutter));
+}
+
+[data-tema="c"] .strangers-photos img {
+  border-color: var(--forest-2);
+}
+
+[data-tema="c"] .checklist .icon,
+[data-tema="c"] .stats dd {
+  color: var(--green);
+}
+
+[data-tema="c"] .community img {
+  filter: grayscale(1) brightness(1.6);
+}
+
+[data-tema="c"] .cta-card {
+  background: var(--green);
+  color: #0d1a0f;
+}
+
+[data-tema="c"] .cta-text p {
+  color: #1f3a14;
+}
+
+[data-tema="c"] .cta .btn-primary {
+  background: #0d1a0f;
+  color: var(--green);
+}
+
+[data-tema="c"] .cta .btn-secondary {
+  color: #0d1a0f;
+}
+
+[data-tema="c"] .footer {
+  background: #08110a;
+}
+
+/* Event: hero and booking card as tiles */
+[data-tema="c"] .event-hero {
+  background: none;
+  padding-top: var(--space-5);
+}
+
+[data-tema="c"] .event-hero-grid {
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+[data-tema="c"] .event-hero-text {
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+[data-tema="c"] .booking-card {
+  background: var(--green);
+  color: #0d1a0f;
+  border: 0;
+}
+
+[data-tema="c"] .booking-card .eyebrow,
+[data-tema="c"] .booking-price,
+[data-tema="c"] .booking-price span,
+[data-tema="c"] .booking-note,
+[data-tema="c"] .booking-points .icon {
+  color: #0d1a0f;
+}
+
+[data-tema="c"] .booking-points {
+  border-color: rgb(13 26 15 / 0.2);
+}
+
+[data-tema="c"] .booking-card .btn-primary {
+  background: #0d1a0f;
+  color: var(--green);
+}
+
+[data-tema="c"] .includes {
+  gap: var(--space-3);
+}
+
+[data-tema="c"] .includes li {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+[data-tema="c"] .booking-step-number {
+  color: #0d1a0f;
+}
+
+[data-tema="c"] .day-part {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+[data-tema="c"] .day-time {
+  background: var(--green);
+}
+
+[data-tema="c"] .box-warm .icon-badge {
+  background: var(--card);
+}
+
+[data-tema="c"] .booking-bar {
+  background: var(--green);
+  color: #0d1a0f;
+}
+
+[data-tema="c"] .booking-bar span {
+  color: #1f3a14;
+}
+
+[data-tema="c"] .booking-bar .btn-primary {
+  background: #0d1a0f;
+  color: var(--green);
+}
+
+[data-tema="c"] .section-dark {
+  color: var(--ink);
+}
+
+[data-tema="c"] .btn-light {
+  background: var(--green);
+  color: #0d1a0f;
+}
+
+[data-tema="c"] .photo-mosaic-item figcaption,
+[data-tema="c"] .photo-mosaic-more,
+[data-tema="c"] .edition-tile {
+  color: #fff;
+}

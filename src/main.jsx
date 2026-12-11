@@ -2,6 +2,14 @@
 import "./styles/fonts.css";
 import "./styles/variables.css";
 import "./styles/global.css";
+// Propuestas de diseño: se eligen con ?tema=b, c o d en la URL.
+import "./proposals/tema-b-editorial.css";
+import "./proposals/tema-c-bento.css";
+import "./proposals/tema-d-campamento.css";
+if (typeof window !== "undefined") {
+  const tema = new URLSearchParams(window.location.search).get("tema");
+  if (tema) document.documentElement.dataset.tema = tema;
+}
 import { ViteReactSSG } from "vite-react-ssg";
 import { routes } from "./App.jsx";
 

@@ -1,0 +1,242 @@
+/* Propuesta D · Campamento: cálida y con juego. Curvas de nivel de fondo,
+   fotos como polaroids con cinta, etiquetas como pegatinas, botones con
+   sombra dura y la reserva como una entrada con troquel. */
+[data-tema="d"] {
+  --paper: #fbf3e4;
+  --paper-2: #f6e6c8;
+  --card: #fffaf0;
+  --line: #2b2118;
+  --ink: #2b2118;
+  --mustard: #ffc94a;
+  --mustard-2: #ffbb1f;
+  --campfire-50: #ffe3cc;
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-lg: 6px 6px 0 var(--ink);
+  --topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke='%232f6b2a' stroke-opacity='.10' stroke-width='1.5'%3E%3Cpath d='M-20 80c60-40 120 30 180 0s110-60 170-20 80 40 100 20'/%3E%3Cpath d='M-20 110c60-40 120 30 180 0s110-60 170-20 80 40 100 20'/%3E%3Cpath d='M-20 250c70 30 130-40 200-10s120 50 180 10 60-20 80-10'/%3E%3Cpath d='M-20 280c70 30 130-40 200-10s120 50 180 10 60-20 80-10'/%3E%3Cpath d='M-20 310c70 30 130-40 200-10s120 50 180 10 60-20 80-10'/%3E%3Ccircle cx='300' cy='180' r='30'/%3E%3Ccircle cx='300' cy='180' r='55'/%3E%3Ccircle cx='90' cy='380' r='24'/%3E%3C/svg%3E");
+}
+
+[data-tema="d"] body {
+  background: var(--topo), var(--paper);
+}
+
+[data-tema="d"] .navbar-bar {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+[data-tema="d"] .btn {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+[data-tema="d"] .btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+[data-tema="d"] .btn-secondary {
+  background: var(--card);
+  color: var(--ink);
+}
+
+[data-tema="d"] .card,
+[data-tema="d"] .community a,
+[data-tema="d"] .newsletter-card,
+[data-tema="d"] .booking-card {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+/* Chips as stickers, each one a little tilted */
+[data-tema="d"] .chip {
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+[data-tema="d"] .chip:nth-child(1) {
+  background: var(--green-300);
+  transform: rotate(-3deg);
+}
+
+[data-tema="d"] .chip:nth-child(2) {
+  background: var(--mustard);
+  transform: rotate(2deg);
+}
+
+[data-tema="d"] .chip:nth-child(3) {
+  background: #ffb38a;
+  transform: rotate(-1deg);
+}
+
+[data-tema="d"] .chip:nth-child(4) {
+  background: #cfe3ff;
+  transform: rotate(3deg);
+}
+
+/* Home hero: centered text over a polaroid */
+[data-tema="d"] .hero {
+  background: none;
+}
+
+[data-tema="d"] .hero-media .photo {
+  aspect-ratio: 4 / 3.4;
+  padding: 0.75rem 0.75rem 3.5rem;
+  border-radius: 0.25rem;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid var(--ink);
+  transform: rotate(2.5deg);
+}
+
+/* A piece of tape on top of the polaroid */
+[data-tema="d"] .hero-media::before {
+  content: "";
+  position: absolute;
+  top: -0.9rem;
+  left: 45%;
+  z-index: 1;
+  width: 7rem;
+  height: 1.75rem;
+  background: rgb(255 201 74 / 0.8);
+  transform: rotate(-4deg);
+}
+
+[data-tema="d"] .hero-next {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  transform: rotate(-2deg);
+}
+
+[data-tema="d"] .hero h1 .highlight {
+  background: linear-gradient(
+    transparent 62%,
+    var(--mustard) 62%,
+    var(--mustard) 92%,
+    transparent 92%
+  );
+  color: var(--ink);
+}
+
+[data-tema="d"] .not-this li:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+[data-tema="d"] .not-this li:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+/* Step photos as polaroids */
+[data-tema="d"] .step .photo {
+  padding: 0.5rem 0.5rem 2rem;
+  border-radius: 0.25rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+[data-tema="d"] .step:nth-child(odd) .photo {
+  transform: rotate(-1.5deg);
+}
+
+[data-tema="d"] .step:nth-child(even) .photo {
+  transform: rotate(1.5deg);
+}
+
+[data-tema="d"] .step .eyebrow {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  background: var(--green-300);
+  color: var(--ink);
+}
+
+/* Wavy top edge on coloured sections */
+[data-tema="d"] .section-alt,
+[data-tema="d"] .section-dark {
+  position: relative;
+  -webkit-mask:
+    radial-gradient(1.5rem at 50% 0, #0000 98%, #000) 50% 0 / 3rem 51% repeat-x,
+    linear-gradient(#000 0 0) 0 100% / 100% 50% no-repeat;
+  mask:
+    radial-gradient(1.5rem at 50% 0, #0000 98%, #000) 50% 0 / 3rem 51% repeat-x,
+    linear-gradient(#000 0 0) 0 100% / 100% 50% no-repeat;
+}
+
+[data-tema="d"] .section-alt {
+  background: var(--paper-2);
+}
+
+[data-tema="d"] .strangers-photos img {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+[data-tema="d"] .edition-tile {
+  border: 2px solid var(--ink);
+}
+
+[data-tema="d"] .cta-card {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Event: the booking card as a ticket with a perforated stub */
+[data-tema="d"] .event-hero {
+  background: none;
+}
+
+[data-tema="d"] .booking-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 0 70%, var(--paper) 0.9rem, transparent 0.95rem),
+    radial-gradient(
+      circle at 100% 70%,
+      var(--paper) 0.9rem,
+      transparent 0.95rem
+    ),
+    var(--mustard);
+  transform: rotate(1.5deg);
+}
+
+[data-tema="d"] .booking-card .btn-primary {
+  background: var(--ink);
+  color: var(--mustard);
+}
+
+[data-tema="d"] .booking-card .eyebrow,
+[data-tema="d"] .booking-price,
+[data-tema="d"] .booking-points .icon {
+  color: var(--ink);
+}
+
+[data-tema="d"] .booking-points {
+  border-style: dashed;
+  border-color: var(--ink);
+}
+
+[data-tema="d"] .icon-badge {
+  border: 2px solid var(--ink);
+  background: var(--green-300);
+  color: var(--ink);
+}
+
+[data-tema="d"] .booking-step-number {
+  border: 2px solid var(--ink);
+}
+
+[data-tema="d"] .day-part img {
+  border: 2px solid #fff;
+}
+
+[data-tema="d"] .box-warm {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+[data-tema="d"] .cta .btn-secondary {
+  color: var(--ink);
+}
