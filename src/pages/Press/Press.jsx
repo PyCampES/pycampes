@@ -11,6 +11,7 @@ const TYPES = {
   podcast: { label: "Podcast", plural: "Podcasts", action: "Escuchar" },
   newsletter: { label: "Newsletter", plural: "Newsletters", action: "Leer" },
   video: { label: "Vídeo", plural: "Vídeos", action: "Ver" },
+  post: { label: "Post", plural: "Posts", action: "Ver" },
   mention: { label: "Mención", plural: "Menciones", action: "Ver" },
 };
 
