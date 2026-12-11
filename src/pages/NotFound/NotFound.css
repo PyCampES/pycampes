@@ -2,11 +2,11 @@
   display: flex;
   min-height: 100vh;
   flex-direction: column;
-}
 
-.not-found main {
-  flex: 1;
-  display: flex;
+  & main {
+    flex: 1;
+    display: flex;
+  }
 }
 
 .not-found-hero {
@@ -27,11 +27,19 @@
   line-height: 1;
   color: var(--brand-green-light);
   margin-bottom: var(--spacing-sm);
+
+  @media (max-width: 37.5em) {
+    font-size: calc(var(--font-size-5xl) * 2.2);
+  }
 }
 
-/* Big on tablets too: smaller only on phones, see below */
+/* Big on tablets too: smaller only on phones */
 .not-found-title {
   font-size: var(--font-size-7xl);
+
+  @media (max-width: 37.5em) {
+    font-size: var(--font-size-5xl);
+  }
 }
 
 .not-found-description {
@@ -48,14 +56,4 @@
   flex-wrap: wrap;
   gap: var(--spacing-sm);
   justify-content: center;
-}
-
-@media (max-width: 37.5em) {
-  .not-found-code {
-    font-size: calc(var(--font-size-5xl) * 2.2);
-  }
-
-  .not-found-title {
-    font-size: var(--font-size-5xl);
-  }
 }

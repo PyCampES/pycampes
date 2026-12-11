@@ -23,22 +23,22 @@
   padding-top: 0;
 }
 
-.registration-box .newsletter-action {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
+.registration-box {
+  & .newsletter-action {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
 
-.registration-box .btn {
-  font-size: var(--font-size-xl);
-  padding: 1rem 2.75rem;
-}
+  /* Normal size on narrow screens, so the text fits in one line. */
+  & .btn {
+    font-size: var(--font-size-xl);
+    padding: 1rem 2.75rem;
 
-/* Normal size on narrow screens, so the text fits in one line. */
-@media (max-width: 48em) {
-  .registration-box .btn {
-    font-size: var(--font-size-lg);
-    padding: 0.75rem 2rem;
+    @media (max-width: 48em) {
+      font-size: var(--font-size-lg);
+      padding: 0.75rem 2rem;
+    }
   }
 }
 
@@ -47,11 +47,23 @@
   grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
   gap: var(--spacing-lg);
   margin-bottom: var(--spacing-lg);
+
+  @media (max-width: 64em) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .info-card {
   padding: var(--spacing-md);
   text-align: left;
+
+  & h3 {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+    font-family: "Nunito", sans-serif;
+  }
 }
 
 .info-icon {
@@ -63,19 +75,11 @@
   align-items: center;
   justify-content: center;
   margin-bottom: var(--spacing-sm);
-}
 
-.info-icon img {
-  width: 2rem;
-  height: 2rem;
-}
-
-.info-card h3 {
-  font-size: var(--font-size-xl);
-  font-weight: 700;
-  color: var(--text-secondary);
-  margin-bottom: var(--spacing-xs);
-  font-family: "Nunito", sans-serif;
+  & img {
+    width: 2rem;
+    height: 2rem;
+  }
 }
 
 .info-highlight {
@@ -88,7 +92,6 @@
 
 .info-description {
   color: var(--text-muted);
-  font-size: var(--font-size-base);
   line-height: 1.8;
 }
 
@@ -105,13 +108,7 @@
 }
 
 .ticket-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
-  gap: var(--spacing-md);
   margin-bottom: var(--spacing-xl);
-  max-width: 62.5rem;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .price-card {
@@ -174,71 +171,74 @@
   gap: var(--spacing-lg);
   max-width: 60rem;
   margin: 0 auto;
+
+  @media (max-width: 64em) {
+    grid-template-columns: 1fr;
+  }
+
+  & .price-card {
+    max-width: none;
+  }
 }
 
-.booking .price-card {
-  max-width: none;
-}
-
+/* Numbered steps, with the number in a yellow circle */
 .booking-steps {
   background: var(--surface-subtle);
   border: 1px solid var(--ui-border);
   border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
-}
 
-.booking-steps h3 {
-  font-size: var(--font-size-xl);
-  color: var(--text-primary);
-  margin-bottom: var(--spacing-sm);
-}
+  & h3 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-sm);
+  }
 
-.booking-steps ol {
-  counter-reset: booking-step;
-  list-style: none;
-  display: grid;
-  gap: 0.8rem;
-}
+  & ol {
+    counter-reset: booking-step;
+    list-style: none;
+    display: grid;
+    gap: 0.8rem;
+  }
 
-.booking-steps li {
-  counter-increment: booking-step;
-  position: relative;
-  padding-left: 2.4rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
+  & li {
+    counter-increment: booking-step;
+    position: relative;
+    padding-left: 2.4rem;
+    color: var(--text-muted);
+  }
 
-.booking-steps li::before {
-  content: counter(booking-step);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 50%;
-  background: var(--accent-mustard);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  & li::before {
+    content: counter(booking-step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: var(--accent-mustard);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-.booking-steps strong {
-  color: var(--text-secondary);
+  & strong {
+    color: var(--text-secondary);
+  }
 }
 
 .booking-help {
   margin-top: var(--spacing-md);
   color: var(--text-muted);
   font-size: var(--font-size-sm);
-}
 
-.booking-help a {
-  color: var(--brand-green-medium);
-  font-weight: 700;
-  text-decoration: underline;
+  & a {
+    color: var(--brand-green-medium);
+    font-weight: 700;
+    text-decoration: underline;
+  }
 }
 
 /* "Un día en el PyCamp": one card with a photo for each part of the day */
@@ -247,18 +247,40 @@
   grid-template-columns: repeat(5, 1fr);
   gap: var(--spacing-sm);
   margin: var(--spacing-lg) 0 var(--spacing-xl);
+
+  @media (max-width: 64em) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 48em) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .day-part {
   overflow: hidden;
   padding-bottom: var(--spacing-sm);
-}
 
-.day-part img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+  & img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  & h3 {
+    font-family: "Nunito", sans-serif;
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin: 0 0.9rem 0.25rem;
+  }
+
+  & p {
+    margin: 0 0.9rem;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    line-height: 1.55;
+  }
 }
 
 .day-part-time {
@@ -267,21 +289,6 @@
   color: var(--brand-green-medium);
   font-size: var(--font-size-sm);
   font-weight: 800;
-}
-
-.day-part h3 {
-  font-family: "Nunito", sans-serif;
-  font-size: var(--font-size-md);
-  font-weight: 700;
-  color: var(--text-secondary);
-  margin: 0 0.9rem 0.25rem;
-}
-
-.day-part p {
-  margin: 0 0.9rem;
-  color: var(--text-muted);
-  font-size: var(--font-size-sm);
-  line-height: 1.55;
 }
 
 .inline-link {
@@ -313,11 +320,11 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto var(--spacing-md);
-}
 
-.idea-icon img {
-  width: 2.75rem;
-  height: 2.75rem;
+  & img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 .section-description {
@@ -331,24 +338,6 @@
 .section-note {
   color: var(--text-muted);
   font-size: var(--font-size-sm);
-  line-height: 1.6;
   margin-top: var(--spacing-md);
   margin-bottom: var(--spacing-xs);
-}
-
-@media (max-width: 64em) {
-  .event-info-cards,
-  .booking {
-    grid-template-columns: 1fr;
-  }
-
-  .day-schedule {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 48em) {
-  .day-schedule {
-    grid-template-columns: 1fr;
-  }
 }

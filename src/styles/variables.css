@@ -36,6 +36,32 @@
   --font-size-6xl: calc(var(--font-size-base) * 3); /* 48px */
   --font-size-7xl: calc(var(--font-size-base) * 3.75); /* 60px */
 
+  /* Sizes that shrink on small screens: the mobile size up to 768px wide,
+     the desktop size from 1024px, and in between they grow little by little.
+     --grow is 0 at 768px and 1rem at 1024px, so "a + b * var(--grow)" goes
+     from a to a + b. */
+  --grow: calc((100vw - 48rem) / 16);
+  --font-size-title: clamp(
+    2.25rem,
+    2.25rem + 1.5 * var(--grow),
+    3.75rem
+  ); /* 36 → 60px */
+  --font-size-h2: clamp(
+    1.75rem,
+    1.75rem + 0.5 * var(--grow),
+    2.25rem
+  ); /* 28 → 36px */
+  --font-size-lead: clamp(
+    1.125rem,
+    1.125rem + 0.125 * var(--grow),
+    1.25rem
+  ); /* 18 → 20px */
+  --font-size-text: clamp(
+    1rem,
+    1rem + 0.125 * var(--grow),
+    1.125rem
+  ); /* 16 → 18px */
+
   --spacing-xs: 0.5rem; /* 8px */
   --spacing-sm: 1rem; /* 16px */
   --spacing-md: 1.5rem; /* 24px */

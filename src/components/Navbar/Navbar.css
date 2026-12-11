@@ -1,3 +1,6 @@
+/* Below 68em the five links don't fit next to the logo with some margin, so
+   they move to a side menu that opens with the hamburger button. */
+
 .navbar {
   background: var(--brand-green-medium);
   position: sticky;
@@ -22,6 +25,35 @@
   display: flex;
   gap: 4.5rem;
   list-style: none;
+
+  /* Medium screens: the full gap doesn't fit five links next to the logo */
+  @media (max-width: 75em) {
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 68em) {
+    position: fixed;
+    z-index: 100;
+    top: var(--navbar-height);
+    right: -100%;
+    width: 70%;
+    max-width: 19rem;
+    height: calc(100vh - var(--navbar-height));
+    background: var(--brand-green-dark);
+    flex-direction: column;
+    gap: 0;
+    padding: var(--spacing-lg) 0;
+    transition: right 0.3s ease;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+
+    &.active {
+      right: 0;
+    }
+
+    & li {
+      width: 100%;
+    }
+  }
 }
 
 .navbar-link {
@@ -32,160 +64,113 @@
   border-radius: var(--radius-sm);
   transition: background 0.2s;
   white-space: nowrap;
-}
 
-/* Medium screens: the full gap doesn't fit five links next to the logo */
-@media (max-width: 75em) {
-  .navbar-links {
-    gap: 1.5rem;
-  }
-}
-
-.navbar-link.active {
-  background: var(--accent-forest);
-  color: var(--brand-green-medium);
-}
-
-.navbar-link:hover {
-  background: rgba(232, 243, 226, 0.2);
-}
-
-/* Burger menu - hidden by default in desktiop */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-xs);
-  z-index: 101;
-}
-
-.hamburger span {
-  width: 25px;
-  height: 3px;
-  background: var(--text-inverse);
-  border-radius: 3px;
-  transition: all 0.3s ease;
-}
-
-/* Burger icon animation when active */
-.hamburger.active span:nth-child(1) {
-  transform: rotate(45deg) translate(7px, 7px);
-}
-
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(7px, -7px);
-}
-
-/* Overlay */
-.navbar-overlay {
-  display: none;
-}
-
-/* Responsive: below this width the five links don't fit next to the logo
-   with some margin, so switch to the hamburger menu */
-@media (max-width: 68em) {
-  .hamburger {
-    display: flex;
+  &.active {
+    background: var(--accent-forest);
+    color: var(--brand-green-medium);
   }
 
-  .navbar-links {
-    position: fixed;
-    z-index: 100;
-    top: 3.75rem;
-    right: -100%;
-    width: 70%;
-    max-width: 19rem;
-    height: calc(100vh - 3.75rem);
-    background: var(--brand-green-dark);
-    flex-direction: column;
-    gap: 0;
-    padding: var(--spacing-lg) 0;
-    transition: right 0.3s ease;
-    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  &:hover {
+    background: rgba(232, 243, 226, 0.2);
   }
 
-  .navbar-links.active {
-    right: 0;
-  }
-
-  .navbar-links li {
-    width: 100%;
-  }
-
-  .navbar-link {
+  @media (max-width: 68em) {
     display: block;
     width: 100%;
     padding: var(--spacing-sm) var(--spacing-lg);
     border-radius: 0;
     text-align: left;
-  }
 
-  .navbar-link.active {
-    background: rgba(232, 243, 226, 0.1);
-    color: var(--text-inverse);
-    border-left: 4px solid var(--accent-forest);
-  }
-
-  .navbar-link:hover {
-    background: rgba(232, 243, 226, 0.1);
-  }
-
-  /* Overlay when menu open */
-  .navbar-overlay {
-    display: block;
-    position: fixed;
-    top: 3.75rem;
-    left: 0;
-    width: 100%;
-    height: calc(100vh - 3.75rem);
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 99;
-    animation: fadeIn 0.3s ease;
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
+    &.active {
+      background: rgba(232, 243, 226, 0.1);
+      color: var(--text-inverse);
+      border-left: 4px solid var(--accent-forest);
     }
-    to {
-      opacity: 1;
+
+    &:hover {
+      background: rgba(232, 243, 226, 0.1);
     }
   }
 }
 
-/* "Reservar plaza": a button, so it stands out from the other links */
+/* "Reservar plaza": a yellow button, so it stands out from the other links.
+   In the side menu it keeps the button around its text, lined up with the
+   text of the other links. */
 .navbar-link.navbar-cta {
   background: var(--accent-mustard);
   color: var(--text-primary);
   font-weight: 800;
   padding: 0.4rem 1rem;
-}
 
-.navbar-link.navbar-cta:hover {
-  background: #f3cd77;
-}
+  &:hover {
+    background: #f3cd77;
+  }
 
-/* In the mobile menu: one more link, with the same yellow pill as on
-   desktop around its text, and the text lined up with the other links */
-@media (max-width: 68em) {
-  .navbar-link.navbar-cta {
+  @media (max-width: 68em) {
     display: inline-block;
     width: auto;
     margin: 0.6rem 0 0.6rem calc(var(--spacing-lg) - 1rem);
-    padding: 0.4rem 1rem;
     border-radius: var(--radius-sm);
+
+    &.active {
+      border-left: 0;
+    }
+  }
+}
+
+/* Hamburger button, only on small screens */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: var(--spacing-xs);
+  z-index: 101;
+
+  @media (max-width: 68em) {
+    display: flex;
   }
 
-  .navbar-link.navbar-cta.active {
-    border-left: 0;
-    background: var(--accent-mustard);
-    color: var(--text-primary);
+  & span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-inverse);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+  }
+
+  /* The three lines turn into an X when the menu is open */
+  &.active span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+  }
+
+  &.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+}
+
+/* Dark layer behind the open side menu */
+.navbar-overlay {
+  display: none;
+
+  @media (max-width: 68em) {
+    display: block;
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--navbar-height));
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    animation: fadeIn 0.3s ease;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
   }
 }
