@@ -23,6 +23,18 @@ export const press = [
       "Crónica de la edición en Encinar de Escardiel: charlas, debates, convivencia en la naturaleza y una organización que cuidó la logística y el código de conducta.",
   },
   {
+    edition: "2025",
+    type: "article",
+    title: "PyCamp España 2025: The Ultimate Python Retreat in Spain",
+    source: "Computer Languages (clcoding)",
+    author: "Python Developer",
+    date: "2025-02-14",
+    lang: "en",
+    url: "https://www.clcoding.com/2025/02/pycamp-espana-2025the-ultimate-python.html",
+    summary:
+      "Presenta la edición de Sevilla como un retiro para programar en Python en plena naturaleza y anima a inscribirse.",
+  },
+  {
     edition: "2024",
     type: "article",
     title: "Pycamp.ES 2024",
