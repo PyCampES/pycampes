@@ -171,3 +171,21 @@
 .navbar-link.navbar-cta:hover {
   background: #f3cd77;
 }
+
+/* In the mobile menu: one more link, with the same yellow pill as on
+   desktop around its text, and the text lined up with the other links */
+@media (max-width: 68em) {
+  .navbar-link.navbar-cta {
+    display: inline-block;
+    width: auto;
+    margin: 0.6rem 0 0.6rem calc(var(--spacing-lg) - 1rem);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .navbar-link.navbar-cta.active {
+    border-left: 0;
+    background: var(--accent-mustard);
+    color: var(--text-primary);
+  }
+}
