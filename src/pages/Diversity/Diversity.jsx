@@ -85,7 +85,6 @@ function Diversity() {
       <Navbar />
 
       <main>
-        {/* Hero / Intro Section */}
         <section className="page-fade diversity-hero">
           <div className="container diversity-hero-container">
             <h1 className="page-title">
@@ -118,7 +117,6 @@ function Diversity() {
           </div>
         </section>
 
-        {/* Short Version Section */}
         <section className="short-version">
           <div className="container short-version-container">
             <h2 className="section-title">La versión corta</h2>
@@ -141,7 +139,6 @@ function Diversity() {
           </div>
         </section>
 
-        {/* Long Version / FAQ Section */}
         <section className="long-version">
           <div className="container long-version-container">
             <h2 className="section-title">La versión larga</h2>
@@ -182,7 +179,6 @@ function Diversity() {
           </div>
         </section>
 
-        {/* Report Section */}
         <section className="report-section">
           <div className="card report-container">
             <div className="report-icon">

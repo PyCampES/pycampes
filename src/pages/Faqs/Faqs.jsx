@@ -520,7 +520,6 @@ function Faqs() {
       <Navbar />
 
       <main className="page-fade">
-        {/* Hero Section */}
         <section className="faqs-hero">
           <div className="container faqs-hero-container">
             <h1 className="page-title">
@@ -539,7 +538,6 @@ function Faqs() {
           </div>
         </section>
 
-        {/* FAQ Accordion Section */}
         <section className="faqs-list-section">
           <div className="container faqs-list-container">
             {topics.map((topic) => (

@@ -75,7 +75,6 @@ function Event() {
       <Navbar />
 
       <main>
-        {/* Coming Soon Intro */}
         <section className="page-fade event-intro">
           <div className="container event-intro-container">
             <h1 className="page-title event-main-title">
@@ -116,7 +115,6 @@ function Event() {
           </div>
         </section>
 
-        {/* Roadmap Section */}
         <section className="roadmap-section">
           <div className="container roadmap-container">
             <h2 className="section-title">¿Cómo funciona?</h2>

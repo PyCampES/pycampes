@@ -250,7 +250,6 @@ function Event() {
       <Navbar />
 
       <main>
-        {/* Intro Section */}
         <section className="page-fade event-intro">
           <div className="container event-intro-container">
             <h1 className="page-title event-main-title">
@@ -340,7 +339,6 @@ function Event() {
           />
         )}
 
-        {/* Venue Section */}
         <section className="venue-section">
           <div className="container venue-container">
             <h2 className="section-title">Conoce Can Masriera</h2>
@@ -353,7 +351,6 @@ function Event() {
           </div>
         </section>
 
-        {/* Ticket Section */}
         <section className="ticket-section">
           <div className="container ticket-container">
             <h2 className="section-title">¿Qué incluye la entrada?</h2>
@@ -427,7 +424,6 @@ function Event() {
           </div>
         </section>
 
-        {/* Roadmap Section */}
         <section className="roadmap-section">
           <div className="container roadmap-container">
             <h2 className="section-title">Un día en el PyCamp</h2>
@@ -456,7 +452,6 @@ function Event() {
           </div>
         </section>
 
-        {/* Project Idea Section */}
         <section id="project-idea" className="project-idea-section">
           <div className="card project-idea-container">
             <div className="idea-icon">

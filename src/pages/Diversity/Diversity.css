@@ -375,7 +375,6 @@
   height: 0.75rem;
 }
 
-/* Responsive Design */
 @media (max-width: 64em) {
   .values-grid {
     grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));

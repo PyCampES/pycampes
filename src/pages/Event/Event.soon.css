@@ -90,7 +90,6 @@
   line-height: 1.8;
 }
 
-/* Responsive */
 @media (max-width: 48em) {
   .timeline-item {
     grid-template-columns: auto 1fr;

@@ -38,7 +38,6 @@ function PreviousEditions() {
       <Navbar />
 
       <main className="page-fade">
-        {/* Hero Section */}
         <section className="editions-hero">
           <div className="container editions-hero-container">
             <h1 className="page-title">
@@ -50,7 +49,6 @@ function PreviousEditions() {
           </div>
         </section>
 
-        {/* Photo Gallery Section */}
         <section className="photo-gallery">
           <h2 className="editions-subtitle">Momentos de PyCamps anteriores</h2>
           <div className="container photo-gallery-container">
@@ -93,7 +91,6 @@ function PreviousEditions() {
           </div>
         </section>
 
-        {/* Projects Section */}
         <section className="projects">
           <div className="container projects-container">
             <h2 className="projects-title">Proyectos de la comunidad</h2>

@@ -285,7 +285,6 @@
   transform: translateY(-2px) scale(1.05);
 }
 
-/* Responsive Design */
 @media (max-width: 64em) {
   .editions-subtitle {
     font-size: var(--font-size-2xl);

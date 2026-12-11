@@ -336,7 +336,6 @@
   margin-bottom: var(--spacing-xs);
 }
 
-/* Responsive */
 @media (max-width: 64em) {
   .event-info-cards,
   .booking {

@@ -184,7 +184,6 @@
   padding: var(--spacing-xl) 0;
 }
 
-/* Closing block: points to the edition being organized now. */
 @media (max-width: 64em) {
   .past-edition-intro-grid {
     grid-template-columns: 1fr;

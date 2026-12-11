@@ -124,7 +124,6 @@ function Home() {
       <Navbar />
 
       <main>
-        {/* Hero Section */}
         <section className="page-fade hero">
           <div className="container hero-container">
             <div className="hero-content">
@@ -176,7 +175,6 @@ function Home() {
           </div>
         </section>
 
-        {/* About Section */}
         <section className="about">
           <div className="container about-container">
             <h2 className="about-title">
@@ -201,7 +199,6 @@ function Home() {
           </div>
         </section>
 
-        {/* Strangers Section */}
         <section className="strangers">
           <div className="container strangers-container">
             <div className="strangers-photos">
@@ -244,7 +241,6 @@ function Home() {
 
         <NewsletterForm />
 
-        {/* Sponsors Section */}
         <section className="sponsors">
           <div className="container">
             <h2 className="about-title">
