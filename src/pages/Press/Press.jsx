@@ -30,9 +30,11 @@ const MONTHS = [
   "diciembre",
 ];
 
-// "2026-06-09" -> "9 de junio de 2026"; "2022-03" -> "marzo de 2022".
+// "2026-06-09" -> "9 de junio de 2026"; "2022-03" -> "marzo de 2022";
+// "2024" -> "2024".
 function formatDate(date) {
   const [year, month, day] = date.split("-").map(Number);
+  if (!month) return `${year}`;
   const monthYear = `${MONTHS[month - 1]} de ${year}`;
   return day ? `${day} de ${monthYear}` : monthYear;
 }

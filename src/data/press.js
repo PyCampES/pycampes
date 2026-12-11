@@ -5,7 +5,7 @@
 // - type: "article", "podcast", "newsletter" or "mention" (a short mention
 //   inside a longer post or a list of events).
 // - date: publication date, "YYYY-MM-DD". Use "YYYY-MM" when only the month
-//   is known.
+//   is known, or "YYYY" when only the year is.
 // - author: optional, when the post names one.
 // - lang: "es" or "en".
 // - summary: one sentence, in our own words, about what it says of PyCamp.
@@ -57,6 +57,17 @@ export const press = [
     url: "https://www.clcoding.com/2025/02/pycamp-espana-2025the-ultimate-python.html",
     summary:
       "Presenta la edición de Sevilla como un retiro para programar en Python en plena naturaleza y anima a inscribirse.",
+  },
+  {
+    edition: "2024",
+    type: "article",
+    title: "Pycamp.ES 2024",
+    source: "Medium",
+    author: "Jamescolin",
+    date: "2024",
+    lang: "en",
+    url: "https://medium.com/@jamescolin426/pycamp-es-2024-1bb7aaaf117c",
+    summary: "Artículo sobre la edición de 2024 del PyCamp España.",
   },
   {
     edition: "2022",
