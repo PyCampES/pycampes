@@ -35,9 +35,9 @@
   inset: 0;
   background: linear-gradient(
     270deg,
-    rgba(20, 30, 15, 0.88) 0%,
-    rgba(20, 30, 15, 0.6) 45%,
-    rgba(20, 30, 15, 0.1) 75%
+    rgba(20, 30, 15, 0.92) 0%,
+    rgba(20, 30, 15, 0.75) 45%,
+    rgba(20, 30, 15, 0.15) 80%
   );
 }
 
@@ -52,16 +52,16 @@
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 40rem;
+  max-width: 46rem;
 }
 
 .hero-eyebrow {
   display: inline-block;
   background: rgba(255, 255, 255, 0.15);
   color: var(--text-inverse);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   font-weight: 700;
-  padding: 0.35rem 0.9rem;
+  padding: 0.4rem 1rem;
   border-radius: 999px;
   margin-bottom: var(--spacing-md);
 }
@@ -78,9 +78,10 @@
 }
 
 .hero-description {
-  color: rgba(255, 255, 255, 0.88);
-  font-size: var(--font-size-lg);
-  line-height: 1.8;
+  color: var(--text-inverse);
+  font-size: var(--font-size-xl);
+  line-height: 1.6;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   margin-bottom: var(--spacing-lg);
 }
 
@@ -96,8 +97,9 @@
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 999px;
-  padding: 0.4rem 0.9rem;
-  font-size: var(--font-size-sm);
+  padding: 0.45rem 1rem;
+  font-size: var(--font-size-base);
+  font-weight: 600;
   color: var(--text-inverse);
   white-space: nowrap;
 }
@@ -106,6 +108,10 @@
   display: flex;
   gap: var(--spacing-sm);
   flex-wrap: wrap;
+}
+
+.hero-buttons .btn {
+  font-size: var(--font-size-md);
 }
 
 /* The secondary button, white on the dark photo */
@@ -376,7 +382,7 @@
   }
 
   .hero-description {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-lg);
   }
 
   .about-title {
