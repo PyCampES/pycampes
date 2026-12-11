@@ -143,7 +143,7 @@ export const press = [
   {
     edition: "2019",
     type: "video",
-    title: "Lightning talk sobre el PyCamp en PyConES 2019",
+    title: "Lightning Talk",
     source: "PyConES 2019",
     date: "2019-10",
     lang: "es",
