@@ -28,7 +28,7 @@ export const press = [
     title: "PyCamp 2026, it’s a wrap",
     source: "Blog de Fabrizio Damicelli",
     author: "Fabrizio Damicelli",
-    date: "2026",
+    date: "2026-05-04",
     lang: "en",
     url: "https://fabridamicelli.com/posts/pycamp-2026.html",
     summary: "Crónica en primera persona de la edición de 2026.",
