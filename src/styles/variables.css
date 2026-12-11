@@ -42,6 +42,9 @@
   --spacing-lg: 2.5rem; /* 40px */
   --spacing-xl: 4rem; /* 64px */
 
+  /* Height of the sticky navbar (see Navbar.css) */
+  --navbar-height: 3.75rem; /* 60px */
+
   --radius-sm: 0.5rem; /* 8px */
   --radius-md: 1rem; /* 16px */
   --radius-lg: 1.5rem; /* 24px */
