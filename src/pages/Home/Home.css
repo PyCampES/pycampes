@@ -18,7 +18,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--spacing-xl);
-  align-items: center;
+  /* The photo spans the text column, from the "PyCamp España" label to the
+     bottom of the buttons */
+  align-items: stretch;
 }
 
 .hero-eyebrow {
@@ -80,7 +82,8 @@
   border: 2px solid var(--surface-background);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* About Section */
