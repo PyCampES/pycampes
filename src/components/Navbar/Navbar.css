@@ -172,15 +172,15 @@
   background: #f3cd77;
 }
 
-/* In the mobile menu: a real button, lined up with the links above it */
+/* In the mobile menu: one more link, with the same yellow pill as on
+   desktop around its text, and the text lined up with the other links */
 @media (max-width: 68em) {
   .navbar-link.navbar-cta {
+    display: inline-block;
     width: auto;
-    margin: var(--spacing-md) var(--spacing-lg) 0;
-    padding: 0.85rem var(--spacing-md);
-    border-radius: var(--radius-md);
-    text-align: center;
-    font-size: var(--font-size-base);
+    margin: 0.6rem 0 0.6rem calc(var(--spacing-lg) - 1rem);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-sm);
   }
 
   .navbar-link.navbar-cta.active {
