@@ -115,7 +115,7 @@ function Press() {
               Se habla del <span className="press-title-highlight">PyCamp</span>
             </h1>
             <p className="press-description">
-              Crónicas, podcasts y menciones que publicaron personas y medios
+              Crónicas, artículos y podcasts que publicaron personas y medios
               ajenos a la organización. Un archivo de lo que se ha contado de
               cada edición desde 2022.
             </p>

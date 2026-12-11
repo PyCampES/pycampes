@@ -23,42 +23,6 @@ export const press = [
       "Crónica de la edición en Encinar de Escardiel: charlas, debates, convivencia en la naturaleza y una organización que cuidó la logística y el código de conducta.",
   },
   {
-    edition: "2025",
-    type: "mention",
-    title: "#PyCamp España :: May 1 - 4th :: Sevilla, Spain",
-    source: "Linux.org (foro)",
-    author: "dhubs",
-    date: "2025-04-29",
-    lang: "en",
-    url: "https://www.linux.org/threads/pycamp-espa%C3%B1a-may-1-4th-sevilla-spain.56578/",
-    summary:
-      "Recomienda el PyCamp a la comunidad del foro: cuatro días con pensión completa para dedicarle todas las horas que quieras a ese proyecto pendiente.",
-  },
-  {
-    edition: "2025",
-    type: "mention",
-    title: "Tickets, Sessions, & Call for 2026 Host Venues!",
-    source: "Blog de EuroPython",
-    author: "Mia Bajić",
-    date: "2025-04-17",
-    lang: "en",
-    url: "https://blog.europython.eu/tickets-sessions-call-for-2026-host-venues/",
-    summary:
-      "Incluye el PyCamp de Sevilla entre los próximos eventos de la comunidad Python europea.",
-  },
-  {
-    edition: "2025",
-    type: "article",
-    title: "PyCamp España 2025: The Ultimate Python Retreat in Spain",
-    source: "Computer Languages (clcoding)",
-    author: "Python Developer",
-    date: "2025-02-14",
-    lang: "en",
-    url: "https://www.clcoding.com/2025/02/pycamp-espana-2025the-ultimate-python.html",
-    summary:
-      "Presenta la edición de Sevilla como un retiro para programar en Python en plena naturaleza y anima a inscribirse.",
-  },
-  {
     edition: "2024",
     type: "article",
     title: "Pycamp.ES 2024",
@@ -114,17 +78,5 @@ export const press = [
     url: "https://www.entredevyops.es/podcasts/podcast-69.html",
     summary:
       "Episodio entero con parte del equipo organizador, semanas antes de la primera edición.",
-  },
-  {
-    edition: "2022",
-    type: "podcast",
-    title: "Episode #272: The tools episode",
-    source: "Python Bytes",
-    author: "Michael Kennedy y Brian Okken",
-    date: "2022-02-24",
-    lang: "en",
-    url: "https://pythonbytes.fm/episodes/show/272/the-tools-episode",
-    summary:
-      "Brian Okken anuncia el primer PyCamp Spain en los extras del episodio (minuto 36:36).",
   },
 ];
