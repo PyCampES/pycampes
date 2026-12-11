@@ -195,14 +195,17 @@
     border-color 0.2s;
 }
 
-/* The dot on the timeline line. */
+/* The dot on the timeline line. border-box: the global reset in
+   global.css doesn't reach pseudo-elements, and the dot has to be exactly
+   1.25rem wide, border included, to sit centered on the line. */
 .press-card::before {
   content: "";
+  box-sizing: border-box;
   position: absolute;
-  top: 1.6rem;
-  left: calc(-1 * var(--spacing-lg) - 2px - 0.4375rem);
-  width: 0.875rem;
-  height: 0.875rem;
+  top: 1.45rem;
+  left: calc(-1 * var(--spacing-lg) - 2px - 0.625rem);
+  width: 1.25rem;
+  height: 1.25rem;
   border-radius: 50%;
   background: var(--surface-background);
   border: 3px solid var(--brand-green-medium);
@@ -328,11 +331,12 @@
 
 .press-empty::before {
   content: "";
+  box-sizing: border-box;
   position: absolute;
-  top: 1.6rem;
-  left: calc(-1 * var(--spacing-lg) - 2px - 0.4375rem);
-  width: 0.875rem;
-  height: 0.875rem;
+  top: 1.45rem;
+  left: calc(-1 * var(--spacing-lg) - 2px - 0.625rem);
+  width: 1.25rem;
+  height: 1.25rem;
   border-radius: 50%;
   background: var(--surface-background);
   border: 3px solid var(--ui-border);
@@ -412,11 +416,11 @@
   }
 
   .press-card::before {
-    left: calc(-1 * var(--spacing-md) - 2px - 0.4375rem);
+    left: calc(-1 * var(--spacing-md) - 2px - 0.625rem);
   }
 
   .press-empty::before {
-    left: calc(-1 * var(--spacing-md) - 2px - 0.4375rem);
+    left: calc(-1 * var(--spacing-md) - 2px - 0.625rem);
   }
 
   .press-card-title {
