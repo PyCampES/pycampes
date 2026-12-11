@@ -384,7 +384,7 @@
 .day-part-time {
   display: inline-block;
   margin: 0.75rem 0.9rem 0.25rem;
-  color: var(--accent-campfire);
+  color: var(--brand-green-medium);
   font-size: var(--font-size-sm);
   font-weight: 800;
 }
