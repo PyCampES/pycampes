@@ -322,11 +322,6 @@
 
 /* Responsive Design */
 @media (max-width: 64em) {
-  .editions-hero-container,
-  .photo-gallery-container,
-  .projects-container {
-    padding: 0 var(--spacing-lg);
-  }
 
   .editions-title {
     font-size: var(--font-size-6xl);
@@ -342,11 +337,6 @@
 }
 
 @media (max-width: 48em) {
-  .editions-hero-container,
-  .photo-gallery-container,
-  .projects-container {
-    padding: 0 var(--spacing-sm);
-  }
 
   .editions-title {
     font-size: var(--font-size-4xl);

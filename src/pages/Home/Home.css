@@ -351,10 +351,6 @@
     height: 22rem;
   }
 
-  .hero-container,
-  .about-container {
-    padding: var(--spacing-md) var(--spacing-md);
-  }
 }
 
 @media (max-width: 48em) {
@@ -373,11 +369,6 @@
   .sponsors-list li + li {
     border-left: 0;
     border-top: 1px solid var(--ui-border);
-  }
-
-  .hero-container,
-  .about-container {
-    padding: var(--spacing-sm) var(--spacing-sm);
   }
 
   .hero {

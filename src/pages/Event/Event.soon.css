@@ -232,20 +232,7 @@
 }
 
 /* Responsive */
-@media (max-width: 64em) {
-  .event-intro-container,
-  .ticket-container,
-  .roadmap-container {
-    padding: 0 var(--spacing-lg);
-  }
-}
-
 @media (max-width: 48em) {
-  .event-intro-container,
-  .ticket-container,
-  .roadmap-container {
-    padding: 0 var(--spacing-sm);
-  }
 
   .event-main-title {
     font-size: var(--font-size-4xl);

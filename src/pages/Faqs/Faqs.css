@@ -197,11 +197,6 @@
 }
 
 @media (max-width: 64em) {
-  .faqs-hero-container,
-  .faqs-list-container,
-  .faqs-cta-container {
-    padding: 0 var(--spacing-lg);
-  }
 
   .faqs-title {
     font-size: var(--font-size-6xl);
@@ -209,10 +204,6 @@
 }
 
 @media (max-width: 48em) {
-  .faqs-hero-container,
-  .faqs-list-container {
-    padding: 0 var(--spacing-sm);
-  }
 
   .faqs-title {
     font-size: var(--font-size-4xl);

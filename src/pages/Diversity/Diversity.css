@@ -421,11 +421,6 @@
 
 /* Responsive Design */
 @media (max-width: 64em) {
-  .diversity-hero-container,
-  .short-version-container,
-  .long-version-container {
-    padding: 0 var(--spacing-lg);
-  }
 
   .diversity-title {
     font-size: var(--font-size-6xl);
@@ -437,11 +432,6 @@
 }
 
 @media (max-width: 48em) {
-  .diversity-hero-container,
-  .short-version-container,
-  .long-version-container {
-    padding: 0 var(--spacing-sm);
-  }
 
   .diversity-title {
     font-size: var(--font-size-4xl);

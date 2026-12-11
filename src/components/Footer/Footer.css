@@ -8,10 +8,6 @@
   display: grid;
   grid-template-columns: 1fr auto;
   gap: var(--spacing-xl);
-}
-
-/* Use higher specificity to override global .container styles */
-div.footer-container {
   margin-bottom: var(--spacing-lg);
 }
 
@@ -83,12 +79,5 @@ div.footer-container {
 @media (max-width: 64em) {
   .footer-container {
     grid-template-columns: 1fr;
-    padding: 0 var(--spacing-lg);
-  }
-}
-
-@media (max-width: 48em) {
-  .footer-container {
-    padding: 0 var(--spacing-sm);
   }
 }
