@@ -31,7 +31,8 @@ export const press = [
     date: "2026-05-04",
     lang: "en",
     url: "https://fabridamicelli.com/posts/pycamp-2026.html",
-    summary: "Crónica en primera persona de la edición de 2026.",
+    summary:
+      "Por qué vale la pena ir: aprender jugando, no tener miedo a preguntar y un ambiente de colaboración que «sube a todo el mundo». Cuenta el bot de Telegram para registrar entrenamientos en el que trabajó.",
   },
   {
     edition: "2025",
