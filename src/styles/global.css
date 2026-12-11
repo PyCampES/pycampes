@@ -59,25 +59,13 @@ button {
 }
 
 .page-title {
-  font-size: var(--font-size-7xl);
+  font-size: var(--font-size-title);
   letter-spacing: -0.45px;
   margin-bottom: var(--spacing-md);
 }
 
 .highlight {
   color: var(--brand-green-medium);
-}
-
-@media (max-width: 64em) {
-  .page-title {
-    font-size: var(--font-size-6xl);
-  }
-}
-
-@media (max-width: 48em) {
-  .page-title {
-    font-size: var(--font-size-4xl);
-  }
 }
 
 .card {

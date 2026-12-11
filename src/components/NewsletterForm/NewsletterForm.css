@@ -1,8 +1,8 @@
 .newsletter {
   background: linear-gradient(
     180deg,
-    rgba(246, 244, 238, 1) 0%,
-    rgba(250, 248, 245, 1) 36%
+    var(--surface-back2) 0%,
+    var(--surface-background) 36%
   );
   padding: var(--spacing-xl) var(--spacing-md);
 }
@@ -22,6 +22,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
+
+  @media (min-width: 56em) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28rem;
+    gap: var(--spacing-lg);
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: left;
+  }
 }
 
 .newsletter-text,
@@ -40,69 +49,57 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto;
+
+  @media (min-width: 56em) {
+    margin: 0;
+  }
+
+  & img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+  }
 }
 
-.newsletter-icon img {
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
+.newsletter-title,
+.newsletter-description {
+  text-wrap: balance;
+
+  @media (min-width: 56em) {
+    text-wrap: pretty;
+  }
 }
 
 .newsletter-title {
   font-size: var(--font-size-3xl);
-  margin: 0;
-  text-wrap: balance;
 }
 
 .newsletter-description {
   color: var(--text-secondary);
   font-size: var(--font-size-base);
   line-height: 1.8;
-  margin: 0;
-  text-wrap: balance;
 }
 
 .newsletter-action {
   align-items: center;
+
+  @media (min-width: 56em) {
+    align-items: stretch;
+  }
 }
 
 .newsletter-form {
   width: 100%;
   max-width: 424px;
   margin: 0 auto;
+
+  @media (min-width: 56em) {
+    margin: 0;
+  }
 }
 
 .newsletter-legal {
-  margin: 0;
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--text-muted);
-}
-
-@media (min-width: 56em) {
-  .newsletter-container {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 28rem;
-    gap: var(--spacing-lg);
-    align-items: center;
-    padding: var(--spacing-md) var(--spacing-lg);
-    text-align: left;
-  }
-
-  .newsletter-icon {
-    margin: 0;
-  }
-
-  .newsletter-title,
-  .newsletter-description {
-    text-wrap: pretty;
-  }
-
-  .newsletter-action {
-    align-items: stretch;
-  }
-
-  .newsletter-form {
-    margin: 0;
-  }
 }

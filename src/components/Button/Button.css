@@ -13,30 +13,30 @@
   cursor: pointer;
   border: none;
   font-family: "Nunito", sans-serif;
-}
 
-.btn:hover {
-  transform: translateY(-2px);
+  &:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .btn-primary {
   background: var(--accent-mustard);
   color: var(--brand-green-dark);
   border: 2px solid var(--brand-green-dark);
-}
 
-.btn-primary:hover {
-  box-shadow: 0 4px 12px rgba(237, 191, 89, 0.4);
+  &:hover {
+    box-shadow: 0 4px 12px rgba(237, 191, 89, 0.4);
+  }
 }
 
 .btn-secondary {
   background: var(--surface-background);
   color: var(--brand-green-medium);
   border: 2px solid var(--brand-green-dark);
-}
 
-.btn-secondary:hover {
-  background: var(--accent-forest);
+  &:hover {
+    background: var(--accent-forest);
+  }
 }
 
 .btn-icon {
