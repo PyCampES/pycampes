@@ -23,6 +23,17 @@ export const press = [
       "Crónica de la edición en Encinar de Escardiel: charlas, debates, convivencia en la naturaleza y una organización que cuidó la logística y el código de conducta.",
   },
   {
+    edition: "2026",
+    type: "article",
+    title: "PyCamp 2026, it’s a wrap",
+    source: "Blog de Fabrizio Damicelli",
+    author: "Fabrizio Damicelli",
+    date: "2026",
+    lang: "en",
+    url: "https://fabridamicelli.com/posts/pycamp-2026.html",
+    summary: "Crónica en primera persona de la edición de 2026.",
+  },
+  {
     edition: "2025",
     type: "article",
     title: "PyCamp España 2025: The Ultimate Python Retreat in Spain",
