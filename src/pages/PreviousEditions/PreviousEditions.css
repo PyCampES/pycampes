@@ -23,13 +23,6 @@
   padding: var(--spacing-xl) 0;
 }
 
-.editions-subtitle {
-  font-size: var(--font-size-h2);
-  letter-spacing: -0.45px;
-  text-align: center;
-  margin-bottom: var(--spacing-lg);
-}
-
 /* One edition per row, separated by lines, like the lists of /event */
 .editions-list {
   list-style: none;
