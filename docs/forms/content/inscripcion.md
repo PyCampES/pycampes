@@ -6,41 +6,29 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 
 # Inscripción — ${edition} edición PyCamp España ${year}
 
-> PyCamp son 4 días programando en comunidad en los proyectos que traen las propias personas asistentes, con comidas compartidas, juegos de mesa, caminatas y sobremesas largas. Nadie viene como alumno ni como ponente: venimos a programar juntos, y todos los niveles son bienvenidos.
+> PyCamp son 4 días programando en comunidad en los proyectos que traen las propias personas asistentes. Todos los niveles son bienvenidos.
 >
-> Fecha: ${dates} (4 días, 3 noches)
+> Fecha: ${dates}
 > Lugar: ${venue}
-> Precio: ${price} (incluye alojamiento y pensión completa: desayuno, comida y cena durante todo el evento)
+> Precio: ${price}, con alojamiento y pensión completa
 > Mapa: ${venue_maps_url}
 > Web: https://pycamp.es/
-> Proceso para adquirir tu entrada:
 >
-> 1. Rellena el formulario de inscripción.
-> Este es el primer paso para solicitar tu plaza en PyCamp.
+> Este formulario no es la entrada. Cuando lo recibamos (de unas horas a un par de días) te enviaremos por email un código personal para comprarla, y tendrás ${payment_days} días para usarlo: si no, la plaza pasa a la siguiente persona. Hay ${max_attendees} plazas; cuando se acaban, tu inscripción queda en lista de espera y te avisamos si se libera alguna.
 >
-> 2. Recepción y respuesta por email.
-> Una vez recibamos tu formulario, te enviaremos por correo electrónico un código personal para comprar tu entrada en nuestra tienda. Puede tardar desde unas horas hasta un par de días.
+> Organiza la Asociación Python España, que gestiona la venta de entradas. Es un evento sin ánimo de lucro y con seguro de responsabilidad civil.
 >
-> 3. Compra gestionada por Python España.
-> La venta de entradas la gestiona la Asociación Python España, que se encarga de la gestión administrativa. Desde que te llega el código, tienes ${payment_days} días para comprar tu entrada: si no, la plaza pasa a la siguiente persona de la lista de espera.
-> PyCamp es un evento sin ánimo de lucro: el importe de la entrada se destina únicamente a cubrir los costes de organización.
->
-> 4. Confirmación de plaza / lista de espera.
-> Al comprar tu entrada, recibirás un email de confirmación con tu plaza asignada. Enviamos códigos hasta completar las ${max_attendees} plazas. Si ya no quedan, tu inscripción pasa a la lista de espera y te mantendremos al tanto si se libera una plaza o hay novedades.
-> Ten en cuenta que el PyCamp España cuenta con un aforo máximo de ${max_attendees} asistentes.
-> Si tienes cualquier duda sobre el PyCamp España, por favor ponte en contacto con nosotros enviando un correo electrónico a ${contact_email}
->
-> Este evento es organizado por la Asociación Python España y cuenta con seguro de responsabilidad civil.
+> Qué incluye la entrada, cómo es un día y qué llevar: https://pycamp.es/event/ y https://pycamp.es/faqs/. ¿Dudas? Escríbenos a ${contact_email}
 
 **1. Nombre completo** _(texto corto, obligatoria)_
 
 **2. Correo electrónico** _(texto corto, obligatoria, valida: «Correo electrónico no válido»)_
 
-> Te enviaremos un correo electrónico a esta dirección desde ${contact_email} (agrégalo a tus contactos para evitar que termine en SPAM) con tu código personal para comprar tu entrada.
+> Aquí te llegará tu código para comprar la entrada, desde ${contact_email}: agrégalo a tus contactos para que no acabe en spam.
 
 **3. Contacto alternativo (teléfono)** _(texto corto, opcional, valida: «Teléfono inválido (solo acepta "+" y números)»)_
 
-> En caso de que no podamos comunicarnos contigo por correo electrónico por cualquier inconveniente (correo inválido, por ejemplo) lo haremos utilizando este contacto alternativo.
+> Por si no podemos contactarte por email.
 
 **4. Nickname** _(texto corto, opcional)_
 
@@ -67,7 +55,7 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 
 **8. Alimentación** _(una opción, obligatoria)_
 
-> El venue puede preparar diferentes menús si se lo comunicamos con suficiente antelación. Por favor, cuéntanos si tienes algún tipo de restricción alimentaria y sé lo más específico que puedas. Si tienes una alergia seria, cuéntanosla también en la última pregunta.
+> Se lo pasamos al venue con antelación. Si tienes una alergia seria, cuéntanosla también en la última pregunta.
 
 - Vegetariano
 - Vegano
@@ -77,7 +65,7 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 
 **9. Habitaciones** _(una opción, obligatoria)_
 
-> El venue cuenta con habitaciones compartidas. Coméntanos si tienes alguna preferencia.
+> Las habitaciones son compartidas.
 
 - Habitación compartida general
 - Prefiero una habitación de solo mujeres
@@ -85,7 +73,7 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 
 **10. ¿Roncas o respiras fuerte al dormir?** _(una opción, obligatoria)_
 
-> Repartimos las habitaciones antes del evento para que todo el mundo descanse: algunas habitaciones pequeñas son para quienes respiramos "fuerte" por la noche. Si no lo sabes, pregúntale a alguien que haya dormido cerca de ti.
+> Algunas habitaciones pequeñas son para quienes respiramos "fuerte" por la noche. Si no lo sabes, pregúntale a alguien que haya dormido cerca de ti.
 
 - Sí (o eso me dicen): me apunto a la habitación de quienes respiramos fuerte
 - No, prefiero una habitación tranquila
@@ -93,7 +81,7 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 
 **11. Traslado al venue: PyBUS** _(una opción, obligatoria)_
 
-> Si conseguimos llenar el cupo máximo, la organización contratará un bus/traslado compartido para ir y volver juntos del PyCamp. Saldremos desde ${pybus_meeting_point} (${pybus_city}) la mañana del ${pybus_departure_date} y volveremos la tarde del último día al mismo punto. En cuanto tengamos los horarios, los compartimos por email.
+> Sale de ${pybus_meeting_point} (${pybus_city}) la mañana del ${pybus_departure_date} y vuelve al mismo punto la tarde del último día. Los horarios te los mandamos por email.
 
 - Me interesa utilizar el servicio de traslado compartido (ida y vuelta)
 - Me interesa utilizar el servicio de traslado compartido (solo ida)
@@ -113,24 +101,7 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 
 > Alergias serias, accesibilidad, necesidades especiales, o cualquier cosa que nos ayude a que pases unos buenos días.
 
-### Facturación
-
-> En caso de requerir factura, por favor completa los siguientes datos:
-
-**14. Factura** _(una opción, obligatoria)_
-
-> ¿Necesitas una factura sobre el pago de la entrada?
-
-- Sí
-- No
-
-**15. Nombre y apellidos, razón o denominación social** _(texto corto, opcional)_
-
-**16. Número de identificación fiscal (NIF)** _(texto corto, opcional)_
-
-**17. Domicilio fiscal** _(texto corto, opcional)_
-
-**18. Condiciones** _(varias opciones, obligatoria, valida: «Debes seleccionar todas las opciones.»)_
+**14. Condiciones** _(varias opciones, obligatoria, valida: «Debes seleccionar todas las opciones.»)_
 
 - Soy mayor de edad
 - He leído y acepto el Código de Conducta (${code_of_conduct_url})
