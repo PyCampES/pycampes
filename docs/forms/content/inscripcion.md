@@ -10,8 +10,9 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 >
 > Fecha: ${dates}
 > Lugar: ${venue}
-> Mapa: ${venue_maps_url}
 > Precio: ${price}, con alojamiento y pensión completa
+> Mapa: ${venue_maps_url}
+> Web: https://pycamp.es/
 >
 > Este formulario no es la entrada. Cuando lo recibamos (de unas horas a un par de días) te enviaremos por email un código personal para comprarla, y tendrás ${payment_days} días para usarlo: si no, la plaza pasa a la siguiente persona. Hay ${max_attendees} plazas; cuando se acaban, tu inscripción queda en lista de espera y te avisamos si se libera alguna.
 >
