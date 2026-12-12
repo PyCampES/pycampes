@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
+import EditionsRow from "../../components/EditionsRow/EditionsRow";
 import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
 import {
   iconArrowRight,
@@ -322,17 +323,7 @@ function Home() {
               </dl>
             </div>
 
-            <ul className="home-editions-list">
-              {editions.map((item) => (
-                <li key={item.year}>
-                  <Link to={`/previous-editions/${item.year}`}>
-                    <img src={item.cover} alt="" loading="lazy" />
-                    <strong>{item.year}</strong>
-                    <span>{item.location}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <EditionsRow editions={editions} />
 
             <Link to="/previous-editions" className="home-editions-all">
               Ver todas las ediciones

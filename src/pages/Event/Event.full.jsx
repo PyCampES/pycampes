@@ -375,7 +375,7 @@ function Event() {
         {!registrationForm && (
           <NewsletterForm
             title="Te avisamos cuando abra la inscripción"
-            description="Deja tu email y te escribimos el día que abramos la inscripción. Después, de vez en cuando, te contamos las novedades del PyCamp."
+            description="Un email el día que abramos la inscripción y, de vez en cuando, las novedades del PyCamp. Nada más."
           />
         )}
 
