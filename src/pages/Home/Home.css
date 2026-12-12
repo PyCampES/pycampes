@@ -422,7 +422,7 @@
 
 /* Past editions: the numbers, then one photo per edition */
 .home-editions {
-  background: var(--brand-green-dark);
+  background: var(--brand-green-medium);
   color: var(--text-inverse);
   padding: var(--spacing-xl) var(--spacing-md);
 }
@@ -468,7 +468,7 @@
 
   & dt {
     font-size: var(--font-size-sm);
-    color: var(--accent-forest);
+    color: var(--text-inverse);
   }
 }
 

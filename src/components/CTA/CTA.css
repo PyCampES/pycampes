@@ -58,7 +58,7 @@
     padding: 0;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    background: var(--brand-green-dark);
+    background: var(--brand-green-medium);
     text-align: left;
 
     @media (max-width: 56em) {
