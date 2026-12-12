@@ -449,13 +449,17 @@ function Event() {
 
         <section className="roadmap-section">
           <div className="container roadmap-container">
+            {/* Two lines, like "¿Vienes sin conocer a nadie? / Como casi
+                todos." on the home page */}
             <h2 id="un-dia" className="section-title">
               Un día en el PyCamp
+              <br />
+              <span className="highlight">Nada es obligatorio</span>
             </h2>
             <p className="section-subtitle">
               Llegamos el primer día por la mañana y nos vamos el último por la
-              tarde. Los días son más o menos así, y nada es obligatorio: cada
-              quien elige cuándo programar y cuándo descansar.
+              tarde. Los días son más o menos así, y cada quien elige cuándo
+              programar y cuándo descansar.
             </p>
             <div className="day-schedule">
               {daySchedule.map((part) => (
