@@ -121,7 +121,6 @@ function Press() {
       <main className="page-fade">
         <section className="press-hero">
           <div className="container press-hero-container">
-            <span className="press-eyebrow">Repercusiones</span>
             <h1 className="page-title">
               Se habla del <span className="highlight">PyCamp</span>
             </h1>
@@ -199,9 +198,7 @@ function Press() {
                         <p>
                           Aún no hay nada publicado sobre esta edición.
                           ¿Escribiste algo sobre el PyCamp {group.year}?{" "}
-                          <a href="mailto:info@pycamp.es">
-                            Mándanos el enlace
-                          </a>
+                          <a href="mailto:info@pycamp.es">Mándanos el enlace</a>
                           .
                         </p>
                       </div>

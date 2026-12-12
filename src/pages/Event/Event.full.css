@@ -42,6 +42,28 @@
   }
 }
 
+/* Cuándo, Dónde and the price card in a row: what people need to decide,
+   in one look. One column on narrow screens. Without a price, the two
+   cards side by side, as below. */
+.event-overview.with-price {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+
+  @media (max-width: 64em) {
+    grid-template-columns: 1fr;
+  }
+
+  & .event-info-cards {
+    display: contents;
+  }
+
+  & .price-card {
+    max-width: none;
+  }
+}
+
 .event-info-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
@@ -88,6 +110,21 @@
   color: var(--brand-green-medium);
   margin-bottom: var(--spacing-sm);
   font-family: "Nunito", sans-serif;
+}
+
+/* The venue opens Google Maps in a new tab: the icon says so */
+.venue-link {
+  & img {
+    display: inline;
+    width: 0.75em;
+    height: 0.75em;
+    margin-left: 0.25em;
+    vertical-align: baseline;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .info-description {
@@ -298,14 +335,23 @@
 }
 
 /* Project Idea Section */
+/* The project idea card and "Dudas rápidas" side by side */
 .project-idea-section {
   background: var(--surface-background);
   padding: var(--spacing-xl) var(--spacing-md);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 36rem));
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-xl);
+
+  @media (max-width: 64em) {
+    grid-template-columns: minmax(0, 56rem);
+    gap: var(--spacing-lg);
+  }
 }
 
 .project-idea-container {
-  max-width: 56rem;
-  margin: 0 auto;
   padding: var(--spacing-xl) var(--spacing-lg);
   text-align: center;
   box-shadow: 0 1px 20px rgba(238, 231, 221, 1);
@@ -340,4 +386,48 @@
   font-size: var(--font-size-sm);
   margin-top: var(--spacing-md);
   margin-bottom: var(--spacing-xs);
+}
+
+/* Questions as a flat list of links to /faqs, split by thin lines */
+.quick-faqs {
+  & h2 {
+    font-size: var(--font-size-h2);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  & ul {
+    list-style: none;
+    border-top: 1px solid var(--ui-border);
+    margin-bottom: var(--spacing-md);
+  }
+
+  & li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--ui-border);
+    font-weight: 600;
+
+    &:hover {
+      color: var(--brand-green-medium);
+
+      & img {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  & img {
+    width: 1.25rem;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+}
+
+.quick-faqs-all {
+  color: var(--brand-green-medium);
+  font-weight: 700;
+  text-decoration: underline;
 }

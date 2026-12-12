@@ -32,15 +32,9 @@ function loadSender() {
   window.sender(SENDER_ACCOUNT_ID);
 }
 
-const DEFAULT_TITLE = "Únete a nuestra comunidad";
-const DEFAULT_DESCRIPTION = (
-  <>
-    Suscríbete a nuestra newsletter para recibir noticias sobre el próximo
-    PyCamp,
-    <br />
-    ¡te avisaremos cuando salgan las próximas entradas!
-  </>
-);
+const DEFAULT_TITLE = "Te avisamos del próximo PyCamp";
+const DEFAULT_DESCRIPTION =
+  "Un email cuando abra la inscripción y, de vez en cuando, las novedades del PyCamp. Nada más.";
 
 // `title` and `description` let a page adapt the text to its context (e.g. the
 // event page before registration opens). The form itself comes from Sender.
@@ -66,15 +60,15 @@ function NewsletterForm({
 
   return (
     <section className="newsletter">
-      <div className="newsletter-container">
+      {/* #newsletter on the whole card, not the title, so a link to it
+          shows the icon above the title too */}
+      <div id="newsletter" className="newsletter-container">
         <div className="newsletter-text">
           <div className="newsletter-icon">
             <img src={iconMail} alt="" />
           </div>
 
-          <h2 id="newsletter" className="newsletter-title">
-            {title}
-          </h2>
+          <h2 className="newsletter-title">{title}</h2>
           <p className="newsletter-description">{description}</p>
         </div>
 

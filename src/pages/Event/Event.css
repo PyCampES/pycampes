@@ -37,13 +37,13 @@
 .ticket-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
-  gap: var(--spacing-md);
+  gap: var(--spacing-md) var(--spacing-lg);
   max-width: 62.5rem;
   margin: 0 auto;
 }
 
+/* Flat, without a card: icon, then title and detail */
 .ticket-card {
-  padding: var(--spacing-md);
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-sm);
@@ -66,13 +66,14 @@
 }
 
 .ticket-content {
-  color: var(--text-secondary);
-  line-height: 1.4;
+  color: var(--text-muted);
+  line-height: 1.5;
 
   & h3 {
-    font-size: var(--font-size-base);
-    font-weight: 600;
-    line-height: inherit;
+    color: var(--text-primary);
+    font-size: var(--font-size-lead);
+    font-weight: 700;
+    line-height: 1.3;
     margin-bottom: 0.25rem;
     font-family: "Nunito", sans-serif;
   }

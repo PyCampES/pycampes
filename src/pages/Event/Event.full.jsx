@@ -6,7 +6,9 @@ import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 
 import {
+  iconArrowRight,
   iconCalendar,
+  iconExternalLinkGreen,
   iconMapPin,
   iconHome,
   iconCroissant,
@@ -39,7 +41,19 @@ import {
 } from "../../assets";
 
 import "./Event.css";
+import { edition } from "../../data/edition";
+
 import "./Event.full.css";
+
+// "Dudas rápidas", next to the project idea card: [id in /faqs, question]
+const quickFaqs = [
+  ["sin-conocer-a-nadie", "Voy sin conocer a nadie, ¿es raro?"],
+  ["habitaciones", "¿Cómo son las habitaciones?"],
+  ["publico", "¿Qué nivel de Python hace falta?"],
+  ["algunos-dias", "¿Puedo ir solo algunos días?"],
+  ["factura", "¿Me pueden dar factura?"],
+  ["que-llevo", "¿Qué llevo?"],
+];
 
 const subscribeToNothing = () => () => {};
 
@@ -68,35 +82,20 @@ function usePreviewRegistrationOpen() {
 }
 
 function Event() {
-  // Edition data: the only part that changes every year. Most values are also
-  // in docs/emails/edition.toml (in brackets).
-  // - ticketForm and projectsForm (registration_form_url, projects_form_url):
-  //   while ticketForm is null, the page shows the newsletter form instead of
-  //   the registration buttons. Never leave the previous edition's forms.
-  // - registrationOpens: when the registration buttons appear, checked with
-  //   the visitor's clock, so the page opens registration by itself. Until
-  //   then it shows the newsletter form. null means already open; set it to
-  //   null the next time the site is published after that moment, so the
-  //   static HTML (what search engines see) has the buttons too. To see the
-  //   page with registration open before that, use ?registration-open with
-  //   `npm run dev`.
-  // - maxAttendees (max_attendees): the number of places.
-  // - price (price): only one price is shown, even if pretix also sells a
-  //   support ticket. While it is null, the price card is hidden.
-  const year = "2027";
-  const dates = "25 - 28 Marzo 2027";
-  const datesDescription =
-    "Semana Santa, de jueves por la mañana a domingo por la tarde. 4 días intensivos de código y comunidad en un entorno natural.";
-  const venue = "Masia Can Masriera, Barcelona";
-  const venueMapsUrl = "https://maps.app.goo.gl/HvQUf43ZA9qbURm38";
-  const venueDescription =
-    "Una masía en Sant Andreu de Llavaneres (Maresme), a menos de una hora de Barcelona, con todas las comodidades para trabajar y descansar.";
-  const pybusFrom = "Barcelona (Estació de França)";
-  const ticketForm = "https://forms.gle/PMjYL9EnV8C2638V7";
-  const registrationOpens = "2026-12-13T18:00:00+01:00";
-  const projectsForm = "https://forms.gle/CRAReJVvT97aZ2f3A";
-  const price = "300 €";
-  const maxAttendees = 30;
+  const {
+    year,
+    dates,
+    datesDescription,
+    venue,
+    venueMapsUrl,
+    venueDescription,
+    pybusFrom,
+    ticketForm,
+    registrationOpens,
+    projectsForm,
+    price,
+    maxAttendees,
+  } = edition;
 
   // "300 €" -> "300" and "€", to show the currency smaller
   const [, priceAmount = price, priceCurrency = ""] =
@@ -110,29 +109,33 @@ function Event() {
   const ticketIncludes = [
     {
       icon: iconHome,
-      title: "Alojamiento 4 días y 3 noches",
+      title: "Alojamiento",
+      subtitle: "4 días y 3 noches, en habitaciones compartidas",
     },
     {
       icon: iconCroissant,
       title: "Pensión completa",
-      subtitle: "desayuno, comida, merienda y cena",
+      subtitle: "Desayuno, comida, merienda y cena",
     },
     {
       icon: iconTrain,
-      title: `Transporte ida/vuelta desde ${pybusFrom}`,
+      title: "PyBus de ida y vuelta",
+      subtitle: `Desde ${pybusFrom}`,
     },
     {
       icon: iconWifi,
-      title: "Conexión a internet y espacios cerrados para concentrarse",
+      title: "Internet",
+      subtitle: "Y espacios cerrados para concentrarse",
     },
     {
       icon: iconTrees,
-      title: "Acceso a todos los espacios verdes del recinto",
+      title: "Naturaleza",
+      subtitle: "Todos los espacios verdes del recinto",
     },
     {
       icon: iconPuzzle,
-      title: "Actividades complementarias",
-      subtitle: "juegos de rol y de mesa, truco, basket, ping pong...",
+      title: "Actividades",
+      subtitle: "Juegos de rol y de mesa, truco, basket, ping pong…",
     },
   ];
 
@@ -248,6 +251,34 @@ function Event() {
     },
   ];
 
+  // The price card goes in the intro, next to Cuándo and Dónde, and again
+  // next to "Cómo se reserva"
+  const priceCard = price && (
+    <div className="price-card">
+      <p className="price-label">Precio por persona</p>
+      <p className="price-amount">
+        {priceAmount}
+        <span className="price-currency">{priceCurrency}</span>
+      </p>
+      <p className="price-badge">Plazas limitadas a {maxAttendees} personas</p>
+      <p className="price-note">
+        Evento sin ánimo de lucro: el precio cubre solo lo que cuesta
+        organizarlo
+      </p>
+      {registrationForm ? (
+        <Button variant="primary" href={registrationForm}>
+          ¡Reservar ya mi entrada!
+        </Button>
+      ) : (
+        // Before registration opens: to the newsletter form
+        // below, which tells when it opens.
+        <a href="#newsletter" className="btn btn-primary">
+          Avísame cuando abra
+        </a>
+      )}
+    </div>
+  );
+
   return (
     <div className="event-page">
       <main>
@@ -261,32 +292,39 @@ function Event() {
               naturaleza. 4 días de código, colaboración y comunidad.
             </p>
 
-            <div className="event-info-cards">
-              <div className="card info-card">
-                <div className="info-icon">
-                  <img src={iconCalendar} alt="" />
+            {/* Cuándo, Dónde and the price in a row (see Event.full.css) */}
+            <div className={`event-overview ${price ? "with-price" : ""}`}>
+              <div className="event-info-cards">
+                <div className="card info-card">
+                  <div className="info-icon">
+                    <img src={iconCalendar} alt="" />
+                  </div>
+                  <h3 id="cuando">¿Cuándo?</h3>
+                  <p className="info-highlight">{dates}</p>
+                  <p className="info-description">{datesDescription}</p>
                 </div>
-                <h3 id="cuando">¿Cuándo?</h3>
-                <p className="info-highlight">{dates}</p>
-                <p className="info-description">{datesDescription}</p>
+
+                <div className="card info-card">
+                  <div className="info-icon">
+                    <img src={iconMapPin} alt="" />
+                  </div>
+                  <h3 id="donde">¿Dónde?</h3>
+                  <p className="info-highlight">
+                    <a
+                      href={venueMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="venue-link"
+                    >
+                      {venue}
+                      <img src={iconExternalLinkGreen} alt="(abre el mapa)" />
+                    </a>
+                  </p>
+                  <p className="info-description">{venueDescription}</p>
+                </div>
               </div>
 
-              <div className="card info-card">
-                <div className="info-icon">
-                  <img src={iconMapPin} alt="" />
-                </div>
-                <h3 id="donde">¿Dónde?</h3>
-                <p className="info-highlight">
-                  <a
-                    href={venueMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {venue}
-                  </a>
-                </p>
-                <p className="info-description">{venueDescription}</p>
-              </div>
+              {priceCard}
             </div>
 
             {registrationForm ? (
@@ -366,7 +404,7 @@ function Event() {
 
             <div className="ticket-grid">
               {ticketIncludes.map((item, index) => (
-                <div key={index} className="card ticket-card">
+                <div key={index} className="ticket-card">
                   <div className="ticket-icon">
                     <img src={item.icon} alt="" />
                   </div>
@@ -379,27 +417,7 @@ function Event() {
             </div>
 
             <div className="booking">
-              {price && (
-                <div className="price-card">
-                  <p className="price-label">Precio por persona</p>
-                  <p className="price-amount">
-                    {priceAmount}
-                    <span className="price-currency">{priceCurrency}</span>
-                  </p>
-                  <p className="price-badge">
-                    Plazas limitadas a {maxAttendees} personas
-                  </p>
-                  <p className="price-note">
-                    Evento sin ánimo de lucro: el precio cubre solo lo que
-                    cuesta organizarlo
-                  </p>
-                  {registrationForm && (
-                    <Button variant="primary" href={registrationForm}>
-                      ¡Reservar ya mi entrada!
-                    </Button>
-                  )}
-                </div>
-              )}
+              {priceCard}
               <div className="booking-steps">
                 <h3 id="como-se-reserva">Cómo se reserva</h3>
                 <ol>
@@ -431,13 +449,17 @@ function Event() {
 
         <section className="roadmap-section">
           <div className="container roadmap-container">
+            {/* Two lines, like "¿Vienes sin conocer a nadie? / Como casi
+                todos." on the home page */}
             <h2 id="un-dia" className="section-title">
               Un día en el PyCamp
+              <br />
+              <span className="highlight">Nada es obligatorio</span>
             </h2>
             <p className="section-subtitle">
               Llegamos el primer día por la mañana y nos vamos el último por la
-              tarde. Los días son más o menos así, y nada es obligatorio: cada
-              quien elige cuándo programar y cuándo descansar.
+              tarde. Los días son más o menos así, y cada quien elige cuándo
+              programar y cuándo descansar.
             </p>
             <div className="day-schedule">
               {daySchedule.map((part) => (
@@ -487,6 +509,23 @@ function Event() {
                 Cómo funcionan los proyectos
               </Link>
             </p>
+          </div>
+
+          <div className="quick-faqs">
+            <h2 id="dudas-rapidas">Dudas rápidas</h2>
+            <ul>
+              {quickFaqs.map(([id, question]) => (
+                <li key={id}>
+                  <Link to={`/faqs#faq-${id}`}>
+                    {question}
+                    <img src={iconArrowRight} alt="" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link to="/faqs" className="quick-faqs-all">
+              Todas las preguntas frecuentes
+            </Link>
           </div>
         </section>
 
