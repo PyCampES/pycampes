@@ -261,32 +261,63 @@ function Event() {
               naturaleza. 4 días de código, colaboración y comunidad.
             </p>
 
-            <div className="event-info-cards">
-              <div className="card info-card">
-                <div className="info-icon">
-                  <img src={iconCalendar} alt="" />
+            {/* Cuándo, Dónde and the price in a row (see Event.full.css) */}
+            <div className={`event-overview ${price ? "with-price" : ""}`}>
+              <div className="event-info-cards">
+                <div className="card info-card">
+                  <div className="info-icon">
+                    <img src={iconCalendar} alt="" />
+                  </div>
+                  <h3 id="cuando">¿Cuándo?</h3>
+                  <p className="info-highlight">{dates}</p>
+                  <p className="info-description">{datesDescription}</p>
                 </div>
-                <h3 id="cuando">¿Cuándo?</h3>
-                <p className="info-highlight">{dates}</p>
-                <p className="info-description">{datesDescription}</p>
+
+                <div className="card info-card">
+                  <div className="info-icon">
+                    <img src={iconMapPin} alt="" />
+                  </div>
+                  <h3 id="donde">¿Dónde?</h3>
+                  <p className="info-highlight">
+                    <a
+                      href={venueMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {venue}
+                    </a>
+                  </p>
+                  <p className="info-description">{venueDescription}</p>
+                </div>
               </div>
 
-              <div className="card info-card">
-                <div className="info-icon">
-                  <img src={iconMapPin} alt="" />
+              {price && (
+                <div className="price-card">
+                  <p className="price-label">Precio por persona</p>
+                  <p className="price-amount">
+                    {priceAmount}
+                    <span className="price-currency">{priceCurrency}</span>
+                  </p>
+                  <p className="price-badge">
+                    Plazas limitadas a {maxAttendees} personas
+                  </p>
+                  <p className="price-note">
+                    Evento sin ánimo de lucro: el precio cubre solo lo que
+                    cuesta organizarlo
+                  </p>
+                  {registrationForm ? (
+                    <Button variant="primary" href={registrationForm}>
+                      ¡Reservar ya mi entrada!
+                    </Button>
+                  ) : (
+                    // Before registration opens: to the newsletter form
+                    // below, which tells when it opens.
+                    <a href="#newsletter" className="btn btn-primary">
+                      Avísame cuando abra
+                    </a>
+                  )}
                 </div>
-                <h3 id="donde">¿Dónde?</h3>
-                <p className="info-highlight">
-                  <a
-                    href={venueMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {venue}
-                  </a>
-                </p>
-                <p className="info-description">{venueDescription}</p>
-              </div>
+              )}
             </div>
 
             {registrationForm ? (
@@ -379,33 +410,6 @@ function Event() {
             </div>
 
             <div className="booking">
-              {price && (
-                <div className="price-card">
-                  <p className="price-label">Precio por persona</p>
-                  <p className="price-amount">
-                    {priceAmount}
-                    <span className="price-currency">{priceCurrency}</span>
-                  </p>
-                  <p className="price-badge">
-                    Plazas limitadas a {maxAttendees} personas
-                  </p>
-                  <p className="price-note">
-                    Evento sin ánimo de lucro: el precio cubre solo lo que
-                    cuesta organizarlo
-                  </p>
-                  {registrationForm ? (
-                    <Button variant="primary" href={registrationForm}>
-                      ¡Reservar ya mi entrada!
-                    </Button>
-                  ) : (
-                    // Before registration opens: to the newsletter form
-                    // above, which tells when it opens.
-                    <a href="#newsletter" className="btn btn-primary">
-                      Avísame cuando abra
-                    </a>
-                  )}
-                </div>
-              )}
               <div className="booking-steps">
                 <h3 id="como-se-reserva">Cómo se reserva</h3>
                 <ol>

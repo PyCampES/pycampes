@@ -42,6 +42,28 @@
   }
 }
 
+/* Cuándo, Dónde and the price card in a row: what people need to decide,
+   in one look. One column on narrow screens. Without a price, the two
+   cards side by side, as below. */
+.event-overview.with-price {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+
+  @media (max-width: 64em) {
+    grid-template-columns: 1fr;
+  }
+
+  & .event-info-cards {
+    display: contents;
+  }
+
+  & .price-card {
+    max-width: none;
+  }
+}
+
 .event-info-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
@@ -164,21 +186,10 @@
   margin-bottom: var(--spacing-xs);
 }
 
-/* Price card next to "Cómo se reserva" */
+/* "Cómo se reserva", under what the ticket includes */
 .booking {
-  display: grid;
-  grid-template-columns: minmax(18rem, 26rem) 1fr;
-  gap: var(--spacing-lg);
-  max-width: 60rem;
+  max-width: 44rem;
   margin: 0 auto;
-
-  @media (max-width: 64em) {
-    grid-template-columns: 1fr;
-  }
-
-  & .price-card {
-    max-width: none;
-  }
 }
 
 /* Numbered steps, with the number in a yellow circle */
