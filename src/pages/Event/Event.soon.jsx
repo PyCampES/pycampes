@@ -99,7 +99,7 @@ function Event() {
 
             <div className="ticket-grid">
               {ticketIncludes.map((item, index) => (
-                <div key={index} className="card ticket-card">
+                <div key={index} className="ticket-card">
                   <div className="ticket-icon">
                     <img src={item.icon} alt="" />
                   </div>
