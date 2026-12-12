@@ -19,6 +19,17 @@ function Accordion({ name, icon, items, openFirst = false }) {
     }
   }, [hash]);
 
+  // Opening a question closes the one that was open; when that one is above,
+  // the page gets shorter and the question just tapped moves up, under the
+  // fixed navbar or off the screen. Bring it back into view.
+  const showOpened = (event) => {
+    const details = event.currentTarget;
+    const navbarBottom = document.querySelector(".navbar")?.offsetHeight ?? 0;
+    if (details.open && details.getBoundingClientRect().top < navbarBottom) {
+      details.scrollIntoView({ block: "start" });
+    }
+  };
+
   return items.map(({ id, question, answer }, index) => (
     <details
       key={id || question}
@@ -26,6 +37,7 @@ function Accordion({ name, icon, items, openFirst = false }) {
       name={name}
       open={openFirst && index === 0}
       className="accordion-item"
+      onToggle={showOpened}
     >
       <summary>
         <img src={icon} alt="" className="accordion-icon" />
