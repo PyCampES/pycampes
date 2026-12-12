@@ -36,9 +36,8 @@ function PreviousEditions() {
         <section className="editions-list-section">
           <div className="container">
             {/* A flat list, newest first: photo on one side, data on the
-                other, alternating sides on wide screens. The id comes from
-                the old «Momentos» title, kept so shared links still work. */}
-            <ol id="momentos" className="editions-list">
+                other, alternating sides on wide screens. */}
+            <ol className="editions-list">
               {editions.map((edition, index) => (
                 <li key={edition.year} id={edition.year}>
                   <Link
