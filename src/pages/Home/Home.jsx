@@ -99,7 +99,7 @@ function Home() {
   const testimonials = [
     {
       quote:
-        "Al principio, la idea de pasar un finde en el campo haciendo proyectos no me llamaba demasiado […] ¡Un gran acierto! 100% repito el año que viene.",
+        "Al principio, la idea de pasar un finde en el campo haciendo proyectos no me llamaba demasiado pero […] me animé y fui. ¡Un gran acierto! […] 100% repito el año que viene.",
       author: "Javier Alonso Silva",
       year: "2025",
       url: "https://www.linkedin.com/posts/javinator9889_qu%C3%A9-grande-experiencia-la-pycamp-de-este-activity-7325200547987222528-m8fa",
