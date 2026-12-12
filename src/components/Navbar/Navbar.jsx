@@ -44,7 +44,7 @@ function Navbar() {
               className={`navbar-link ${isActive("/event") ? "active" : ""}`}
               onClick={closeMenu}
             >
-              Próximo PyCamp
+              Próxima edición
             </Link>
           </li>
           <li>
