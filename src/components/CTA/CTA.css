@@ -45,3 +45,56 @@
     }
   }
 }
+
+/* The card with a photo: on the page background, text on the left */
+.cta-with-photo {
+  background: none;
+  color: var(--text-inverse);
+  padding: var(--spacing-xl) var(--spacing-md);
+
+  & .cta-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    padding: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--brand-green-dark);
+    text-align: left;
+
+    @media (max-width: 56em) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  & .cta-text {
+    align-self: center;
+    padding: var(--spacing-xl) var(--spacing-lg);
+
+    @media (max-width: 48em) {
+      padding: var(--spacing-lg) var(--spacing-md);
+    }
+  }
+
+  & .cta-description {
+    margin-left: 0;
+  }
+
+  & .cta-buttons {
+    justify-content: flex-start;
+
+    @media (max-width: 48em) {
+      align-items: stretch;
+
+      & > * {
+        justify-content: center;
+      }
+    }
+  }
+
+  & .cta-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 16rem;
+    object-fit: cover;
+  }
+}

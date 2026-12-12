@@ -16,6 +16,7 @@ import {
   photoSharedTable2024,
 } from "../../assets";
 import { edition } from "../../data/edition";
+import { editions } from "../../data/editions";
 import "./Home.css";
 
 const groupPhoto = `${import.meta.env.BASE_URL}images/pycamp-group-photo.jpg`;
@@ -24,6 +25,25 @@ const groupPhoto = `${import.meta.env.BASE_URL}images/pycamp-group-photo.jpg`;
 // src/data/editions.js).
 const editionPhoto = (year, number) =>
   editionPhotoFiles[`./images/editions/${year}/${number}.webp`];
+
+// Repositories created at past editions, for "N ediciones, y contando"
+const projectCount = editions.reduce(
+  (total, item) => total + item.projects.length,
+  0
+);
+
+// What the PyCamp is not, crossed out: the first things people compare it to
+const notThis = [
+  { name: "Conferencia", text: "No hay charlas ni ponentes." },
+  {
+    name: "Hackathon",
+    text: "No hay jurado ni prisas: se programa por gusto.",
+  },
+  {
+    name: "Curso",
+    text: "Se aprende programando al lado de otras personas, no en un aula.",
+  },
+];
 
 function Home() {
   // "¿Qué es el PyCamp?", told as the steps of an edition, with real photos.
@@ -197,10 +217,25 @@ function Home() {
               ¿Qué es el <span className="highlight">PyCamp</span>?
             </h2>
             <p className="about-subtitle">
-              No es una conferencia ni un hackathon. Es un fin de semana largo
-              en una casa rural donde cada quien propone un proyecto y el resto
-              se suma al que le apetece.
+              Un fin de semana largo en una casa rural donde cada quien propone
+              un proyecto y el resto se suma al que le apetece.
             </p>
+
+            <ul className="not-this">
+              {notThis.map((item) => (
+                <li key={item.name}>
+                  <span className="not-this-mark" aria-hidden="true">
+                    ✕
+                  </span>
+                  <div>
+                    <h3>
+                      <s>{item.name}</s>
+                    </h3>
+                    <p>{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
             <ol className="steps-grid">
               {steps.map((step, index) => (
@@ -259,6 +294,47 @@ function Home() {
           </div>
         </section>
 
+        <section className="home-editions">
+          <div className="container">
+            <div className="home-editions-head">
+              <h2 id="ediciones" className="home-editions-title">
+                {editions.length} ediciones,{" "}
+                <span className="home-editions-highlight">y contando</span>
+              </h2>
+              <dl className="home-editions-stats">
+                <div>
+                  <dt>personas cada año</dt>
+                  <dd>~30</dd>
+                </div>
+                <div>
+                  <dt>proyectos en GitHub</dt>
+                  <dd>{projectCount}+</dd>
+                </div>
+                <div>
+                  <dt>ponentes</dt>
+                  <dd>0</dd>
+                </div>
+              </dl>
+            </div>
+
+            <ul className="home-editions-list">
+              {editions.map((item) => (
+                <li key={item.year}>
+                  <Link to={`/previous-editions/${item.year}`}>
+                    <img src={item.cover} alt="" loading="lazy" />
+                    <strong>{item.year}</strong>
+                    <span>{item.location}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <Button to="/previous-editions" variant="secondary">
+              Ver todas las ediciones
+            </Button>
+          </div>
+        </section>
+
         <NewsletterForm />
 
         <section className="sponsors">
@@ -291,7 +367,11 @@ function Home() {
 
         <CTA
           id="apuntate"
-          title="¿Te apuntas al próximo PyCamp?"
+          title={
+            edition.dates
+              ? `¿Te apuntas al PyCamp ${edition.year}?`
+              : "¿Te apuntas al próximo PyCamp?"
+          }
           description={
             <>
               Descubre las fechas, el lugar y todo lo que incluye la próxima
@@ -308,6 +388,7 @@ function Home() {
             text: "Preguntas frecuentes",
             to: "/faqs",
           }}
+          photo={editionPhoto("2026", "01")}
         />
       </main>
     </div>
