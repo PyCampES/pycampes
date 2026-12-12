@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
@@ -26,9 +26,7 @@ export default defineConfig({
     includedRoutes: (paths) =>
       paths.filter(
         (path) =>
-          !path.includes("*") &&
-          !path.includes(":") &&
-          path !== "index.html"
+          !path.includes("*") && !path.includes(":") && path !== "index.html"
       ),
 
     // With dirStyle "nested" the "404" route is pre-rendered to 404/index.html,
@@ -39,6 +37,28 @@ export default defineConfig({
       const source = join(out, "404", "index.html");
       if (existsSync(source)) {
         copyFileSync(source, join(out, "404.html"));
+      }
+
+      // Read the Docs serves sitemap.xml and robots.txt at the root of
+      // pycamp.es from the default version, the edition being organized.
+      // They need the site's full URL, so only on Read the Docs.
+      if (rtdBase) {
+        const pages = readdirSync(out, { recursive: true })
+          .filter((file) => file.endsWith("index.html"))
+          .map((file) => file.replace(/index\.html$/, ""))
+          .filter((path) => !path.startsWith("404"))
+          .sort();
+        const urls = pages
+          .map((path) => `  <url><loc>${rtdBase}${path}</loc></url>`)
+          .join("\n");
+        writeFileSync(
+          join(out, "sitemap.xml"),
+          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+        );
+        writeFileSync(
+          join(out, "robots.txt"),
+          `User-agent: *\nAllow: /\n\nSitemap: ${new URL("/sitemap.xml", rtdBase)}\n`
+        );
       }
     },
   },
