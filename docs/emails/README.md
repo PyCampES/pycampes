@@ -71,7 +71,7 @@ Los emails de los **workflows** (00 y 04 a 09) se suben con el MCP de Sender, de
 
 Los workflows se crean y se cambian con el [MCP de Sender](https://www.sender.net/help/sender-mcp-ai/) desde Claude Code. Se le pide en lenguaje normal, por ejemplo «crea el workflow _Pagados_ como dice el README» o «sube `04-haz-el-pago` a _Inscritos sin pagar_», y Claude lo hace con las herramientas de Sender. La API REST de Sender (la que usa `npm run emails:schedule`) no sirve para esto: con ella los workflows solo se pueden leer.
 
-- **Conexión:** el servidor está en [`.mcp.json`](../../.mcp.json). La primera vez, en Claude Code, escribe `/mcp`, elige **sender** e inicia sesión en Sender en el navegador. No usa `SENDER_NET_API_TOKEN`.
+- **Conexión:** el servidor está en [`.mcp.json`](../../.mcp.json). La primera vez, en Claude Code, escribe `/mcp`, elige **sender** e inicia sesión en Sender en el navegador. No usa `SENDER_NET_API_TOKEN`. En claude.ai (o en las sesiones de Claude Code en la nube) está además como conector personalizado _Sender.net_, con la misma URL; sus herramientas se llaman `mcp__Sender_net__*` y tienen la misma confirmación y los mismos bloqueos.
 - **Cada cambio pide confirmación:** el hook [`confirm-sender-mcp.sh`](../../.claude/hooks/confirm-sender-mcp.sh) pregunta antes de cualquier herramienta que no sea de lectura. Las que tocan suscriptores están bloqueadas en [`.claude/settings.json`](../../.claude/settings.json).
 - **Un workflow nuevo se crea como borrador.** Se activa aparte, después de [probarlo](#probar-un-email-antes-de-activarlo).
 - **El MCP no puede borrar un workflow**, solo sus pasos. Un workflow que sobre se borra a mano en _Automation_.

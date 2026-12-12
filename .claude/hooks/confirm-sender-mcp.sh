@@ -5,7 +5,10 @@
 # needs a yes.
 
 tool=$(jq -r '.tool_name // empty')
-name=${tool#mcp__sender__}
+# Same server under several names: mcp__sender__ (.mcp.json), mcp__Sender_net__
+# (claude.ai connector) and mcp__claude_ai_Sender_net__ (that connector in
+# Claude Code). Keep only the tool name.
+name=${tool##*__}
 
 case "$name" in
   list_* | get_* | validate_* | preview_*) exit 0 ;;
