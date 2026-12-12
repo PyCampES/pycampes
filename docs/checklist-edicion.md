@@ -55,7 +55,7 @@ Antes de abrir la inscripción. Ver [Para una edición nueva](forms/README.md#ed
 
 Lo que tiene que estar listo antes de la primera persona inscrita:
 
-- [ ] pretix.eu: tienda de la edición y cupones. Su enlace va en `pretix_url`. Si hay entrada de apoyo (incluye lo mismo, a un precio más alto), su precio va en `support_price` y la explica `04-haz-el-pago`; explícala también en la descripción de las dos entradas de pretix. En el texto de la portada de la tienda, di que PyCamp es sin ánimo de lucro y que el precio cubre solo los costes.
+- [ ] pretix.eu: tienda de la edición, con las entradas solo a la venta con cupón, y un cupón de un solo uso por plaza (ver [Cupones de pretix](emails/README.md#cupones-de-pretix)). Comprueba en una ventana privada que sin cupón no se puede comprar ninguna entrada. El enlace de la tienda va en `pretix_url`. Si hay entrada de apoyo (incluye lo mismo, a un precio más alto), su precio va en `support_price` y la explica `04-haz-el-pago`; explícala también en la descripción de las dos entradas de pretix. En el texto de la portada de la tienda, di que PyCamp es sin ánimo de lucro y que el precio cubre solo los costes.
 - [ ] Web: añade `offers` al JSON-LD de [`index.html`](../index.html) con el precio de `price` y, en `validFrom`, la misma fecha que `registrationOpens` (si falta, Google Search Console avisa por email).
 - [ ] Grupo de Telegram de asistentes. Su enlace va en `attendees_telegram_url`: lo envía `09-grupo-telegram` al día siguiente del pago.
 - [ ] Si los workflows _Inscritos sin pagar_ y _Pagados_ no existen en Sender, créalos con el MCP como dice [Workflows](emails/README.md#workflows). Quedan como borrador.

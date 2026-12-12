@@ -59,11 +59,11 @@ Los emails de los **workflows** (00 y 04 a 09) se suben con el MCP de Sender, de
 
 ## Datos de cada persona en Sender
 
-| Campo  | Etiqueta     | Valores                                              |
-| ------ | ------------ | ---------------------------------------------------- |
-| Estado | `{{estado}}` | `Inscrito`, `Pagado`, `Vencido`                      |
-| Año    | `{{ano}}`    | Año de la edición, por ejemplo `2027`                |
-| Cupón  | `{{cupon}}`  | Código personal de pretix.eu para comprar la entrada |
+| Campo  | Etiqueta     | Valores                                                                                                                                                                        |
+| ------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Estado | `{{estado}}` | `Inscrito`, `Pagado`, `Vencido`                                                                                                                                                |
+| Año    | `{{ano}}`    | Año de la edición, por ejemplo `2027`                                                                                                                                          |
+| Cupón  | `{{cupon}}`  | Código personal de pretix.eu para comprar la entrada. Se rellena a mano al inscribir a cada persona. Los botones de 04 a 06 lo ponen en el enlace (`redeem?voucher={{cupon}}`) |
 
 **Importante:** el cupón se carga **antes** de cambiar el estado a `Inscrito`, porque ese cambio envía el email con el código. Si se hace al revés, el email sale con el código vacío.
 
@@ -177,19 +177,41 @@ Las fechas salen de `days_before_event` y están pensadas para que la apertura (
 
 **Al cerrar cada edición**, vacía el campo Estado de todo el mundo (o el segmento del año siguiente dejaría fuera a quien vino este año).
 
+## Cupones de pretix
+
+En pretix solo puede comprar la entrada quien tiene un cupón (_voucher_): uno por persona inscrita, de un solo uso. Se configura así, una vez por edición:
+
+1. **Cuota** (_Products → Quotas_): una sola con las plazas de la edición (por ejemplo 30) que incluya **las dos entradas**, la normal y la de apoyo. Así las dos comparten las plazas.
+2. **Cada entrada** (_Products_ → la entrada → _Availability_): marca **This product can only be bought using a voucher**. Quien entra sin cupón ve las entradas y su precio, pero no puede comprarlas. Para ocultarlas del todo, pon además la visibilidad en **Hide product if unavailable** (opcional).
+3. **Cupones** (_Vouchers → Create multiple new vouchers_):
+   - **Number:** tantos como plazas (por ejemplo 30). Pulsa **Generate random codes**.
+   - **Product:** la cuota del paso 1, no una entrada: así cada persona elige la normal o la de apoyo con el mismo cupón.
+   - **Maximum usages:** `1`.
+   - **Price effect:** _No effect_ (el precio es el de la entrada que elija).
+   - **Valid until:** vacío o el fin de la venta. El plazo de 7 días lo controla el workflow, no pretix.
+   - **Reserve ticket from quota** y **Allow to bypass quota:** sin marcar. La cuota ya limita las plazas.
+   - **Tag:** `inscripcion-AAAA`, para filtrarlos en la lista.
+4. Guarda y descarga la lista (**Download list** → `vouchers.csv`). La columna _Redeemed_ dice cuáles ya se usaron.
+
+Antes de abrir, comprueba en una ventana privada que sin cupón no se puede comprar ninguna entrada y que con el enlace `pretix_url` + `redeem?voucher=CÓDIGO` sí. Se puede probar en el modo test de la tienda, aunque el pago no se complete si el medio de pago no está habilitado en modo test. El recuadro para escribir un cupón en la portada de la tienda solo aparece cuando el evento ya tiene alguno.
+
+Los cupones de **beca** son aparte: otra tanda con su propio _Tag_ y un _Price effect_ con el descuento (por ejemplo _Reduce product price by (%)_). También sirven para comprar, porque llevan a las mismas entradas.
+
+Si faltan cupones, crea más con el mismo formulario. Si alguien deja vencer la reserva, **borra** su cupón en pretix (_Vouchers_ → el código → _Delete_): solo se puede borrar si no se ha usado.
+
 ## Proceso de inscripción
 
 Se hace a mano en el panel de Sender (_Subscribers_), persona por persona:
 
 1. La persona se inscribe en el formulario de Google del PyCamp.
 2. Búscala en Sender. Si no está, créala con su email (y su nombre, si lo tienes) y guárdala **sin** rellenar el Estado.
-3. Rellena su **Cupón** con un código de pretix sin usar y su **Año** con el de la edición. **Guarda.**
+3. Rellena su **Cupón** con un código de pretix sin usar (ver [Cupones de pretix](#cupones-de-pretix)) y su **Año** con el de la edición. **Guarda.** En pretix, pon su email en el _Comment_ de ese cupón: así se sabe de quién es cada código y cuáles quedan libres.
 4. Edítala otra vez y cambia su **Estado** a `Inscrito`. **Guarda.** → empieza el workflow _Inscritos sin pagar_ y le llega «Haz el pago» con su código.
 5. Cuando su compra aparezca en pretix, cambia su **Estado** a `Pagado` → sale del workflow anterior y empieza _Pagados_, que la añade al grupo **Asistentes AAAA**.
 
 Por qué en dos pasos (3 y 4): el workflow se dispara cuando el Estado _cambia_. Si el cupón se carga después, el email sale con el código vacío; y si se crea la persona ya con el Estado puesto, puede que Sender no lo cuente como un cambio y no se envíe nada.
 
-Si alguien deja vencer la reserva, el workflow pone su Estado en `Vencido`: anula su cupón en pretix para que no se pueda usar.
+Si alguien deja vencer la reserva, el workflow pone su Estado en `Vencido`: borra su cupón en pretix para que no se pueda usar y dale un código nuevo a la siguiente persona de la lista de espera.
 
 ## Probar un email antes de activarlo
 

@@ -19,7 +19,7 @@ Todavía estás a tiempo. Este es tu código:
 
 > Tu código: **{{cupon}}**
 
-[[Comprar mi entrada]](${pretix_url})
+[[Comprar mi entrada]](${pretix_url}redeem?voucher={{cupon}})
 
 ¿Tienes algún problema con el pago o con la tienda? Responde a este email y lo resolvemos juntos.
 
