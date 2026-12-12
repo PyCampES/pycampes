@@ -7,15 +7,13 @@ import {
   iconSocialLinkedin,
 } from "../../assets";
 import { Link } from "react-router-dom";
+import { editions } from "../../data/editions";
 import "./Footer.css";
+
+const EMAIL = "pycampes@gmail.com";
 
 function Footer() {
   const socialLinks = [
-    {
-      href: "mailto:pycampes@gmail.com",
-      icon: iconSocialMail,
-      label: "Email",
-    },
     {
       href: "https://t.me/pycampes",
       icon: iconSocialTelegram,
@@ -48,17 +46,40 @@ function Footer() {
             className="footer-logo"
           />
           <p className="footer-description">
-            Un evento anual de programación Python en un entorno natural único.
-            Comunidad, proyectos reales y aprendizaje colaborativo.
+            Cuatro días programando proyectos open source con la comunidad
+            Python, en una casa rural y con todo incluido. Sin ánimo de lucro.
           </p>
+          <a className="footer-email" href={`mailto:${EMAIL}`}>
+            <img src={iconSocialMail} alt="" />
+            {EMAIL}
+          </a>
         </div>
+
+        <nav className="footer-links" aria-label="El evento">
+          <h3>El evento</h3>
+          <ul>
+            <li>
+              <Link to="/event">Próximo PyCamp</Link>
+            </li>
+            <li>
+              <Link to="/faqs">Preguntas frecuentes</Link>
+            </li>
+            <li>
+              <Link to="/diversity">Código de conducta</Link>
+            </li>
+          </ul>
+        </nav>
 
         <nav className="footer-links" aria-label="Archivo">
           <h3>Archivo</h3>
           <ul>
-            <li>
-              <Link to="/previous-editions">Ediciones anteriores</Link>
-            </li>
+            {editions.map((item) => (
+              <li key={item.year}>
+                <Link to={`/previous-editions/${item.year}`}>
+                  PyCamp {item.year}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link to="/press">Se habla del PyCamp</Link>
             </li>
@@ -68,18 +89,14 @@ function Footer() {
         <div className="footer-social">
           <h3>Síguenos</h3>
           <div className="social-icons">
-            {socialLinks.map((social, index) => (
+            {socialLinks.map((social) => (
               <a
-                key={index}
+                key={social.label}
                 href={social.href}
                 className="social-icon"
                 aria-label={social.label}
-                target={social.href.startsWith("http") ? "_blank" : undefined}
-                rel={
-                  social.href.startsWith("http")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <img src={social.icon} alt="" />
               </a>
@@ -90,6 +107,16 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} PyCamp España</p>
+        <p>
+          Organiza{" "}
+          <a
+            href="https://es.python.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Python España
+          </a>
+        </p>
       </div>
     </footer>
   );
