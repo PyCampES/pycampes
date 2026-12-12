@@ -389,7 +389,6 @@ function Home() {
             text: "Preguntas frecuentes",
             to: "/faqs",
           }}
-          photo={editionPhoto("2026", "01")}
         />
       </main>
     </div>
