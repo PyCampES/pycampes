@@ -1,13 +1,14 @@
+/* Questions split by thin lines, without cards */
 .accordion-item {
   overflow: hidden;
-  transition: box-shadow 0.2s;
+  border-bottom: 1px solid var(--ui-border);
 
-  &:hover {
-    box-shadow: 0 4px 20px rgba(238, 231, 221, 1);
+  &:first-of-type {
+    border-top: 1px solid var(--ui-border);
   }
 
   & summary {
-    padding: var(--spacing-md) var(--spacing-lg);
+    padding: var(--spacing-md) 0;
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
@@ -19,10 +20,6 @@
     &::-webkit-details-marker {
       display: none;
     }
-
-    &:hover {
-      background: rgba(232, 243, 226, 0.3);
-    }
   }
 
   /* The question's text, not the + after it */
@@ -33,6 +30,10 @@
     font-weight: 700;
     line-height: 1.4;
     letter-spacing: -0.45px;
+  }
+
+  & summary:hover span:not(.accordion-toggle) {
+    color: var(--brand-green-medium);
   }
 }
 
@@ -77,7 +78,7 @@
 
 /* The answer's text lines up with the question's, after the icon */
 .accordion-answer {
-  padding: 0 var(--spacing-lg) var(--spacing-md);
+  padding: 0 0 var(--spacing-md);
   animation: slideDown 0.3s ease;
 
   & p,

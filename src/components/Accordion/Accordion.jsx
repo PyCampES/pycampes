@@ -25,7 +25,7 @@ function Accordion({ name, icon, items, openFirst = false }) {
       id={id && `faq-${id}`}
       name={name}
       open={openFirst && index === 0}
-      className="card accordion-item"
+      className="accordion-item"
     >
       <summary>
         <img src={icon} alt="" className="accordion-icon" />
