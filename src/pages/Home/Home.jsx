@@ -15,12 +15,11 @@ import {
   photoDemo2024,
   photoSelfie2026,
   photoSharedTable2024,
+  photoGroup,
 } from "../../assets";
 import { edition } from "../../data/edition";
 import { editions } from "../../data/editions";
 import "./Home.css";
-
-const groupPhoto = `${import.meta.env.BASE_URL}images/pycamp-group-photo.jpg`;
 
 // A photo of a past edition's page: editions/<year>/<NN>.webp (see
 // src/data/editions.js).
@@ -189,7 +188,14 @@ function Home() {
             </div>
 
             <div className="hero-image">
-              <img src={groupPhoto} alt="PyCamp en acción" />
+              {/* The largest image on first load: fetch it before the rest */}
+              <img
+                src={photoGroup}
+                alt="PyCamp en acción"
+                width="1200"
+                height="780"
+                fetchPriority="high"
+              />
               {/* Says at a glance that the next edition has a date */}
               {edition.dates && (
                 <Link to="/event" className="hero-next">
@@ -353,7 +359,7 @@ function Home() {
                     rel="noopener noreferrer"
                   >
                     <span className="sponsor-label">{sponsor.category}</span>
-                    <img src={sponsor.logo} alt="" />
+                    <img src={sponsor.logo} alt="" loading="lazy" />
                     <span className="sponsor-name">{sponsor.name}</span>
                   </a>
                 </li>
