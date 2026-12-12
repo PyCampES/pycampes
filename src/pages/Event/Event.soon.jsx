@@ -18,29 +18,33 @@ function Event() {
   const ticketIncludes = [
     {
       icon: iconHome,
-      title: "Alojamiento 4 días y 3 noches",
+      title: "Alojamiento",
+      subtitle: "4 días y 3 noches, en habitaciones compartidas",
     },
     {
       icon: iconCroissant,
       title: "Pensión completa",
-      subtitle: "desayuno, comida, merienda y cena",
+      subtitle: "Desayuno, comida, merienda y cena",
     },
     {
       icon: iconTrain,
-      title: "Transporte ida/vuelta desde la estación más cercana",
+      title: "PyBus de ida y vuelta",
+      subtitle: "Desde la estación más cercana",
     },
     {
       icon: iconWifi,
-      title: "Conexión a internet y espacios cerrados para concentrarse",
+      title: "Internet",
+      subtitle: "Y espacios cerrados para concentrarse",
     },
     {
       icon: iconTrees,
-      title: "Acceso a todos los espacios verdes del recinto",
+      title: "Naturaleza",
+      subtitle: "Todos los espacios verdes del recinto",
     },
     {
       icon: iconPuzzle,
-      title: "Actividades complementarias",
-      subtitle: "juegos de rol y de mesa, truco, basket, ping pong...",
+      title: "Actividades",
+      subtitle: "Juegos de rol y de mesa, basket, ping pong…",
     },
   ];
 
