@@ -335,23 +335,6 @@
   margin: 0 auto var(--spacing-md);
 }
 
-.project-idea-steps {
-  max-width: 34.5rem;
-  margin: 0 auto var(--spacing-lg);
-  padding-left: 1.25rem;
-  text-align: left;
-  color: var(--text-muted);
-  line-height: 1.6;
-
-  & li + li {
-    margin-top: var(--spacing-sm);
-  }
-
-  & strong {
-    color: var(--text-primary);
-  }
-}
-
 .section-note {
   color: var(--text-muted);
   font-size: var(--font-size-sm);
