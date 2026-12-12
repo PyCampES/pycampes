@@ -21,11 +21,10 @@ La venta se hace en pretix y solo se puede comprar con un **código personal**. 
 
 Para comprar tu entrada:
 
-1. Entra en la tienda del PyCamp con el botón de abajo.
-2. Introduce tu código cuando te lo pida.
-3. Completa tus datos y paga con cualquiera de los medios disponibles.
+1. Entra en la tienda del PyCamp con el botón de abajo: tu código ya va puesto. Si la tienda te lo pide, cópialo en el campo del código.
+2. Elige tu entrada, completa tus datos y paga con cualquiera de los medios disponibles.
 
-[[Comprar mi entrada]](${pretix_url})
+[[Comprar mi entrada]](${pretix_url}redeem?voucher={{cupon}})
 
 PyCamp es un evento sin ánimo de lucro: el precio de la entrada cubre solo lo que cuesta organizarlo.
 

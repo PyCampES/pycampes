@@ -19,7 +19,7 @@ Recuerda que necesitas tu código personal:
 
 > Tu código: **{{cupon}}**
 
-[[Comprar mi entrada]](${pretix_url})
+[[Comprar mi entrada]](${pretix_url}redeem?voucher={{cupon}})
 
 Si ya la compraste en las últimas horas, puedes ignorar este email: estamos actualizando la lista y en breve te llegará la confirmación.
 
