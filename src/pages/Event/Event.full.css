@@ -316,6 +316,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 36rem));
   justify-content: center;
+  align-items: center;
   gap: var(--spacing-xl);
 
   @media (max-width: 64em) {
