@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
+import EditionsRow from "../../components/EditionsRow/EditionsRow";
 import PhotoGallery from "../../components/PhotoGallery/PhotoGallery";
 import { iconCalendar, iconMapPin, iconArrowRight } from "../../assets";
 import { editions } from "../../data/editions";
@@ -9,10 +10,9 @@ import "./PastEdition.css";
 
 // All editions in a row, oldest first, to jump between them. The one on the
 // page is highlighted, and the last item goes to the edition being organized.
-// The page shows it twice: under the intro and at the end.
-function Timeline({ edition, label }) {
+function Timeline({ edition }) {
   return (
-    <nav className="past-edition-timeline" aria-label={label}>
+    <nav className="past-edition-timeline" aria-label="Ediciones">
       <div className="container">
         <ol>
           {[...editions].reverse().map((item) => (
@@ -99,7 +99,7 @@ function PastEdition({ year }) {
           </div>
         </section>
 
-        <Timeline edition={edition} label="Ediciones" />
+        <Timeline edition={edition} />
 
         <section className="past-edition-photos">
           <div className="container">
@@ -112,7 +112,16 @@ function PastEdition({ year }) {
 
         <Projects edition={edition} />
 
-        <Timeline edition={edition} label="Ediciones (final de la página)" />
+        <section className="past-edition-others">
+          <div className="container">
+            <h2 id="otras-ediciones" className="past-edition-heading">
+              Otras ediciones
+            </h2>
+            <EditionsRow
+              editions={editions.filter((item) => item !== edition)}
+            />
+          </div>
+        </section>
 
         <CTA
           id="apuntate"
