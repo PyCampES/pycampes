@@ -75,6 +75,13 @@ function Diversity() {
     },
   ];
 
+  // Quien prefiera no escribir a una dirección compartida puede hablar
+  // directamente con una persona del equipo.
+  const organizers = [
+    { name: "Manuel", email: "manuel@pycamp.es" },
+    { name: "Johanna", email: "johanna@pycamp.es" },
+  ];
+
   return (
     <div className="diversity">
       <main>
@@ -185,6 +192,21 @@ function Diversity() {
               <img src={iconMail} alt="" />
               <span>info@pycamp.es</span>
             </a>
+
+            <p className="report-or">
+              O escribe directamente a una de las personas que lo organizan:
+            </p>
+            <ul className="report-people">
+              {organizers.map((person) => (
+                <li key={person.email}>
+                  <span className="report-photo" aria-hidden="true">
+                    {person.name[0]}
+                  </span>
+                  <strong>{person.name}</strong>
+                  <a href={`mailto:${person.email}`}>{person.email}</a>
+                </li>
+              ))}
+            </ul>
 
             <p className="report-reference">
               PyCamp España ha decidido utilizar el{" "}

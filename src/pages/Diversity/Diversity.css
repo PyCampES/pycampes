@@ -272,6 +272,49 @@
   }
 }
 
+.report-or {
+  color: var(--text-muted);
+  margin-top: var(--spacing-sm);
+}
+
+.report-people {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-lg);
+
+  & li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  & a {
+    color: var(--accent-campfire);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.report-photo {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-accent);
+  color: var(--text-muted);
+  font-size: var(--font-size-3xl);
+}
+
 .report-reference {
   color: var(--text-muted);
   font-size: var(--font-size-sm);
