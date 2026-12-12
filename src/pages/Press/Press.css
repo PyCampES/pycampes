@@ -11,16 +11,6 @@
   text-align: center;
 }
 
-.press-eyebrow {
-  display: block;
-  margin-bottom: var(--spacing-xs);
-  color: var(--brand-green-medium);
-  font-size: var(--font-size-sm);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .press-description {
   color: var(--text-muted);
   font-size: var(--font-size-lead);
