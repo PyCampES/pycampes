@@ -17,7 +17,6 @@ import {
   iconTrees,
   iconPuzzle,
   iconBulb,
-  iconCheckCircleOrange,
   venueAerial,
   venueAerialSmall,
   venueSeaView,
@@ -342,36 +341,8 @@ function Event() {
           </div>
         </section>
 
-        {/* Once registration opens, a box like the newsletter one, in the
-            same place. */}
-        {registrationForm && (
-          <section className="newsletter registration-box">
-            <div className="newsletter-container">
-              <div className="newsletter-text">
-                <div className="newsletter-icon">
-                  <img src={iconCheckCircleOrange} alt="" />
-                </div>
-                <h2 id="inscripcion" className="newsletter-title">
-                  La inscripción está abierta
-                </h2>
-                <p className="newsletter-description">
-                  {price} con todo incluido: alojamiento, pensión completa y
-                  PyBus. Plazas limitadas a {maxAttendees} personas.
-                </p>
-              </div>
-              <div className="newsletter-action">
-                <Button variant="primary" href={registrationForm}>
-                  ¡Reservar ya mi entrada!
-                </Button>
-                <p className="newsletter-legal">
-                  Rellenas el formulario de inscripción y te enviamos por email
-                  tu código para comprar la entrada.
-                </p>
-              </div>
-            </div>
-          </section>
-        )}
-
+        {/* Only until registration opens: then the price card already has
+            the button to book. */}
         {!registrationForm && (
           <NewsletterForm
             title="Te avisamos cuando abra la inscripción"

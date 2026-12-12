@@ -23,25 +23,6 @@
   padding-top: 0;
 }
 
-.registration-box {
-  & .newsletter-action {
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  /* Normal size on narrow screens, so the text fits in one line. */
-  & .btn {
-    font-size: var(--font-size-xl);
-    padding: 1rem 2.75rem;
-
-    @media (max-width: 48em) {
-      font-size: var(--font-size-lg);
-      padding: 0.75rem 2rem;
-    }
-  }
-}
-
 /* Cuándo, Dónde and the price card in a row: what people need to decide,
    in one look. One column on narrow screens. Without a price, the two
    cards side by side, as below. */
