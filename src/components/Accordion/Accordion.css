@@ -2,6 +2,8 @@
 .accordion-item {
   overflow: hidden;
   border-bottom: 1px solid var(--ui-border);
+  /* Also for the questions without an id, when they scroll into view */
+  scroll-margin-top: calc(var(--navbar-height) + var(--spacing-md));
 
   &:first-of-type {
     border-top: 1px solid var(--ui-border);
