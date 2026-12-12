@@ -17,7 +17,6 @@ export { default as iconBulb } from "./icons/bulb.svg";
 export { default as iconCalendar } from "./icons/calendar.svg";
 export { default as iconCamera } from "./icons/camera.svg";
 export { default as iconCheckCircle } from "./icons/check-circle.svg";
-export { default as iconCheckCircleOrange } from "./icons/check-circle-orange.svg";
 export { default as iconClock } from "./icons/clock.svg";
 export { default as iconCode } from "./icons/code.svg";
 export { default as iconCroissant } from "./icons/croissant.svg";
