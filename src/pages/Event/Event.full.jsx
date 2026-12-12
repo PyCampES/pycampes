@@ -57,12 +57,19 @@ const quickFaqs = [
 
 const subscribeToNothing = () => () => {};
 
+// Checks the clock every minute, so a page left open before registration
+// opens shows the buttons without reloading.
+const subscribeToClock = (callback) => {
+  const timer = setInterval(callback, 60 * 1000);
+  return () => clearInterval(timer);
+};
+
 // Whether registration is open at opensAt (an ISO date, or null for already
 // open). The static build and hydration use the server value (closed unless
 // opensAt is null), so they match; then the visitor's clock decides.
 function useRegistrationOpen(opensAt) {
   return useSyncExternalStore(
-    subscribeToNothing,
+    opensAt ? subscribeToClock : subscribeToNothing,
     () => !opensAt || Date.now() >= Date.parse(opensAt),
     () => !opensAt
   );
