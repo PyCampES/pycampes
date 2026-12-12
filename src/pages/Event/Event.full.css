@@ -48,11 +48,15 @@
 .event-overview.with-price {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  /* The rows of the info cards (see .info-card); if the price card is
+     taller, the extra space goes under the descriptions */
+  grid-template-rows: auto auto auto 1fr;
   gap: var(--spacing-lg);
   margin-bottom: var(--spacing-lg);
 
   @media (max-width: 64em) {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
   }
 
   & .event-info-cards {
@@ -61,6 +65,7 @@
 
   & .price-card {
     max-width: none;
+    grid-row: span 4;
   }
 }
 
@@ -75,9 +80,16 @@
   }
 }
 
+/* Icon, title, highlight and description on rows shared with the card next
+   to it (subgrid), so both descriptions start at the same height even when
+   one highlight takes two lines */
 .info-card {
   padding: var(--spacing-md);
   text-align: left;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
 
   & h3 {
     font-size: var(--font-size-xl);
