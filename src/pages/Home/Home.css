@@ -421,6 +421,51 @@
 }
 
 /* Past editions: the numbers, then one photo per edition */
+/* Quotes from people who came: a flat list, no cards */
+.testimonials {
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.testimonials-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-lg);
+  text-align: center;
+
+  @media (max-width: 48em) {
+    grid-template-columns: 1fr;
+  }
+
+  /* A big green quotation mark over each quote */
+  & li::before {
+    content: "“";
+    display: block;
+    height: 3.2rem;
+    font-family: "Yeseva One", serif;
+    font-size: 6rem;
+    line-height: 0.8;
+    color: var(--brand-green-medium);
+  }
+
+  & blockquote {
+    font-family: "Yeseva One", serif;
+    font-size: var(--font-size-xl);
+    line-height: 1.4;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  & p {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  & a {
+    color: var(--brand-green-medium);
+  }
+}
+
 .home-editions {
   background: var(--brand-green-medium);
   color: var(--text-inverse);
