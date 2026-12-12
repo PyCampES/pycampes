@@ -93,3 +93,7 @@ export const editionPhotoFiles = import.meta.glob(
   "./images/editions/*/*.webp",
   { eager: true, import: "default" }
 );
+
+// Organizers' faces for the code of conduct, cut from experience/2026-selfie.webp.
+export { default as photoManuel } from "./images/organizers/manuel.webp";
+export { default as photoJohanna } from "./images/organizers/johanna.webp";

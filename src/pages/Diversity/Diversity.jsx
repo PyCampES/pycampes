@@ -10,6 +10,8 @@ import {
   iconDangerTriangle,
   iconMail,
   iconExternalLinkGreen,
+  photoManuel,
+  photoJohanna,
 } from "../../assets";
 import "./Diversity.css";
 
@@ -73,6 +75,13 @@ function Diversity() {
       answer:
         "Si un participante se comportara de forma que violase el Código de Conducta, los organizadores de la conferencia podrían tomar las medidas que ellos consideren adecuadas, incluyendo el apercibimiento o expulsión de la conferencia, sin derecho a reembolso.",
     },
+  ];
+
+  // Quien prefiera no escribir a una dirección compartida puede hablar
+  // directamente con una persona del equipo.
+  const organizers = [
+    { name: "Johanna", email: "johanna@pycamp.es", photo: photoJohanna },
+    { name: "Manuel", email: "manuel@pycamp.es", photo: photoManuel },
   ];
 
   return (
@@ -185,6 +194,19 @@ function Diversity() {
               <img src={iconMail} alt="" />
               <span>info@pycamp.es</span>
             </a>
+
+            <p className="report-or">
+              O escribe directamente a una de las personas que lo organizan:
+            </p>
+            <ul className="report-people">
+              {organizers.map((person) => (
+                <li key={person.email}>
+                  <img className="report-photo" src={person.photo} alt="" />
+                  <strong>{person.name}</strong>
+                  <a href={`mailto:${person.email}`}>{person.email}</a>
+                </li>
+              ))}
+            </ul>
 
             <p className="report-reference">
               PyCamp España ha decidido utilizar el{" "}
