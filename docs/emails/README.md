@@ -199,6 +199,18 @@ Los cupones de **beca** son aparte: otra tanda con su propio _Tag_ y un _Price e
 
 Si faltan cupones, crea más con el mismo formulario. Si alguien deja vencer la reserva, **borra** su cupón en pretix (_Vouchers_ → el código → _Delete_): solo se puede borrar si no se ha usado.
 
+### La tienda de pretix
+
+Lo que se configuró en 2027 (tienda `pretix_url`, organizador _python-spain_). Al preparar la edición siguiente, revisa cada punto:
+
+- **Dos entradas**, en este orden: **Entrada normal** (`price`) y **Entrada de apoyo** (`support_price`). Los nombres tienen que coincidir con los del email `04-haz-el-pago`, que habla de «la normal» y «la entrada de apoyo».
+- **Descripciones:** la normal dice qué incluye (alojamiento de 4 días y 3 noches, pensión completa, PyBus de ida y vuelta desde Barcelona) y que PyCamp es sin ánimo de lucro y el precio cubre solo los costes. La de apoyo dice que incluye exactamente lo mismo y que lo que se aporta de más cubre gastos y ayuda a que vengan más personas.
+- **Precios con IVA incluido** (21 %).
+- **Fecha, hora de inicio y fin y lugar** del evento: los de `edition.toml`.
+- **Factura:** se pide en pretix al comprar, no en el formulario de inscripción.
+- **Modo test:** para probar la compra con un cupón. Al terminar, borra los pedidos de prueba (gastan el cupón y ocupan plaza) y pasa la tienda a **producción**. El último paso es activar la venta.
+- **Avisos de pago para el equipo:** pretix solo escribe al comprador. Cada organizador activa en su cuenta (su nombre arriba a la derecha → _Notifications_) los emails de **Order marked as paid** (y, si quiere, **Order placed**) para el evento. Con ese email se cambia el Estado de la persona a `Pagado` en Sender (ver [Proceso de inscripción](#proceso-de-inscripción)).
+
 ## Proceso de inscripción
 
 La persona rellena el formulario de Google (desde el botón de reserva de la web), recibe el email «Haz el pago» con su código, pulsa «Comprar mi entrada» (el código ya va en el enlace) y paga en pretix. Lo demás se hace a mano, persona por persona, en el panel de Sender (_Subscribers_). Hay un resumen de estos pasos en una tarjeta de la columna _Info_ del tablero de Trello de la edición.
