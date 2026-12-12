@@ -231,10 +231,10 @@
 
   & h3 {
     font-size: var(--font-size-xl);
-    color: var(--text-muted);
   }
 
   & s {
+    font-weight: 600;
     text-decoration-color: var(--brand-green-medium);
     text-decoration-thickness: 2px;
   }

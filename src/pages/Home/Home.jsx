@@ -32,16 +32,23 @@ const projectCount = editions.reduce(
   0
 );
 
-// What the PyCamp is not, crossed out: the first things people compare it to
+// What the PyCamp is, each next to the first thing people compare it to,
+// crossed out: the positive first, so the section doesn't open with a "no"
 const notThis = [
-  { name: "Conferencia", text: "No hay charlas ni ponentes." },
   {
-    name: "Hackathon",
-    text: "No hay jurado ni prisas: se programa por gusto.",
+    title: "Gente programando junta",
+    name: "Conferencia",
+    text: "No hay charlas ni ponentes.",
   },
   {
+    title: "Proyectos por gusto",
+    name: "Hackathon",
+    text: "No hay jurado ni prisas.",
+  },
+  {
+    title: "Aprender al lado de otras personas",
     name: "Curso",
-    text: "Se aprende programando al lado de otras personas, no en un aula.",
+    text: "No hay aula ni profesor.",
   },
 ];
 
@@ -234,13 +241,13 @@ function Home() {
               {notThis.map((item) => (
                 <li key={item.name}>
                   <span className="not-this-mark" aria-hidden="true">
-                    ✕
+                    ✓
                   </span>
                   <div>
-                    <h3>
-                      <s>{item.name}</s>
-                    </h3>
-                    <p>{item.text}</p>
+                    <h3>{item.title}</h3>
+                    <p>
+                      <s>{item.name}</s> {item.text}
+                    </p>
                   </div>
                 </li>
               ))}
