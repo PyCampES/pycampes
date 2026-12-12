@@ -12,7 +12,15 @@
       "mcp__sender__create_subscriber",
       "mcp__sender__update_subscriber",
       "mcp__sender__subscribe_subscribers",
-      "mcp__sender__unsubscribe_subscribers"
+      "mcp__sender__unsubscribe_subscribers",
+      "mcp__Sender_net__create_subscriber",
+      "mcp__Sender_net__update_subscriber",
+      "mcp__Sender_net__subscribe_subscribers",
+      "mcp__Sender_net__unsubscribe_subscribers",
+      "mcp__claude_ai_Sender_net__create_subscriber",
+      "mcp__claude_ai_Sender_net__update_subscriber",
+      "mcp__claude_ai_Sender_net__subscribe_subscribers",
+      "mcp__claude_ai_Sender_net__unsubscribe_subscribers"
     ]
   },
   "enabledMcpjsonServers": ["sender"],
@@ -29,7 +37,7 @@
         ]
       },
       {
-        "matcher": "mcp__sender__.*",
+        "matcher": "mcp__(sender|Sender_net|claude_ai_Sender_net)__.*",
         "hooks": [
           {
             "type": "command",
