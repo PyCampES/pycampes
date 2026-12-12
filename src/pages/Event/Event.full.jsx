@@ -383,7 +383,7 @@ function Event() {
           <div className="container venue-container">
             <p className="eyebrow">El lugar</p>
             <h2 id="can-masriera" className="section-title">
-              Conoce Can Masriera
+              Conoce <span className="highlight">Can Masriera</span>
             </h2>
             <p className="section-subtitle">
               Bosque, vistas al mar y una masía con todo lo necesario para
