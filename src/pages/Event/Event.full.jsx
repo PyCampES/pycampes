@@ -284,6 +284,7 @@ function Event() {
       <main>
         <section className="page-fade event-intro">
           <div className="container event-intro-container">
+            <p className="eyebrow">Próxima edición</p>
             <h1 className="page-title event-main-title">
               PyCamp <span className="highlight">{year}</span>
             </h1>
@@ -380,6 +381,7 @@ function Event() {
 
         <section className="venue-section">
           <div className="container venue-container">
+            <p className="eyebrow">El lugar</p>
             <h2 id="can-masriera" className="section-title">
               Conoce Can Masriera
             </h2>
@@ -394,8 +396,9 @@ function Event() {
 
         <section className="ticket-section">
           <div className="container ticket-container">
+            <p className="eyebrow">¿Qué incluye la entrada?</p>
             <h2 id="que-incluye" className="section-title">
-              ¿Qué incluye la entrada?
+              Todo incluido, <span className="highlight">de verdad</span>
             </h2>
             <p className="section-subtitle">
               Todo lo que necesitas para centrarte en lo importante: programar,
@@ -451,10 +454,9 @@ function Event() {
           <div className="container roadmap-container">
             {/* Two lines, like "¿Vienes sin conocer a nadie? / Como casi
                 todos." on the home page */}
+            <p className="eyebrow">Un día en el PyCamp</p>
             <h2 id="un-dia" className="section-title">
-              Un día en el PyCamp
-              <br />
-              <span className="highlight">Nada es obligatorio</span>
+              Nada es <span className="highlight">obligatorio</span>
             </h2>
             <p className="section-subtitle">
               Llegamos el primer día por la mañana y nos vamos el último por la

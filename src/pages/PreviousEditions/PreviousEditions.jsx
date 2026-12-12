@@ -36,8 +36,10 @@ function PreviousEditions() {
       <main className="page-fade">
         <section className="editions-hero">
           <div className="container editions-hero-container">
+            <p className="eyebrow">Ediciones anteriores</p>
             <h1 className="page-title">
-              Ediciones <span className="highlight">Anteriores</span>
+              {editions.length} ediciones,{" "}
+              <span className="highlight">muchas historias</span>
             </h1>
             <p className="editions-description">
               Descubre todo lo que vivimos en ediciones pasadas
@@ -91,8 +93,9 @@ function PreviousEditions() {
 
         <section className="projects">
           <div className="container projects-container">
+            <p className="eyebrow">Proyectos de la comunidad</p>
             <h2 id="proyectos" className="projects-title">
-              Proyectos de la comunidad
+              Nacieron en un <span className="highlight">PyCamp</span>
             </h2>
             <p className="projects-description">
               Proyectos propuestos por los participantes y desarrollados en

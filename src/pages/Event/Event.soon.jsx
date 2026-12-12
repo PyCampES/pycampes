@@ -77,6 +77,7 @@ function Event() {
       <main>
         <section className="page-fade event-intro">
           <div className="container event-intro-container">
+            <p className="eyebrow">Próxima edición</p>
             <h1 className="page-title event-main-title">
               PyCamp <span className="highlight">2027</span>
             </h1>
@@ -93,8 +94,9 @@ function Event() {
         {/* Ticket Section (no price card) */}
         <section className="ticket-section">
           <div className="container ticket-container">
+            <p className="eyebrow">¿Qué incluye la entrada?</p>
             <h2 id="que-incluye" className="section-title">
-              ¿Qué incluye la entrada?
+              Todo incluido, <span className="highlight">de verdad</span>
             </h2>
             <p className="section-subtitle">
               Todo lo que necesitas para centrarte en lo importante: programar,

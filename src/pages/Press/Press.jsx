@@ -121,6 +121,7 @@ function Press() {
       <main className="page-fade">
         <section className="press-hero">
           <div className="container press-hero-container">
+            <p className="eyebrow">Artículos y charlas</p>
             <h1 className="page-title">
               Se habla del <span className="highlight">PyCamp</span>
             </h1>

@@ -78,6 +78,25 @@ button {
   margin-bottom: var(--spacing-md);
 }
 
+/* Small label above a title: the title says the message, the label what the
+   section is about ("¿Qué es el PyCamp?" over "Un fin de semana largo…") */
+.eyebrow {
+  display: block;
+  /* Centered like most titles; a page with a left-aligned title sets left */
+  text-align: center;
+  margin-bottom: var(--spacing-xs);
+  color: var(--brand-green-medium);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  /* A link to the title shows the label too */
+  & + [id] {
+    scroll-margin-top: calc(var(--navbar-height) + var(--spacing-md) + 2rem);
+  }
+}
+
 .highlight {
   color: var(--brand-green-medium);
 }
