@@ -46,19 +46,20 @@
   }
 }
 
-/* With a photo: the same full-width band, text on the left and the photo
-   filling the right half up to the screen's edge */
+/* With a photo: the same full-width band, text on the left and the photo on
+   the right, inside the page's container */
 .cta-with-photo {
-  padding: 0;
+  /* Same height as the band without a photo: the section's padding, and the
+     photo only as tall as the text */
 
   & .cta-container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.3fr 1fr;
     max-width: none;
     padding: 0;
     text-align: left;
 
-    @media (max-width: 56em) {
+    @media (max-width: 64em) {
       grid-template-columns: 1fr;
     }
   }
@@ -66,11 +67,11 @@
   /* The text starts where the page's container does */
   & .cta-text {
     align-self: center;
-    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xl)
+    padding: 0 var(--spacing-xl) 0
       max(var(--spacing-md), calc((100vw - 86rem) / 2 + var(--spacing-md)));
 
-    @media (max-width: 48em) {
-      padding: var(--spacing-lg) var(--spacing-md);
+    @media (max-width: 64em) {
+      padding: 0 var(--spacing-md);
     }
   }
 
@@ -90,9 +91,19 @@
     }
   }
 
+  /* Rounded, inside the band. On one column it's left out, so the band is
+     as tall as the others there too. */
   & .cta-photo {
-    min-height: 18rem;
+    margin-right: max(
+      var(--spacing-md),
+      calc((100vw - 86rem) / 2 + var(--spacing-md))
+    );
+    border-radius: var(--radius-lg);
     overflow: hidden;
+
+    @media (max-width: 64em) {
+      display: none;
+    }
   }
 
   /* Zoomed in on the people: less sky and ground */
