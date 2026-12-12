@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { logoPycampWhite } from "../../assets";
 import "./Navbar.css";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -13,10 +12,6 @@ function Navbar() {
 
   const closeMenu = () => {
     setIsMenuOpen(false);
-  };
-
-  const isActive = (path) => {
-    return location.pathname === path;
   };
 
   return (
@@ -37,42 +32,44 @@ function Navbar() {
           <span></span>
         </button>
 
+        {/* NavLink marca "active" en el navegador y acepta la barra final
+            (/previous-editions/), así el HTML estático y React coinciden. */}
         <ul className={`navbar-links ${isMenuOpen ? "active" : ""}`}>
           <li>
-            <Link
+            <NavLink
               to="/event"
-              className={`navbar-link ${isActive("/event") ? "active" : ""}`}
+              className="navbar-link"
               onClick={closeMenu}
             >
               Próxima edición
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/previous-editions"
-              className={`navbar-link ${isActive("/previous-editions") ? "active" : ""}`}
+              className="navbar-link"
               onClick={closeMenu}
             >
               Ediciones anteriores
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/faqs"
-              className={`navbar-link ${isActive("/faqs") ? "active" : ""}`}
+              className="navbar-link"
               onClick={closeMenu}
             >
               Preguntas frecuentes
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/diversity"
-              className={`navbar-link ${isActive("/diversity") ? "active" : ""}`}
+              className="navbar-link"
               onClick={closeMenu}
             >
               Código de conducta
-            </Link>
+            </NavLink>
           </li>
           <li>
             <Link
