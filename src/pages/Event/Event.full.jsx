@@ -334,15 +334,10 @@ function Event() {
               {priceCard}
             </div>
 
-            {registrationForm ? (
+            {registrationForm && (
               <p className="event-subtitle">
                 Ya abrimos la inscripción. Reserva tu plaza antes de que se
                 agoten.
-              </p>
-            ) : (
-              <p className="event-subtitle">
-                Muy pronto abrimos la inscripción. Suscríbete a nuestra
-                newsletter y te avisamos.
               </p>
             )}
           </div>

@@ -12,15 +12,10 @@
   margin: 0 auto var(--spacing-lg);
 }
 
-/* The intro ends with a subtitle, followed by the newsletter form (before
-   registration opens) or the registration box (after): keep them together
-   instead of adding up three gaps. */
+/* Once registration opens the intro ends with a subtitle: the section's
+   padding is enough space below it. */
 .event-intro-container > .event-subtitle:last-child {
   margin-bottom: 0;
-}
-
-.event-intro + .newsletter {
-  padding-top: 0;
 }
 
 /* Cuándo, Dónde and the price card in a row: what people need to decide,
@@ -133,7 +128,9 @@
   padding: var(--spacing-xl) var(--spacing-md);
 }
 
-.venue-section + .ticket-section {
+/* Before registration opens the newsletter goes between them: same gap. */
+.venue-section + .ticket-section,
+.venue-section + .newsletter + .ticket-section {
   padding-top: 0;
 }
 
