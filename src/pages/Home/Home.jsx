@@ -60,7 +60,7 @@ function Home() {
       alt: "Un participante pega un pósit en el tablero de proyectos",
       title: "Armamos el tablero",
       description:
-        "Quien quiere propone su idea y cada persona vota en qué proyectos quiere estar.",
+        "Quien quiere propone su idea antes de llegar, y el primer día votamos en qué proyectos estar.",
     },
     {
       photo: photoWhiteboard2023,

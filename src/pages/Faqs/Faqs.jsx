@@ -107,10 +107,14 @@ function Faqs() {
       answer: (
         <>
           <p>
-            Los proyectos los proponen los propios asistentes en la charla de
-            apertura del primer día. Pueden ser issues de un proyecto open
-            source, prototipos nuevos, talleres de hardware o electrónica, e
-            incluso actividades fuera del ordenador como caminatas o talleres no
+            Los proyectos los proponen los propios asistentes. Antes del evento
+            se envían con el{" "}
+            <Link to="/event#idea-de-proyecto">formulario de proyectos</Link>,
+            para que el resto pueda mirarlos e instalar lo necesario, y en la
+            charla de apertura del primer día cada quien presenta el suyo en un
+            par de minutos. Pueden ser issues de un proyecto open source,
+            prototipos nuevos, talleres de hardware o electrónica, e incluso
+            actividades fuera del ordenador como caminatas o talleres no
             técnicos.
           </p>
           <p>
@@ -548,7 +552,7 @@ function Faqs() {
           }
           primaryButton={{
             text: "Escríbenos",
-            href: "mailto:pycampes@gmail.com",
+            href: "mailto:info@pycamp.es",
           }}
           secondaryButton={{
             text: "Ver próximo PyCamp",

@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 import { editions } from "../../data/editions";
 import "./Footer.css";
 
-const EMAIL = "pycampes@gmail.com";
+const EMAIL = "info@pycamp.es";
 
 function Footer() {
   const socialLinks = [

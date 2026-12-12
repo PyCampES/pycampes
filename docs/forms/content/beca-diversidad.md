@@ -38,7 +38,7 @@ form: "1aM55Vt1--UVdWxNUn8Ki8O39JnBEdlLMmXYdm4_suU4"
 
 **2. Correo electrónico** _(texto corto, obligatoria)_
 
-> Usa el mismo email que en el formulario de inscripción. Te escribiremos a esta dirección desde ${contact_email} (agrégalo a tus contactos para evitar que termine en SPAM).
+> Usa el mismo email que en el formulario de inscripción. Te escribiremos a esta dirección: si no ves nuestra respuesta, mira en la carpeta de spam.
 
 **3. Contacto alternativo (teléfono)** _(texto corto, opcional, valida: «Teléfono inválido (solo acepta "+" y números)»)_
 
