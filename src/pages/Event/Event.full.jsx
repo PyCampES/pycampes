@@ -393,10 +393,16 @@ function Event() {
                     Evento sin ánimo de lucro: el precio cubre solo lo que
                     cuesta organizarlo
                   </p>
-                  {registrationForm && (
+                  {registrationForm ? (
                     <Button variant="primary" href={registrationForm}>
                       ¡Reservar ya mi entrada!
                     </Button>
+                  ) : (
+                    // Before registration opens: to the newsletter form
+                    // above, which tells when it opens.
+                    <a href="#newsletter" className="btn btn-primary">
+                      Avísame cuando abra
+                    </a>
                   )}
                 </div>
               )}
