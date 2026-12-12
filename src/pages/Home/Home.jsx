@@ -368,11 +368,7 @@ function Home() {
 
         <CTA
           id="apuntate"
-          title={
-            edition.dates
-              ? `¿Te apuntas al PyCamp ${edition.year}?`
-              : "¿Te apuntas al próximo PyCamp?"
-          }
+          title="¿Te apuntas al próximo PyCamp?"
           description={
             <>
               Descubre las fechas, el lugar y todo lo que incluye la próxima
