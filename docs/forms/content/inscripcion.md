@@ -100,20 +100,7 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 
 > Alergias serias, accesibilidad, necesidades especiales, o cualquier cosa que nos ayude a que pases unos buenos días.
 
-### Facturación
-
-**14. ¿Necesitas factura?** _(una opción, obligatoria)_
-
-- Sí
-- No
-
-**15. Nombre y apellidos, razón o denominación social** _(texto corto, opcional)_
-
-**16. Número de identificación fiscal (NIF)** _(texto corto, opcional)_
-
-**17. Domicilio fiscal** _(texto corto, opcional)_
-
-**18. Condiciones** _(varias opciones, obligatoria, valida: «Debes seleccionar todas las opciones.»)_
+**14. Condiciones** _(varias opciones, obligatoria, valida: «Debes seleccionar todas las opciones.»)_
 
 - Soy mayor de edad
 - He leído y acepto el Código de Conducta (${code_of_conduct_url})
