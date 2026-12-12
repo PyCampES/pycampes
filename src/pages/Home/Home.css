@@ -117,10 +117,11 @@
   }
 }
 
-/* Label on the photo with the next edition's dates, linking to it */
+/* Label on the photo with the next edition's dates, linking to it. On the
+   right, away from the buttons on the left. */
 .hero-next {
   position: absolute;
-  left: calc(var(--spacing-md) * -1);
+  right: calc(var(--spacing-md) * -1);
   bottom: var(--spacing-md);
   display: flex;
   align-items: center;
@@ -142,7 +143,7 @@
      bottom edge */
   @media (max-width: 64em) {
     position: relative;
-    left: auto;
+    right: auto;
     bottom: auto;
     margin: calc(var(--spacing-md) * -1) var(--spacing-sm) 0;
   }

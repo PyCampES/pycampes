@@ -25,7 +25,8 @@
     }
   }
 
-  & summary span {
+  /* The question's text, not the + after it */
+  & summary span:not(.accordion-toggle) {
     flex: 1;
     color: var(--text-secondary);
     font-weight: 700;
@@ -40,16 +41,36 @@
   flex-shrink: 0;
 }
 
-.accordion-chevron {
-  width: 1.25rem;
-  height: 1.25rem;
+/* A + that turns into a − when the question is open */
+.accordion-toggle {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
   flex-shrink: 0;
   margin-left: var(--spacing-xs);
-  opacity: 0.6;
-  transition: transform 0.3s ease;
+  border-radius: 50%;
+  background: var(--accent-forest);
 
-  [open] > summary & {
-    transform: rotate(180deg);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand-green-medium);
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s;
+  }
+
+  &::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  [open] > summary &::after {
+    transform: translate(-50%, -50%);
   }
 }
 

@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { iconChevronUp } from "../../assets";
 import "./Accordion.css";
 
 // Questions that open and close on click, with <details>: the browser does
@@ -31,7 +30,7 @@ function Accordion({ name, icon, items, openFirst = false }) {
       <summary>
         <img src={icon} alt="" className="accordion-icon" />
         <span>{question}</span>
-        <img src={iconChevronUp} alt="" className="accordion-chevron" />
+        <span className="accordion-toggle" aria-hidden="true" />
       </summary>
       <div className="accordion-answer">
         {typeof answer === "string" ? <p>{answer}</p> : answer}
