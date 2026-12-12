@@ -44,6 +44,10 @@ export { default as iconUsers } from "./icons/users.svg";
 export { default as iconUsersGroup } from "./icons/users-group.svg";
 export { default as iconWifi } from "./icons/wifi.svg";
 
+// Home hero photo. public/images/pycamp-group-photo.jpg stays as the
+// og:image, since some link previews don't show WebP.
+export { default as photoGroup } from "./images/pycamp-group-photo.webp";
+
 // Past edition cover photos
 export { default as photo2022 } from "./images/pycamp-cover-2022.webp";
 export { default as photo2023 } from "./images/pycamp-cover-2023.webp";
