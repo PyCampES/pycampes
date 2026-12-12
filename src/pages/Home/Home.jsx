@@ -181,7 +181,7 @@ function Home() {
                 >
                   Descubre el próximo PyCamp
                 </Button>
-                <Button variant="secondary" to="/faqs">
+                <Button variant="secondary" to="/#que-es">
                   ¿Cómo funciona?
                 </Button>
               </div>
