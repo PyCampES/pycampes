@@ -95,6 +95,8 @@
 }
 
 .hero-image {
+  position: relative;
+
   /* On one column, the group photo first, so the page opens with people */
   @media (max-width: 64em) {
     order: -1;
@@ -107,7 +109,84 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+
+    /* The label goes under the photo, so the photo can't fill the box */
+    @media (max-width: 64em) {
+      height: auto;
+    }
   }
+}
+
+/* Label on the photo with the next edition's dates, linking to it */
+.hero-next {
+  position: absolute;
+  left: calc(var(--spacing-md) * -1);
+  bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-md) var(--spacing-xs)
+    var(--spacing-xs);
+  background: var(--surface-subtle);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px rgba(48, 38, 29, 0.18);
+  line-height: 1.3;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  /* On one column the photo is short: the label goes under it, over its
+     bottom edge */
+  @media (max-width: 64em) {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin: calc(var(--spacing-md) * -1) var(--spacing-sm) 0;
+  }
+
+  & strong,
+  & span span {
+    display: block;
+  }
+
+  & img {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+.hero-next-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent-forest);
+}
+
+.hero-next-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-green-medium);
+}
+
+.hero-next strong {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.hero-next-place {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
 }
 
 /* About Section */

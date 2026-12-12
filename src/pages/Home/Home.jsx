@@ -4,6 +4,7 @@ import CTA from "../../components/CTA/CTA";
 import NewsletterForm from "../../components/NewsletterForm/NewsletterForm";
 import {
   iconArrowRight,
+  iconCalendar,
   logoPythonEspana,
   logoArgentinaEnPython,
   logoEuroPython,
@@ -14,6 +15,7 @@ import {
   photoSelfie2026,
   photoSharedTable2024,
 } from "../../assets";
+import { edition } from "../../data/edition";
 import "./Home.css";
 
 const groupPhoto = `${import.meta.env.BASE_URL}images/pycamp-group-photo.jpg`;
@@ -167,6 +169,24 @@ function Home() {
 
             <div className="hero-image">
               <img src={groupPhoto} alt="PyCamp en acción" />
+              {/* Says at a glance that the next edition has a date */}
+              {edition.dates && (
+                <Link to="/event" className="hero-next">
+                  <span className="hero-next-icon">
+                    <img src={iconCalendar} alt="" />
+                  </span>
+                  <span>
+                    <span className="hero-next-label">Próxima edición</span>
+                    <strong>{edition.dates}</strong>
+                    <span className="hero-next-place">{edition.venue}</span>
+                  </span>
+                  <img
+                    src={iconArrowRight}
+                    alt=""
+                    className="hero-next-arrow"
+                  />
+                </Link>
+              )}
             </div>
           </div>
         </section>

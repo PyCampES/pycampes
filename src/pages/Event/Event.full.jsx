@@ -39,6 +39,8 @@ import {
 } from "../../assets";
 
 import "./Event.css";
+import { edition } from "../../data/edition";
+
 import "./Event.full.css";
 
 const subscribeToNothing = () => () => {};
@@ -68,35 +70,20 @@ function usePreviewRegistrationOpen() {
 }
 
 function Event() {
-  // Edition data: the only part that changes every year. Most values are also
-  // in docs/emails/edition.toml (in brackets).
-  // - ticketForm and projectsForm (registration_form_url, projects_form_url):
-  //   while ticketForm is null, the page shows the newsletter form instead of
-  //   the registration buttons. Never leave the previous edition's forms.
-  // - registrationOpens: when the registration buttons appear, checked with
-  //   the visitor's clock, so the page opens registration by itself. Until
-  //   then it shows the newsletter form. null means already open; set it to
-  //   null the next time the site is published after that moment, so the
-  //   static HTML (what search engines see) has the buttons too. To see the
-  //   page with registration open before that, use ?registration-open with
-  //   `npm run dev`.
-  // - maxAttendees (max_attendees): the number of places.
-  // - price (price): only one price is shown, even if pretix also sells a
-  //   support ticket. While it is null, the price card is hidden.
-  const year = "2027";
-  const dates = "25 - 28 Marzo 2027";
-  const datesDescription =
-    "Semana Santa, de jueves por la mañana a domingo por la tarde. 4 días intensivos de código y comunidad en un entorno natural.";
-  const venue = "Masia Can Masriera, Barcelona";
-  const venueMapsUrl = "https://maps.app.goo.gl/HvQUf43ZA9qbURm38";
-  const venueDescription =
-    "Una masía en Sant Andreu de Llavaneres (Maresme), a menos de una hora de Barcelona, con todas las comodidades para trabajar y descansar.";
-  const pybusFrom = "Barcelona (Estació de França)";
-  const ticketForm = "https://forms.gle/PMjYL9EnV8C2638V7";
-  const registrationOpens = "2026-12-13T18:00:00+01:00";
-  const projectsForm = "https://forms.gle/CRAReJVvT97aZ2f3A";
-  const price = "300 €";
-  const maxAttendees = 30;
+  const {
+    year,
+    dates,
+    datesDescription,
+    venue,
+    venueMapsUrl,
+    venueDescription,
+    pybusFrom,
+    ticketForm,
+    registrationOpens,
+    projectsForm,
+    price,
+    maxAttendees,
+  } = edition;
 
   // "300 €" -> "300" and "€", to show the currency smaller
   const [, priceAmount = price, priceCurrency = ""] =
