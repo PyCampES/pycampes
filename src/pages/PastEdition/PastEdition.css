@@ -214,6 +214,12 @@
   padding: var(--spacing-xl) 0;
 }
 
+/* The horizontal padding is for .editions-row */
+.past-edition-others {
+  background: var(--surface-back2);
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+}
+
 /* ---------- Projects ---------- */
 
 .past-edition-projects {

@@ -1,132 +1,118 @@
+import { Link } from "react-router-dom";
+import Button from "../../components/Button/Button";
 import CTA from "../../components/CTA/CTA";
 import {
-  iconCamera,
-  iconExternalLink,
-  iconMapPin,
+  iconArrowRight,
   iconCalendar,
-  iconProjectGithub,
-  iconArrowRightBrown,
+  iconMapPin,
+  iconSocialGithub,
 } from "../../assets";
-import { Link } from "react-router-dom";
 import { editions } from "../../data/editions";
 import "./PreviousEditions.css";
 
-function PreviousEditions() {
-  const projects = [
-    {
-      name: "MedNERDS",
-      description: "Medical Named Entity Recognition for Data Structuring",
-      github: "https://github.com/PyCampES/MedNERDS",
-    },
-    {
-      name: "pycampes",
-      description: "Sitio web oficial de PyCamp España",
-      github: "https://github.com/PyCampES/pycampes",
-    },
-    {
-      name: "dj-tui",
-      description:
-        "DJ mixer en la terminal, controlado con un controlador MIDI DDJ-200",
-      github: "https://github.com/PyCampES/dj-tui",
-    },
-  ];
+const projectCount = editions.reduce(
+  (total, edition) => total + edition.projects.length,
+  0
+);
 
+function PreviousEditions() {
   return (
     <div className="previous-editions">
       <main className="page-fade">
         <section className="editions-hero">
-          <div className="container editions-hero-container">
+          <div className="container">
             <h1 className="page-title">
-              Ediciones <span className="highlight">Anteriores</span>
+              Ediciones <span className="highlight">anteriores</span>
             </h1>
             <p className="editions-description">
-              Descubre todo lo que vivimos en ediciones pasadas
+              Desde 2022, una vez al año, unas 30 personas se juntan cuatro días
+              en una casa rural a programar. Así fue cada edición.
             </p>
           </div>
         </section>
 
-        <section className="photo-gallery">
-          <h2 id="momentos" className="editions-subtitle">
-            Momentos de PyCamps anteriores
-          </h2>
-          <div className="container photo-gallery-container">
-            {editions.map((edition) => (
-              <article key={edition.year} className="card photo-card">
-                <div className="photo-placeholder">
-                  {edition.cover ? (
-                    <img src={edition.cover} alt={`PyCamp ${edition.year}`} />
-                  ) : (
-                    <img src={iconCamera} alt="" className="placeholder-icon" />
-                  )}
-                </div>
-
-                <Link
-                  to={`/previous-editions/${edition.year}`}
-                  className="photo-label"
-                >
-                  <span>PyCamp {edition.year}</span>
-                  <img
-                    src={iconArrowRightBrown}
-                    alt=""
-                    className="external-icon"
-                  />
-                </Link>
-
-                <div className="photo-meta">
-                  <div className="photo-meta-item">
-                    <img src={iconMapPin} alt="" />
-                    <span>
-                      {edition.venue} - {edition.location}
-                    </span>
-                  </div>
-                  <div className="photo-meta-item">
-                    <img src={iconCalendar} alt="" />
-                    <span>{edition.date}</span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="projects">
-          <div className="container projects-container">
-            <h2 id="proyectos" className="projects-title">
-              Proyectos de la comunidad
+        <section className="editions-list-section">
+          <div className="container">
+            <h2 id="momentos" className="editions-subtitle">
+              Momentos de PyCamps anteriores
             </h2>
-            <p className="projects-description">
-              Proyectos propuestos por los participantes y desarrollados en
-              equipo durante las ediciones de PyCamp. ¡se aceptan
-              contribuciones!
-            </p>
-
-            <div className="projects-grid">
-              {projects.map((project, index) => (
-                <article key={index} className="card project-card">
-                  <div className="project-icon">
-                    <img src={iconProjectGithub} alt="" />
-                  </div>
-
-                  <h3 className="project-name">{project.name}</h3>
-                  <p className="project-description">{project.description}</p>
-
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link"
-                    aria-label={`Ver ${project.name} en Github`}
+            {/* A flat list, newest first: photo on one side, data on the
+                other, alternating sides on wide screens. */}
+            <ol className="editions-list">
+              {editions.map((edition, index) => (
+                <li key={edition.year} id={edition.year}>
+                  <Link
+                    to={`/previous-editions/${edition.year}`}
+                    className="editions-list-photo"
+                    tabIndex={-1}
+                    aria-hidden="true"
                   >
-                    <span>Ver en Github</span>
-                    <img src={iconArrowRightBrown} alt="" />
-                  </a>
-
-                  <span className="external-link">
-                    <img src={iconExternalLink} alt="" />
-                  </span>
-                </article>
+                    <img src={edition.cover} alt="" loading="lazy" />
+                  </Link>
+                  <div className="editions-list-text">
+                    <span className="editions-list-number">
+                      {editions.length - index}.ª edición
+                    </span>
+                    <h3>
+                      <Link to={`/previous-editions/${edition.year}`}>
+                        PyCamp <span className="highlight">{edition.year}</span>
+                      </Link>
+                    </h3>
+                    <ul className="editions-list-meta">
+                      <li>
+                        <img src={iconCalendar} alt="" />
+                        {edition.date} de {edition.year}
+                      </li>
+                      <li>
+                        <img src={iconMapPin} alt="" />
+                        {edition.venue}, {edition.location}
+                      </li>
+                    </ul>
+                    <Link
+                      to={`/previous-editions/${edition.year}`}
+                      className="editions-list-more"
+                    >
+                      Ver fotos y proyectos
+                      <img src={iconArrowRight} alt="" />
+                    </Link>
+                  </div>
+                </li>
               ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="editions-projects">
+          <div className="container editions-projects-container">
+            <div>
+              <h2 id="proyectos" className="editions-projects-title">
+                Proyectos de la comunidad
+              </h2>
+              <p>
+                Cada proyecto lo propone alguien que viene al PyCamp y se
+                programa en equipo durante la edición. El código queda en
+                GitHub: ¡se aceptan contribuciones!
+              </p>
             </div>
+            <dl className="editions-projects-stats">
+              <div>
+                <dt>ediciones</dt>
+                <dd>{editions.length}</dd>
+              </div>
+              <div>
+                <dt>proyectos en GitHub</dt>
+                <dd>{projectCount}+</dd>
+              </div>
+            </dl>
+            <Button
+              variant="secondary"
+              href="https://github.com/PyCampES"
+              icon={
+                <img src={iconSocialGithub} alt="" width="20" height="20" />
+              }
+            >
+              Ver todo en GitHub
+            </Button>
           </div>
         </section>
 
