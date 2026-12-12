@@ -147,8 +147,11 @@
     background: var(--ui-border);
   }
 
+  /* The links fill their item, so "Próxima" with only its arrow is as tall
+     as the years */
   & li {
     position: relative;
+    display: flex;
   }
 
   & a {
