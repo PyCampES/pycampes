@@ -186,10 +186,21 @@
   margin-bottom: var(--spacing-xs);
 }
 
-/* "Cómo se reserva", under what the ticket includes */
+/* Price card next to "Cómo se reserva" */
 .booking {
-  max-width: 44rem;
+  display: grid;
+  grid-template-columns: minmax(18rem, 26rem) 1fr;
+  gap: var(--spacing-lg);
+  max-width: 60rem;
   margin: 0 auto;
+
+  @media (max-width: 64em) {
+    grid-template-columns: 1fr;
+  }
+
+  & .price-card {
+    max-width: none;
+  }
 }
 
 /* Numbered steps, with the number in a yellow circle */

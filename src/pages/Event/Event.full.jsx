@@ -246,6 +246,34 @@ function Event() {
     },
   ];
 
+  // The price card goes in the intro, next to Cuándo and Dónde, and again
+  // next to "Cómo se reserva"
+  const priceCard = price && (
+    <div className="price-card">
+      <p className="price-label">Precio por persona</p>
+      <p className="price-amount">
+        {priceAmount}
+        <span className="price-currency">{priceCurrency}</span>
+      </p>
+      <p className="price-badge">Plazas limitadas a {maxAttendees} personas</p>
+      <p className="price-note">
+        Evento sin ánimo de lucro: el precio cubre solo lo que cuesta
+        organizarlo
+      </p>
+      {registrationForm ? (
+        <Button variant="primary" href={registrationForm}>
+          ¡Reservar ya mi entrada!
+        </Button>
+      ) : (
+        // Before registration opens: to the newsletter form
+        // below, which tells when it opens.
+        <a href="#newsletter" className="btn btn-primary">
+          Avísame cuando abra
+        </a>
+      )}
+    </div>
+  );
+
   return (
     <div className="event-page">
       <main>
@@ -289,33 +317,7 @@ function Event() {
                 </div>
               </div>
 
-              {price && (
-                <div className="price-card">
-                  <p className="price-label">Precio por persona</p>
-                  <p className="price-amount">
-                    {priceAmount}
-                    <span className="price-currency">{priceCurrency}</span>
-                  </p>
-                  <p className="price-badge">
-                    Plazas limitadas a {maxAttendees} personas
-                  </p>
-                  <p className="price-note">
-                    Evento sin ánimo de lucro: el precio cubre solo lo que
-                    cuesta organizarlo
-                  </p>
-                  {registrationForm ? (
-                    <Button variant="primary" href={registrationForm}>
-                      ¡Reservar ya mi entrada!
-                    </Button>
-                  ) : (
-                    // Before registration opens: to the newsletter form
-                    // below, which tells when it opens.
-                    <a href="#newsletter" className="btn btn-primary">
-                      Avísame cuando abra
-                    </a>
-                  )}
-                </div>
-              )}
+              {priceCard}
             </div>
 
             {registrationForm ? (
@@ -408,6 +410,7 @@ function Event() {
             </div>
 
             <div className="booking">
+              {priceCard}
               <div className="booking-steps">
                 <h3 id="como-se-reserva">Cómo se reserva</h3>
                 <ol>
