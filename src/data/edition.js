@@ -27,7 +27,7 @@ export const edition = {
     "Una masía en Sant Andreu de Llavaneres (Maresme), a menos de una hora de Barcelona, con todas las comodidades para trabajar y descansar.",
   pybusFrom: "Barcelona (Estació de França)",
   ticketForm: "https://forms.gle/PMjYL9EnV8C2638V7",
-  registrationOpens: "2026-12-13T18:30:00+01:00",
+  registrationOpens: "2026-12-13T18:00:00+01:00",
   projectsForm: "https://forms.gle/CRAReJVvT97aZ2f3A",
   price: "300 €",
   maxAttendees: 30,
