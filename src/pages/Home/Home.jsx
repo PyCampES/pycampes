@@ -94,6 +94,34 @@ function Home() {
 
   // "¿Vienes sin conocer a nadie?": what makes sharing a house with ~30
   // strangers easy.
+  // What people who came wrote about it, in their own words (the English
+  // ones translated). Each links to the whole post, also listed in /press.
+  const testimonials = [
+    {
+      quote:
+        "Al principio, la idea de pasar un finde en el campo haciendo proyectos no me llamaba demasiado […] ¡Un gran acierto! 100% repito el año que viene.",
+      author: "Javier Alonso Silva",
+      year: "2025",
+      url: "https://www.linkedin.com/posts/javinator9889_qu%C3%A9-grande-experiencia-la-pycamp-de-este-activity-7325200547987222528-m8fa",
+    },
+    {
+      quote:
+        "La gente era ambiciosa, pero en compartir lo que sabía […] y en ayudar a quien se atascaba. […] Muy ambiciosa… en ser amable.",
+      author: "Fabrizio Damicelli",
+      year: "2026",
+      url: "https://fabridamicelli.com/posts/pycamp-2026.html",
+      translated: true,
+    },
+    {
+      quote:
+        "La gente es muy colaborativa y está dispuesta a ayudar. […] Si te gusta Python y quieres contribuir a proyectos open source, este es tu evento.",
+      author: "Laysa Uchoa",
+      year: "2022",
+      url: "https://dev.to/laysauchoa/pycamp-2022-going-camping-without-bugs-1ih1",
+      translated: true,
+    },
+  ];
+
   const reassurances = [
     {
       title: "Habitaciones compartidas, repartidas por la organización.",
@@ -300,6 +328,32 @@ function Home() {
                 ))}
               </ul>
             </div>
+          </div>
+        </section>
+
+        <section className="testimonials">
+          <div className="container">
+            <h2 id="lo-que-cuentan" className="about-title">
+              Lo cuentan <span className="highlight">quienes han venido</span>
+            </h2>
+            <ul className="testimonials-list">
+              {testimonials.map((item) => (
+                <li key={item.author}>
+                  <blockquote>«{item.quote}»</blockquote>
+                  <p>
+                    <strong>{item.author}</strong>, PyCamp {item.year}
+                    {item.translated && " (traducido del inglés)"} ·{" "}
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Leer entero
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

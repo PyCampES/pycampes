@@ -421,6 +421,43 @@
 }
 
 /* Past editions: the numbers, then one photo per edition */
+/* Quotes from people who came: a flat list, no cards */
+.testimonials {
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.testimonials-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+
+  @media (max-width: 48em) {
+    grid-template-columns: 1fr;
+  }
+
+  & li {
+    border-left: 3px solid var(--brand-green-medium);
+    padding-left: var(--spacing-md);
+  }
+
+  & blockquote {
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  & p {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  & a {
+    color: var(--brand-green-medium);
+  }
+}
+
 .home-editions {
   background: var(--brand-green-medium);
   color: var(--text-inverse);
