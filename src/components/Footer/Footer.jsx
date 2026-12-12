@@ -12,7 +12,7 @@ import "./Footer.css";
 function Footer() {
   const socialLinks = [
     {
-      href: "mailto:pycampes@gmail.com",
+      href: "mailto:info@pycamp.es",
       icon: iconSocialMail,
       label: "Email",
     },

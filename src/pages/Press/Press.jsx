@@ -199,7 +199,7 @@ function Press() {
                         <p>
                           Aún no hay nada publicado sobre esta edición.
                           ¿Escribiste algo sobre el PyCamp {group.year}?{" "}
-                          <a href="mailto:pycampes@gmail.com">
+                          <a href="mailto:info@pycamp.es">
                             Mándanos el enlace
                           </a>
                           .
@@ -219,7 +219,7 @@ function Press() {
           description="Si publicaste una crónica, un vídeo, un hilo o un podcast sobre alguna edición, mándanos el enlace y lo añadimos a esta página."
           primaryButton={{
             text: "Enviar un enlace",
-            href: "mailto:pycampes@gmail.com?subject=Repercusión%20del%20PyCamp",
+            href: "mailto:info@pycamp.es?subject=Repercusión%20del%20PyCamp",
           }}
           secondaryButton={{
             text: "Ediciones anteriores",

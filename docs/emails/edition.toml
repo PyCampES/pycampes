@@ -61,7 +61,9 @@ days_left_first_reminder = "4"
 # Enlace de invitación al grupo de Telegram de asistentes de esta edición.
 attendees_telegram_url = "https://t.me/+ntKFh36dJdhmNjFh"
 
-contact_email = "pycampes@gmail.com"
+contact_email = "info@pycamp.es"
+# Desde aquí salen los emails de Sender (el código para comprar la entrada, por ejemplo).
+newsletter_email = "newsletter@pycamp.es"
 faqs_url = "https://pycamp.es/faqs"
 code_of_conduct_url = "https://pycamp.es/diversity"
 

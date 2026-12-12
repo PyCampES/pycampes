@@ -548,7 +548,7 @@ function Faqs() {
           }
           primaryButton={{
             text: "Escríbenos",
-            href: "mailto:pycampes@gmail.com",
+            href: "mailto:info@pycamp.es",
           }}
           secondaryButton={{
             text: "Ver próximo PyCamp",

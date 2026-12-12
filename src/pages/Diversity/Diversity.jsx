@@ -176,12 +176,12 @@ function Diversity() {
             </p>
 
             <a
-              href="mailto:pycampes@gmail.com"
+              href="mailto:info@pycamp.es"
               className="report-email"
-              aria-label="Enviar email a pycampes@gmail.com"
+              aria-label="Enviar email a info@pycamp.es"
             >
               <img src={iconMail} alt="" />
-              <span>pycampes@gmail.com</span>
+              <span>info@pycamp.es</span>
             </a>
 
             <p className="report-reference">

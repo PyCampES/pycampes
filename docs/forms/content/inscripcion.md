@@ -24,7 +24,7 @@ form: "1gOsBqJj2TUxnwJMw6HW7EhPXA9j4rX18ikujmHGtEuc"
 
 **2. Correo electrónico** _(texto corto, obligatoria, valida: «Correo electrónico no válido»)_
 
-> Aquí te llegará tu código para comprar la entrada, desde ${contact_email}: agrégalo a tus contactos para que no acabe en spam.
+> Aquí te llegará tu código para comprar la entrada, desde ${newsletter_email}: agrégalo a tus contactos para que no acabe en spam.
 
 **3. Contacto alternativo (teléfono)** _(texto corto, opcional, valida: «Teléfono inválido (solo acepta "+" y números)»)_
 
