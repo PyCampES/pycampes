@@ -10,7 +10,9 @@ form: "1aM55Vt1--UVdWxNUn8Ki8O39JnBEdlLMmXYdm4_suU4"
 
 > Fecha: ${dates}
 > Lugar: ${venue}
-> Precio: ${price}, con alojamiento y pensión completa. Todo sobre el evento: https://pycamp.es/event/
+> Precio: ${price}, con alojamiento y pensión completa
+> Mapa: ${venue_maps_url}
+> Web: https://pycamp.es
 >
 > En PyCamp creemos que la comunidad Python es mejor cuanto más diversa es, y queremos que el precio no sea lo que te impida venir. Las becas de diversidad son para mujeres, personas no binarias, personas de colectivos diversos e infrarrepresentados en tecnología, estudiantes y personas con bajos recursos.
 >
