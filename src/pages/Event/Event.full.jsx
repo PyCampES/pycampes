@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import {
   iconArrowRight,
   iconCalendar,
+  iconExternalLinkGreen,
   iconMapPin,
   iconHome,
   iconCroissant,
@@ -309,8 +310,10 @@ function Event() {
                       href={venueMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="venue-link"
                     >
                       {venue}
+                      <img src={iconExternalLinkGreen} alt="(abre el mapa)" />
                     </a>
                   </p>
                   <p className="info-description">{venueDescription}</p>

@@ -112,6 +112,21 @@
   font-family: "Nunito", sans-serif;
 }
 
+/* The venue opens Google Maps in a new tab: the icon says so */
+.venue-link {
+  & img {
+    display: inline;
+    width: 0.75em;
+    height: 0.75em;
+    margin-left: 0.25em;
+    vertical-align: baseline;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 .info-description {
   color: var(--text-muted);
   line-height: 1.8;
