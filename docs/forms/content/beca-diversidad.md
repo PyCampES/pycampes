@@ -8,11 +8,9 @@ form: "1aM55Vt1--UVdWxNUn8Ki8O39JnBEdlLMmXYdm4_suU4"
 
 # Beca Diversidad PyCamp España ${year}
 
-> Fecha: ${dates} (4 días, 3 noches)
+> Fecha: ${dates}
 > Lugar: ${venue}
-> Precio: ${price} (incluye alojamiento y pensión completa: desayuno, comida y cena durante todo el evento)
-> Mapa: ${venue_maps_url}
-> Web: https://pycamp.es
+> Precio: ${price}, con alojamiento y pensión completa. Todo sobre el evento: https://pycamp.es/event/
 >
 > En PyCamp creemos que la comunidad Python es mejor cuanto más diversa es, y queremos que el precio no sea lo que te impida venir. Las becas de diversidad son para mujeres, personas no binarias, personas de colectivos diversos e infrarrepresentados en tecnología, estudiantes y personas con bajos recursos.
 >
@@ -24,17 +22,15 @@ form: "1aM55Vt1--UVdWxNUn8Ki8O39JnBEdlLMmXYdm4_suU4"
 >
 > - Beca del 75 % de descuento.
 >
-> - Beca del 100 %: entre las personas que la pidan, valoraremos las solicitudes y daremos las que podamos según el presupuesto de becas que consigamos. Si puedes elegir una beca de menor porcentaje, podremos ayudar a más personas.
+> - Beca del 100 %: daremos las que permita el presupuesto. Si te sirve una de menor porcentaje, podremos ayudar a más personas.
 >
-> Para todas las becas tendremos en cuenta lo que nos cuentes en "Cuéntanos un poco de ti": aprovecha ese espacio para contarnos tu motivación para venir al PyCamp.
->
-> Haremos todo lo posible para dar la mayor cantidad de becas, pero puede que no podamos dársela a todas las personas que la pidan. Por eso buscamos sponsors que nos ayuden a financiarlas.
+> Puede que no podamos dar beca a todas las personas que la pidan. Para decidir tendremos en cuenta lo que nos cuentes en "Cuéntanos un poco de ti": aprovecha para contarnos tu motivación para venir.
 >
 > Te responderemos antes del ${scholarships_answer_date}. Si te damos la beca, el código personal para comprar tu entrada llevará el descuento aplicado: no tienes que adelantar el dinero ni pedir ningún reembolso.
 >
 > Además de esta solicitud, rellena el formulario de inscripción (${registration_form_url}): ahí nos cuentas tu alimentación, tu habitación y si vienes en el PyBus.
 >
-> Si tienes cualquier duda sobre el PyCamp España, por favor ponte en contacto con nosotros enviando un correo electrónico a ${contact_email}
+> ¿Dudas? Escríbenos a ${contact_email}
 
 **1. Nombre completo** _(texto corto, obligatoria)_
 
@@ -44,7 +40,7 @@ form: "1aM55Vt1--UVdWxNUn8Ki8O39JnBEdlLMmXYdm4_suU4"
 
 **3. Contacto alternativo (teléfono)** _(texto corto, opcional, valida: «Teléfono inválido (solo acepta "+" y números)»)_
 
-> En caso de que no podamos comunicarnos contigo por correo electrónico por cualquier inconveniente (correo inválido, por ejemplo) lo haremos utilizando este contacto alternativo.
+> Por si no podemos contactarte por email.
 
 **4. Ciudad** _(texto corto, opcional)_
 

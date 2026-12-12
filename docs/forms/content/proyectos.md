@@ -6,17 +6,9 @@ form: "1x49ggksJYCeNatn1o7bde8vjvDEsOubzQk1FxCj7xSs"
 
 # Proyecto/Idea para PyCamp ${year}
 
-> En PyCamp España hacemos posible que tengas la excusa perfecta, el tiempo y el espacio en la mejor compañía para programar en los proyectos o ideas que te apasionan.
+> En PyCamp los proyectos los traen las propias personas asistentes: un proyecto open source, una idea un poco loca, un prototipo, un taller de hardware o algo fuera del ordenador, como un juego o una caminata.
 >
-> PyCamp es el espacio para crear, programar y compartir con personas con la misma energía que tú para hacer realidad ideas a través de código.
->
-> En PyCamp los proyectos los traen las propias personas asistentes: la organización no propone ninguno. Puede ser un proyecto open source, una idea un poco loca, un prototipo, un taller de hardware o algo fuera del ordenador, como un juego, una caminata o un espacio para conversar.
->
-> Así funciona:
-> - El primer día, en la charla de apertura, cada persona presenta su propuesta en un par de minutos.
-> - Después votamos en qué proyectos queremos participar y repartimos los horarios en la pizarra.
-> - Quien propone un proyecto se encarga de coordinarlo durante el evento.
-> - El último día cada grupo enseña lo que hizo y votamos el mejor proyecto de la edición. Para participar, el proyecto tiene que estar en https://github.com/PyCampES
+> El primer día cada persona presenta su propuesta en un par de minutos, votamos en cuáles participar y repartimos los horarios. Quien propone un proyecto lo coordina durante el evento. Para entrar en la votación del mejor proyecto del último día, tiene que estar en https://github.com/PyCampES. Más detalles: https://pycamp.es/faqs/
 >
 > Completa este formulario para que el resto de asistentes conozca las propuestas antes del evento.
 
