@@ -68,12 +68,6 @@ function PreviousEditions() {
                         {edition.venue}, {edition.location}
                       </li>
                     </ul>
-                    <p className="editions-list-projects">
-                      <strong>{edition.projects.length} proyectos:</strong>{" "}
-                      {edition.projects
-                        .map((project) => project.name)
-                        .join(", ")}
-                    </p>
                     <Link
                       to={`/previous-editions/${edition.year}`}
                       className="editions-list-more"
