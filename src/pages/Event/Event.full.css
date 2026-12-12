@@ -309,21 +309,17 @@
 }
 
 /* Project Idea Section */
+/* The project idea card and "Dudas rápidas" side by side */
 .project-idea-section {
   background: var(--surface-background);
   padding: var(--spacing-xl) var(--spacing-md);
-}
-
-/* The project idea card and "Dudas rápidas" side by side */
-.project-idea-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 36rem));
+  justify-content: center;
   gap: var(--spacing-xl);
-  max-width: 76rem;
-  padding: 0;
 
   @media (max-width: 64em) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 56rem);
     gap: var(--spacing-lg);
   }
 }

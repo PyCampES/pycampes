@@ -468,51 +468,49 @@ function Event() {
         </section>
 
         <section className="project-idea-section">
-          <div className="container project-idea-grid">
-            <div className="card project-idea-container">
-              <div className="idea-icon">
-                <img src={iconBulb} alt="" />
-              </div>
-              <h2 id="idea-de-proyecto" className="section-title">
-                ¿Tienes una idea de proyecto?
-              </h2>
-              <p className="section-description">
-                PyCamp es el lugar perfecto para desarrollar tu idea con ayuda
-                de la comunidad. Propón tu proyecto para la próxima edición y
-                encuentra colaboradores.
-              </p>
-              {projectsForm ? (
-                <Button variant="secondary" href={projectsForm}>
-                  Proponer un proyecto
-                </Button>
-              ) : (
-                <p className="section-note">
-                  El formulario para proponer proyectos se abre junto con la
-                  inscripción.
-                </p>
-              )}
+          <div className="card project-idea-container">
+            <div className="idea-icon">
+              <img src={iconBulb} alt="" />
+            </div>
+            <h2 id="idea-de-proyecto" className="section-title">
+              ¿Tienes una idea de proyecto?
+            </h2>
+            <p className="section-description">
+              PyCamp es el lugar perfecto para desarrollar tu idea con ayuda de
+              la comunidad. Propón tu proyecto para la próxima edición y
+              encuentra colaboradores.
+            </p>
+            {projectsForm ? (
+              <Button variant="secondary" href={projectsForm}>
+                Proponer un proyecto
+              </Button>
+            ) : (
               <p className="section-note">
-                No necesitas tener todo definido. Las mejores ideas evolucionan
-                durante el evento.
+                El formulario para proponer proyectos se abre junto con la
+                inscripción.
               </p>
-            </div>
+            )}
+            <p className="section-note">
+              No necesitas tener todo definido. Las mejores ideas evolucionan
+              durante el evento.
+            </p>
+          </div>
 
-            <div className="quick-faqs">
-              <h2 id="dudas-rapidas">Dudas rápidas</h2>
-              <ul>
-                {quickFaqs.map(([id, question]) => (
-                  <li key={id}>
-                    <Link to={`/faqs#faq-${id}`}>
-                      {question}
-                      <img src={iconArrowRight} alt="" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link to="/faqs" className="quick-faqs-all">
-                Todas las preguntas frecuentes
-              </Link>
-            </div>
+          <div className="quick-faqs">
+            <h2 id="dudas-rapidas">Dudas rápidas</h2>
+            <ul>
+              {quickFaqs.map(([id, question]) => (
+                <li key={id}>
+                  <Link to={`/faqs#faq-${id}`}>
+                    {question}
+                    <img src={iconArrowRight} alt="" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link to="/faqs" className="quick-faqs-all">
+              Todas las preguntas frecuentes
+            </Link>
           </div>
         </section>
 
