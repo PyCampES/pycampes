@@ -348,15 +348,6 @@ function Event() {
           </div>
         </section>
 
-        {/* Only until registration opens: then the price card already has
-            the button to book. */}
-        {!registrationForm && (
-          <NewsletterForm
-            title="Te avisamos cuando abra la inscripción"
-            description="Un email el día que abramos la inscripción y, de vez en cuando, las novedades del PyCamp. Nada más."
-          />
-        )}
-
         <section className="venue-section">
           <div className="container venue-container">
             <p className="eyebrow">El lugar</p>
@@ -371,6 +362,15 @@ function Event() {
             <PhotoGallery photos={venuePhotos} visible={5} />
           </div>
         </section>
+
+        {/* Only until registration opens: then the price card already has
+            the button to book. */}
+        {!registrationForm && (
+          <NewsletterForm
+            title="Te avisamos cuando abra la inscripción"
+            description="Un email el día que abramos la inscripción y, de vez en cuando, las novedades del PyCamp. Nada más."
+          />
+        )}
 
         <section className="ticket-section">
           <div className="container ticket-container">
