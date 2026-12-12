@@ -106,7 +106,7 @@ function Home() {
     },
     {
       quote:
-        "La gente era ambiciosa, pero en compartir lo que sabía […] y en ayudar a quien se atascaba. […] Muy ambiciosa… en ser amable.",
+        "La gente era ambiciosa, pero en compartir lo que sabía y en ayudar a quien se atascaba. Muy ambiciosa… en ser amable.",
       author: "Fabrizio Damicelli",
       year: "2026",
       url: "https://fabridamicelli.com/posts/pycamp-2026.html",
@@ -114,7 +114,7 @@ function Home() {
     },
     {
       quote:
-        "La gente es muy colaborativa y está dispuesta a ayudar. […] Si te gusta Python y quieres contribuir a proyectos open source, este es tu evento.",
+        "La gente es muy colaborativa y está dispuesta a ayudar. Si te gusta Python y quieres contribuir a proyectos open source, este es tu evento.",
       author: "Laysa Uchoa",
       year: "2022",
       url: "https://dev.to/laysauchoa/pycamp-2022-going-camping-without-bugs-1ih1",
