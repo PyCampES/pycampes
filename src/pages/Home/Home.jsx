@@ -173,7 +173,7 @@ function Home() {
 
         <section className="about">
           <div className="container about-container">
-            <h2 className="about-title">
+            <h2 id="que-es" className="about-title">
               ¿Qué es el <span className="highlight">PyCamp</span>?
             </h2>
             <p className="about-subtitle">
@@ -184,7 +184,11 @@ function Home() {
 
             <ol className="steps-grid">
               {steps.map((step, index) => (
-                <li key={step.title} className="step-card">
+                <li
+                  key={step.title}
+                  id={`paso-${index + 1}`}
+                  className="step-card"
+                >
                   <img src={step.photo} alt={step.alt} loading="lazy" />
                   <span className="step-number">Paso {index + 1}</span>
                   <h3 className="step-title">{step.title}</h3>
@@ -212,7 +216,7 @@ function Home() {
               />
             </div>
             <div className="strangers-text">
-              <h2 className="strangers-title">
+              <h2 id="sin-conocer-a-nadie" className="strangers-title">
                 <span className="strangers-title-line">
                   ¿Vienes sin conocer a nadie?
                 </span>{" "}
@@ -239,7 +243,7 @@ function Home() {
 
         <section className="sponsors">
           <div className="container">
-            <h2 className="about-title">
+            <h2 id="comunidad" className="about-title">
               Hecho por la <span className="highlight">comunidad</span>
             </h2>
             <p className="about-subtitle">
@@ -266,6 +270,7 @@ function Home() {
         </section>
 
         <CTA
+          id="apuntate"
           title="¿Te apuntas al próximo PyCamp?"
           description={
             <>

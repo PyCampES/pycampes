@@ -46,7 +46,9 @@ function PreviousEditions() {
         </section>
 
         <section className="photo-gallery">
-          <h2 className="editions-subtitle">Momentos de PyCamps anteriores</h2>
+          <h2 id="momentos" className="editions-subtitle">
+            Momentos de PyCamps anteriores
+          </h2>
           <div className="container photo-gallery-container">
             {editions.map((edition) => (
               <article key={edition.year} className="card photo-card">
@@ -89,7 +91,9 @@ function PreviousEditions() {
 
         <section className="projects">
           <div className="container projects-container">
-            <h2 className="projects-title">Proyectos de la comunidad</h2>
+            <h2 id="proyectos" className="projects-title">
+              Proyectos de la comunidad
+            </h2>
             <p className="projects-description">
               Proyectos propuestos por los participantes y desarrollados en
               equipo durante las ediciones de PyCamp. ¡se aceptan
@@ -127,6 +131,7 @@ function PreviousEditions() {
         </section>
 
         <CTA
+          id="apuntate"
           title="¿Te apuntas a la próxima?"
           description="Todo esto pasó en ediciones anteriores. Descubre cómo será la próxima y apúntate."
           primaryButton={{ text: "Ver próximo PyCamp", to: "/event" }}

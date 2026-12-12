@@ -51,7 +51,6 @@
 .faqs-topic-title {
   font-size: var(--font-size-2xl);
   margin: var(--spacing-lg) 0 var(--spacing-sm);
-  scroll-margin-top: 5rem;
 }
 
 .faqs-accordion {

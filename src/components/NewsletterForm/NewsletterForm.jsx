@@ -72,7 +72,9 @@ function NewsletterForm({
             <img src={iconMail} alt="" />
           </div>
 
-          <h2 className="newsletter-title">{title}</h2>
+          <h2 id="newsletter" className="newsletter-title">
+            {title}
+          </h2>
           <p className="newsletter-description">{description}</p>
         </div>
 
