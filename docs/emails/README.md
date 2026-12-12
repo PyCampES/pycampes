@@ -201,13 +201,13 @@ Si faltan cupones, crea más con el mismo formulario. Si alguien deja vencer la 
 
 ## Proceso de inscripción
 
-Se hace a mano en el panel de Sender (_Subscribers_), persona por persona:
+La persona rellena el formulario de Google (desde el botón de reserva de la web), recibe el email «Haz el pago» con su código, pulsa «Comprar mi entrada» (el código ya va en el enlace) y paga en pretix. Lo demás se hace a mano, persona por persona, en el panel de Sender (_Subscribers_). Hay un resumen de estos pasos en una tarjeta de la columna _Info_ del tablero de Trello de la edición.
 
 1. La persona se inscribe en el formulario de Google del PyCamp.
 2. Búscala en Sender. Si no está, créala con su email (y su nombre, si lo tienes) y guárdala **sin** rellenar el Estado.
 3. Rellena su **Cupón** con un código de pretix sin usar (ver [Cupones de pretix](#cupones-de-pretix)) y su **Año** con el de la edición. **Guarda.** En pretix, pon su email en el _Comment_ de ese cupón: así se sabe de quién es cada código y cuáles quedan libres.
 4. Edítala otra vez y cambia su **Estado** a `Inscrito`. **Guarda.** → empieza el workflow _Inscritos sin pagar_ y le llega «Haz el pago» con su código.
-5. Cuando su compra aparezca en pretix, cambia su **Estado** a `Pagado` → sale del workflow anterior y empieza _Pagados_, que la añade al grupo **Asistentes AAAA**.
+5. Cuando su compra aparezca pagada en pretix (_Orders_), cambia su **Estado** a `Pagado` → sale del workflow anterior y empieza _Pagados_, que la añade al grupo **Asistentes AAAA**, le manda «Plaza confirmada» y, al día siguiente, el enlace al grupo de Telegram. Este paso no es automático: mientras la venta esté abierta, mira los pedidos de pretix una vez al día.
 
 Por qué en dos pasos (3 y 4): el workflow se dispara cuando el Estado _cambia_. Si el cupón se carga después, el email sale con el código vacío; y si se crea la persona ya con el Estado puesto, puede que Sender no lo cuente como un cambio y no se envíe nada.
 
