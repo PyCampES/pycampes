@@ -307,12 +307,6 @@
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: var(--spacing-xs);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface-accent);
-  color: var(--text-muted);
-  font-size: var(--font-size-3xl);
 }
 
 .report-reference {

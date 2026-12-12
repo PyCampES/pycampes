@@ -10,6 +10,8 @@ import {
   iconDangerTriangle,
   iconMail,
   iconExternalLinkGreen,
+  photoManuel,
+  photoJohanna,
 } from "../../assets";
 import "./Diversity.css";
 
@@ -78,8 +80,8 @@ function Diversity() {
   // Quien prefiera no escribir a una dirección compartida puede hablar
   // directamente con una persona del equipo.
   const organizers = [
-    { name: "Manuel", email: "manuel@pycamp.es" },
-    { name: "Johanna", email: "johanna@pycamp.es" },
+    { name: "Manuel", email: "manuel@pycamp.es", photo: photoManuel },
+    { name: "Johanna", email: "johanna@pycamp.es", photo: photoJohanna },
   ];
 
   return (
@@ -199,9 +201,7 @@ function Diversity() {
             <ul className="report-people">
               {organizers.map((person) => (
                 <li key={person.email}>
-                  <span className="report-photo" aria-hidden="true">
-                    {person.name[0]}
-                  </span>
+                  <img className="report-photo" src={person.photo} alt="" />
                   <strong>{person.name}</strong>
                   <a href={`mailto:${person.email}`}>{person.email}</a>
                 </li>
