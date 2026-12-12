@@ -82,8 +82,7 @@ function Diversity() {
           <div className="container diversity-hero-container">
             <p className="eyebrow">Código de conducta</p>
             <h1 className="page-title">
-              Un sitio donde todo el mundo{" "}
-              <span className="highlight">esté a gusto</span>
+              Todo el mundo <span className="highlight">a gusto</span>
             </h1>
             <p className="diversity-description">
               PyCamp es un evento de la comunidad que busca mejorar la

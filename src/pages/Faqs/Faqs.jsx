@@ -503,8 +503,7 @@ function Faqs() {
           <div className="container faqs-hero-container">
             <p className="eyebrow">Preguntas frecuentes</p>
             <h1 className="page-title">
-              Todo lo que quieres saber{" "}
-              <span className="highlight">antes de venir</span>
+              Tus dudas, <span className="highlight">resueltas</span>
             </h1>
             <p className="faqs-description">
               Todo lo que suele preguntar quien viene por primera vez.

@@ -215,12 +215,12 @@ function Home() {
           <div className="container about-container">
             <p className="eyebrow">¿Qué es el PyCamp?</p>
             <h2 id="que-es" className="about-title">
-              Un fin de semana largo para{" "}
-              <span className="highlight">programar juntos</span>
+              Programar juntos{" "}
+              <span className="highlight">en la naturaleza</span>
             </h2>
             <p className="about-subtitle">
-              En una casa rural, cada quien propone un proyecto y el resto se
-              suma al que le apetece.
+              Un fin de semana largo en una casa rural donde cada quien propone
+              un proyecto y el resto se suma al que le apetece.
             </p>
 
             <ul className="not-this">
