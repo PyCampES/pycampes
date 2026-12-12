@@ -28,9 +28,10 @@
   /* The question's text, not the + after it */
   & summary span:not(.accordion-toggle) {
     flex: 1;
+    font-size: var(--font-size-lead);
     color: var(--text-secondary);
     font-weight: 700;
-    line-height: 1.875;
+    line-height: 1.4;
     letter-spacing: -0.45px;
   }
 }
