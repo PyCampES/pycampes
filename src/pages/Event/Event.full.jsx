@@ -468,10 +468,27 @@ function Event() {
               ¿Tienes una idea de proyecto?
             </h2>
             <p className="section-description">
-              PyCamp es el lugar perfecto para desarrollar tu idea con ayuda de
-              la comunidad. Propón tu proyecto para la próxima edición y
-              encuentra colaboradores.
+              En el PyCamp los proyectos los traen las personas que vienen: un
+              proyecto open source, una idea un poco loca, un prototipo o algo
+              fuera del ordenador. Si tienes uno, cuéntalo antes de llegar.
             </p>
+            <ol className="project-idea-steps">
+              <li>
+                <strong>Antes del evento</strong>, lo propones en el formulario
+                de proyectos. Así quien quiera sumarse puede mirarlo e instalar
+                lo necesario antes de venir. Un mes antes te lo recordamos por
+                email.
+              </li>
+              <li>
+                <strong>El primer día</strong>, cada quien presenta su propuesta
+                en un par de minutos, votamos en cuáles participar y armamos el
+                tablero con los horarios.
+              </li>
+              <li>
+                <strong>Durante el PyCamp</strong>, coordinas tu proyecto con
+                quienes se sumen y el último día lo enseñas en la demo final.
+              </li>
+            </ol>
             {projectsForm ? (
               <Button variant="secondary" href={projectsForm}>
                 Proponer un proyecto
@@ -483,8 +500,8 @@ function Event() {
               </p>
             )}
             <p className="section-note">
-              No necesitas tener todo definido. Las mejores ideas evolucionan
-              durante el evento.
+              No hace falta tenerlo todo pensado. Y si llegas sin proyecto, te
+              sumas a los de otras personas.
             </p>
           </div>
         </section>
