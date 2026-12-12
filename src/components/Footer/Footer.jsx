@@ -81,7 +81,7 @@ function Footer() {
               </li>
             ))}
             <li>
-              <Link to="/press">Se habla del PyCamp</Link>
+              <Link to="/press">Artículos y charlas</Link>
             </li>
           </ul>
         </nav>
