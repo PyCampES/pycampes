@@ -182,7 +182,7 @@ Las fechas salen de `days_before_event` y están pensadas para que la apertura (
 En pretix solo puede comprar la entrada quien tiene un cupón (_voucher_): uno por persona inscrita, de un solo uso. Se configura así, una vez por edición:
 
 1. **Cuota** (_Products → Quotas_): una sola con las plazas de la edición (por ejemplo 30) que incluya **las dos entradas**, la normal y la de apoyo. Así las dos comparten las plazas.
-2. **Cada entrada** (_Products_ → la entrada → _Availability_): marca **This product can only be bought using a voucher** y, en la visibilidad, **Hide product if unavailable**. Así quien entra sin cupón no ve ninguna entrada.
+2. **Cada entrada** (_Products_ → la entrada → _Availability_): marca **This product can only be bought using a voucher**. Quien entra sin cupón ve las entradas y su precio, pero no puede comprarlas. Para ocultarlas del todo, pon además la visibilidad en **Hide product if unavailable** (opcional).
 3. **Cupones** (_Vouchers → Create multiple new vouchers_):
    - **Number:** tantos como plazas (por ejemplo 30). Pulsa **Generate random codes**.
    - **Product:** la cuota del paso 1, no una entrada: así cada persona elige la normal o la de apoyo con el mismo cupón.
@@ -193,7 +193,7 @@ En pretix solo puede comprar la entrada quien tiene un cupón (_voucher_): uno p
    - **Tag:** `inscripcion-AAAA`, para filtrarlos en la lista.
 4. Guarda y descarga la lista (**Download list** → `vouchers.csv`). La columna _Redeemed_ dice cuáles ya se usaron.
 
-Antes de abrir, comprueba en una ventana privada que la tienda sin cupón no muestra ninguna entrada y que con el enlace `pretix_url` + `redeem?voucher=CÓDIGO` aparecen las dos.
+Antes de abrir, comprueba en una ventana privada que sin cupón no se puede comprar ninguna entrada y que con el enlace `pretix_url` + `redeem?voucher=CÓDIGO` sí. Se puede probar en el modo test de la tienda, aunque el pago no se complete si el medio de pago no está habilitado en modo test. El recuadro para escribir un cupón en la portada de la tienda solo aparece cuando el evento ya tiene alguno.
 
 Los cupones de **beca** son aparte: otra tanda con su propio _Tag_ y un _Price effect_ con el descuento (por ejemplo _Reduce product price by (%)_). También sirven para comprar, porque llevan a las mismas entradas.
 
