@@ -339,7 +339,7 @@ function Home() {
             <ul className="testimonials-list">
               {testimonials.map((item) => (
                 <li key={item.author}>
-                  <blockquote>«{item.quote}»</blockquote>
+                  <blockquote>{item.quote}</blockquote>
                   <p>
                     <strong>{item.author}</strong>, PyCamp {item.year}
                     {item.translated && " (traducido del inglés)"} ·{" "}

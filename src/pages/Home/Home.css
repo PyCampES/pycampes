@@ -430,21 +430,29 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-lg);
+  gap: var(--spacing-xl);
   margin-top: var(--spacing-lg);
+  text-align: center;
 
   @media (max-width: 48em) {
     grid-template-columns: 1fr;
   }
 
-  & li {
-    border-left: 3px solid var(--brand-green-medium);
-    padding-left: var(--spacing-md);
+  /* A big green quotation mark over each quote */
+  & li::before {
+    content: "“";
+    display: block;
+    height: 3.2rem;
+    font-family: "Yeseva One", serif;
+    font-size: 6rem;
+    line-height: 0.8;
+    color: var(--brand-green-medium);
   }
 
   & blockquote {
-    font-size: var(--font-size-lg);
-    line-height: 1.5;
+    font-family: "Yeseva One", serif;
+    font-size: var(--font-size-xl);
+    line-height: 1.4;
     margin-bottom: var(--spacing-sm);
   }
 
