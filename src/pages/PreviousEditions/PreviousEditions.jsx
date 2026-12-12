@@ -21,8 +21,10 @@ function PreviousEditions() {
       <main className="page-fade">
         <section className="editions-hero">
           <div className="container">
+            <p className="eyebrow">Ediciones anteriores</p>
             <h1 className="page-title">
-              Ediciones <span className="highlight">anteriores</span>
+              {editions.length} ediciones,{" "}
+              <span className="highlight">muchas historias</span>
             </h1>
             <p className="editions-description">
               Desde 2022, una vez al año, unas 30 personas se juntan cuatro días
@@ -33,9 +35,6 @@ function PreviousEditions() {
 
         <section className="editions-list-section">
           <div className="container">
-            <h2 id="momentos" className="editions-subtitle">
-              Momentos de PyCamps anteriores
-            </h2>
             {/* A flat list, newest first: photo on one side, data on the
                 other, alternating sides on wide screens. */}
             <ol className="editions-list">
@@ -85,8 +84,11 @@ function PreviousEditions() {
         <section className="editions-projects">
           <div className="container editions-projects-container">
             <div>
-              <h2 id="proyectos" className="editions-projects-title">
+              <p className="eyebrow editions-projects-eyebrow">
                 Proyectos de la comunidad
+              </p>
+              <h2 id="proyectos" className="editions-projects-title">
+                Nacieron en un <span className="highlight">PyCamp</span>
               </h2>
               <p>
                 Cada proyecto lo propone alguien que viene al PyCamp y se

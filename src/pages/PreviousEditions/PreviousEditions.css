@@ -23,13 +23,6 @@
   padding: var(--spacing-xl) 0;
 }
 
-.editions-subtitle {
-  font-size: var(--font-size-h2);
-  letter-spacing: -0.45px;
-  text-align: center;
-  margin-bottom: var(--spacing-lg);
-}
-
 /* One edition per row, separated by lines, like the lists of /event */
 .editions-list {
   list-style: none;
@@ -173,7 +166,7 @@
   align-items: center;
   max-width: 64rem;
 
-  & p {
+  & p:not(.eyebrow) {
     color: var(--text-muted);
     font-size: var(--font-size-text);
     max-width: 36rem;
@@ -186,6 +179,10 @@
   @media (max-width: 48em) {
     grid-template-columns: 1fr;
   }
+}
+
+.editions-projects-eyebrow {
+  text-align: left;
 }
 
 .editions-projects-title {

@@ -59,7 +59,7 @@ function Footer() {
           <h3>El evento</h3>
           <ul>
             <li>
-              <Link to="/event">Próximo PyCamp</Link>
+              <Link to="/event">Próxima edición</Link>
             </li>
             <li>
               <Link to="/faqs">Preguntas frecuentes</Link>

@@ -501,8 +501,9 @@ function Faqs() {
       <main className="page-fade">
         <section className="faqs-hero">
           <div className="container faqs-hero-container">
+            <p className="eyebrow">Preguntas frecuentes</p>
             <h1 className="page-title">
-              Preguntas <span className="highlight">Frecuentes</span>
+              Tus dudas, <span className="highlight">resueltas</span>
             </h1>
             <p className="faqs-description">
               Todo lo que suele preguntar quien viene por primera vez.

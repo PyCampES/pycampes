@@ -214,8 +214,10 @@ function Home() {
 
         <section className="about">
           <div className="container about-container">
+            <p className="eyebrow">¿Qué es el PyCamp?</p>
             <h2 id="que-es" className="about-title">
-              ¿Qué es el <span className="highlight">PyCamp</span>?
+              Programar juntos{" "}
+              <span className="highlight">en la naturaleza</span>
             </h2>
             <p className="about-subtitle">
               Un fin de semana largo en una casa rural donde cada quien propone
@@ -298,10 +300,13 @@ function Home() {
         <section className="home-editions">
           <div className="container">
             <div className="home-editions-head">
-              <h2 id="ediciones" className="home-editions-title">
-                {editions.length} ediciones,{" "}
-                <span className="home-editions-highlight">y contando</span>
-              </h2>
+              <div>
+                <p className="eyebrow home-editions-eyebrow">Desde 2022</p>
+                <h2 id="ediciones" className="home-editions-title">
+                  {editions.length} ediciones,{" "}
+                  <span className="home-editions-highlight">y contando</span>
+                </h2>
+              </div>
               <dl className="home-editions-stats">
                 <div>
                   <dt>personas cada año</dt>

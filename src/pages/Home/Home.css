@@ -444,6 +444,11 @@
   color: var(--brand-green-light);
 }
 
+.home-editions-eyebrow {
+  color: var(--brand-green-light);
+  text-align: left;
+}
+
 .home-editions-stats {
   display: flex;
   gap: var(--spacing-lg);

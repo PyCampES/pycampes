@@ -80,16 +80,18 @@ function Diversity() {
       <main>
         <section className="page-fade diversity-hero">
           <div className="container diversity-hero-container">
+            <p className="eyebrow">Código de conducta</p>
             <h1 className="page-title">
-              Código de <span className="highlight">Conducta</span>
+              Todo el mundo <span className="highlight">a gusto</span>
             </h1>
             <p className="diversity-description">
               PyCamp es un evento de la comunidad que busca mejorar la
               comunicación y colaboración entre los desarrolladores.
             </p>
 
+            <p className="eyebrow">Nuestros valores</p>
             <h2 id="valores" className="values-title">
-              Nuestros valores fundamentales
+              Lo que nos <span className="highlight">guía</span>
             </h2>
             <p className="values-description">
               Queremos que todos los asistentes tengan una experiencia agradable
