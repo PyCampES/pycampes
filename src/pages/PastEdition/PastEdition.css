@@ -131,9 +131,9 @@
     gap: var(--spacing-xs);
     position: relative;
 
-    /* Scrolls sideways if the years don't fit. */
+    /* On phones the space between them comes from space-between alone */
     @media (max-width: 48em) {
-      overflow-x: auto;
+      gap: 0;
     }
   }
 
@@ -165,8 +165,10 @@
       background 0.2s,
       color 0.2s;
 
+    /* On phones, smaller so the six fit in one line */
     @media (max-width: 48em) {
-      padding: 0.25rem 0.75rem;
+      padding: 0.25rem 0.375rem;
+      font-size: var(--font-size-sm);
     }
 
     &:hover {
@@ -194,6 +196,13 @@
   & img {
     width: 1rem;
     height: 1rem;
+  }
+
+  /* On phones, only the arrow (the link keeps its name for screen readers) */
+  & span {
+    @media (max-width: 48em) {
+      display: none;
+    }
   }
 }
 

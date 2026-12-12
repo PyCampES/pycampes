@@ -26,8 +26,8 @@ function Timeline({ edition, label }) {
             </li>
           ))}
           <li className="past-edition-timeline-next">
-            <Link to="/event">
-              Próxima
+            <Link to="/event" aria-label="Próxima edición">
+              <span>Próxima</span>
               <img src={iconArrowRight} alt="" />
             </Link>
           </li>
