@@ -162,7 +162,7 @@ function Press() {
                 <section
                   key={group.year}
                   className="press-edition"
-                  aria-labelledby={`press-${group.year}`}
+                  aria-labelledby={`edicion-${group.year}`}
                 >
                   <div className="press-edition-aside">
                     <div className="press-edition-sticky">
@@ -174,7 +174,7 @@ function Press() {
                         />
                       )}
                       <h2
-                        id={`press-${group.year}`}
+                        id={`edicion-${group.year}`}
                         className="press-edition-year"
                       >
                         {group.title}
@@ -214,6 +214,7 @@ function Press() {
         </section>
 
         <CTA
+          id="envia-un-enlace"
           title="¿Escribiste sobre el PyCamp?"
           description="Si publicaste una crónica, un vídeo, un hilo o un podcast sobre alguna edición, mándanos el enlace y lo añadimos a esta página."
           primaryButton={{

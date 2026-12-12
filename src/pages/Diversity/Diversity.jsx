@@ -16,24 +16,28 @@ import "./Diversity.css";
 function Diversity() {
   const coreValues = [
     {
+      id: "respeto",
       title: "Respeto Mutuo",
       description:
         "Trata a todos con dignidad y consideración, independientemente de su origen o experiencia.",
       icon: iconHeart,
     },
     {
+      id: "inclusion",
       title: "Inclusión",
       description:
         "Creamos un espacio seguro para personas de todos los géneros, orientaciones, etnias y habilidades.",
       icon: iconUsersGroup,
     },
     {
+      id: "profesionalismo",
       title: "Profesionalismo",
       description:
         "Mantén un ambiente apropiado para una audiencia diversa y profesional.",
       icon: iconShield,
     },
     {
+      id: "comunicacion-amable",
       title: "Comunicación amable",
       description:
         "Evita insultos, desprecio o cualquier forma de acoso hacia otros participantes.",
@@ -84,7 +88,9 @@ function Diversity() {
               comunicación y colaboración entre los desarrolladores.
             </p>
 
-            <h2 className="values-title">Nuestros valores fundamentales</h2>
+            <h2 id="valores" className="values-title">
+              Nuestros valores fundamentales
+            </h2>
             <p className="values-description">
               Queremos que todos los asistentes tengan una experiencia agradable
               y satisfactoria.
@@ -93,8 +99,12 @@ function Diversity() {
             </p>
 
             <div className="values-grid">
-              {coreValues.map((value, index) => (
-                <article key={index} className="card value-card">
+              {coreValues.map((value) => (
+                <article
+                  key={value.id}
+                  id={value.id}
+                  className="card value-card"
+                >
                   <div className="value-icon">
                     <img src={value.icon} alt="" />
                   </div>
@@ -108,7 +118,9 @@ function Diversity() {
 
         <section className="short-version">
           <div className="container short-version-container">
-            <h2 className="section-title">La versión corta</h2>
+            <h2 id="version-corta" className="section-title">
+              La versión corta
+            </h2>
 
             <div className="short-version-list">
               {shortVersion.map((item, index) => (
@@ -130,7 +142,9 @@ function Diversity() {
 
         <section className="long-version">
           <div className="container long-version-container">
-            <h2 className="section-title">La versión larga</h2>
+            <h2 id="version-larga" className="section-title">
+              La versión larga
+            </h2>
             <p className="section-description">
               Haz clic en cada pregunta para expandir los detalles.
             </p>
@@ -152,7 +166,9 @@ function Diversity() {
               <img src={iconMail} alt="" />
             </div>
 
-            <h2 className="report-title">¿Necesitas reportar algo?</h2>
+            <h2 id="reportar" className="report-title">
+              ¿Necesitas reportar algo?
+            </h2>
             <p className="report-description">
               Si eres objeto de acoso, notas que alguien más está siendo
               acosado, o tienes cualquier otra reclamación, por favor contáctate
@@ -184,6 +200,7 @@ function Diversity() {
         </section>
 
         <CTA
+          id="mas-preguntas"
           title="¿Tienes más preguntas?"
           description="Te animamos a que revises toda la información sobre el próximo
               PyCamp y nuestro apartado de FAQs. También puedes contactar con

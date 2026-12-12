@@ -103,7 +103,7 @@ function PastEdition({ year }) {
 
         <section className="past-edition-photos">
           <div className="container">
-            <h2 className="past-edition-heading">
+            <h2 id="momentos" className="past-edition-heading">
               Momentos del PyCamp {edition.year}
             </h2>
             <PhotoGallery photos={photos.slice(1)} layout="masonry" />
@@ -115,6 +115,7 @@ function PastEdition({ year }) {
         <Timeline edition={edition} label="Ediciones (final de la página)" />
 
         <CTA
+          id="apuntate"
           title="¿Te lo perdiste?"
           description="Mira cómo será la próxima edición y cómo apuntarte."
           primaryButton={{ text: "Ver la próxima edición", to: "/event" }}

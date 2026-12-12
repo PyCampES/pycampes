@@ -4,6 +4,12 @@
   box-sizing: border-box;
 }
 
+/* Titles and blocks with an id can be linked as #<id>: leave room for the
+   fixed navbar when the page scrolls to them. */
+[id] {
+  scroll-margin-top: calc(var(--navbar-height) + var(--spacing-md));
+}
+
 body {
   font-family: "Nunito", sans-serif;
   color: var(--text-primary);

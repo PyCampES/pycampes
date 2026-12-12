@@ -11,7 +11,7 @@ function Projects({ edition }) {
   return (
     <section className="past-edition-projects">
       <div className="container">
-        <h2 className="past-edition-heading">
+        <h2 id="proyectos" className="past-edition-heading">
           Proyectos del PyCamp {edition.year}
         </h2>
         <p className="projects-intro">

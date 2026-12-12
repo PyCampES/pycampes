@@ -89,7 +89,9 @@ function Event() {
         {/* Ticket Section (no price card) */}
         <section className="ticket-section">
           <div className="container ticket-container">
-            <h2 className="section-title">¿Qué incluye la entrada?</h2>
+            <h2 id="que-incluye" className="section-title">
+              ¿Qué incluye la entrada?
+            </h2>
             <p className="section-subtitle">
               Todo lo que necesitas para centrarte en lo importante: programar,
               aprender y conectar con la comunidad.
@@ -113,7 +115,9 @@ function Event() {
 
         <section className="roadmap-section">
           <div className="container roadmap-container">
-            <h2 className="section-title">¿Cómo funciona?</h2>
+            <h2 id="como-funciona" className="section-title">
+              ¿Cómo funciona?
+            </h2>
             <p className="section-subtitle">
               Un formato exitoso que hemos ido perfeccionando durante las
               últimas 4 ediciones y que maximiza el aprendizaje, la colaboración
@@ -122,7 +126,11 @@ function Event() {
 
             <div className="roadmap-timeline">
               {roadmapDays.map((day, index) => (
-                <div key={index} className="timeline-item">
+                <div
+                  key={index}
+                  id={`dia-${index + 1}`}
+                  className="timeline-item"
+                >
                   <div className="timeline-marker">
                     <div className="timeline-circle"></div>
                     <img src={day.icon} alt="" className="timeline-icon" />

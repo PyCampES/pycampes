@@ -201,10 +201,11 @@ function Event() {
   ];
 
   // "Un día en el PyCamp": the schedule of a typical day (as in the FAQs),
-  // each part with a photo from a past edition.
+  // each part with a photo from a past edition. The id links to it as #<id>.
   const daySchedule = [
     {
       time: "08:00",
+      id: "desayuno",
       title: "Desayuno",
       description: "Cada quien a su ritmo, café en mano.",
       photo: photoBreakfast2024,
@@ -212,6 +213,7 @@ function Event() {
     },
     {
       time: "10:00",
+      id: "hack-de-manana",
       title: "Hack de mañana",
       description:
         "Cada proyecto tiene su slot en el tablero. Te sumas al que quieras.",
@@ -220,6 +222,7 @@ function Event() {
     },
     {
       time: "13:00",
+      id: "comida",
       title: "Comida",
       description:
         "Todos en la misma mesa. Ideal para conocer a quien aún no conoces.",
@@ -228,6 +231,7 @@ function Event() {
     },
     {
       time: "14:30",
+      id: "hack-de-tarde",
       title: "Hack de tarde",
       description: "Bloques largos, con merienda y algún paseo por el bosque.",
       photo: photoAfternoonHack2023,
@@ -235,6 +239,7 @@ function Event() {
     },
     {
       time: "21:00",
+      id: "cena-y-noche",
       title: "Cena y noche",
       description:
         "Juegos de mesa, karaoke de charlas, sobremesas y hack nocturno para quien tenga energía.",
@@ -261,7 +266,7 @@ function Event() {
                 <div className="info-icon">
                   <img src={iconCalendar} alt="" />
                 </div>
-                <h3>¿Cuándo?</h3>
+                <h3 id="cuando">¿Cuándo?</h3>
                 <p className="info-highlight">{dates}</p>
                 <p className="info-description">{datesDescription}</p>
               </div>
@@ -270,7 +275,7 @@ function Event() {
                 <div className="info-icon">
                   <img src={iconMapPin} alt="" />
                 </div>
-                <h3>¿Dónde?</h3>
+                <h3 id="donde">¿Dónde?</h3>
                 <p className="info-highlight">
                   <a
                     href={venueMapsUrl}
@@ -307,7 +312,7 @@ function Event() {
                 <div className="newsletter-icon">
                   <img src={iconCheckCircleOrange} alt="" />
                 </div>
-                <h2 className="newsletter-title">
+                <h2 id="inscripcion" className="newsletter-title">
                   La inscripción está abierta
                 </h2>
                 <p className="newsletter-description">
@@ -337,7 +342,9 @@ function Event() {
 
         <section className="venue-section">
           <div className="container venue-container">
-            <h2 className="section-title">Conoce Can Masriera</h2>
+            <h2 id="can-masriera" className="section-title">
+              Conoce Can Masriera
+            </h2>
             <p className="section-subtitle">
               Bosque, vistas al mar y una masía con todo lo necesario para
               programar a gusto y desconectar entre sesión y sesión.
@@ -349,7 +356,9 @@ function Event() {
 
         <section className="ticket-section">
           <div className="container ticket-container">
-            <h2 className="section-title">¿Qué incluye la entrada?</h2>
+            <h2 id="que-incluye" className="section-title">
+              ¿Qué incluye la entrada?
+            </h2>
             <p className="section-subtitle">
               Todo lo que necesitas para centrarte en lo importante: programar,
               aprender y conectar con la comunidad.
@@ -392,7 +401,7 @@ function Event() {
                 </div>
               )}
               <div className="booking-steps">
-                <h3>Cómo se reserva</h3>
+                <h3 id="como-se-reserva">Cómo se reserva</h3>
                 <ol>
                   <li>
                     <strong>Rellenas el formulario</strong> de inscripción
@@ -422,7 +431,9 @@ function Event() {
 
         <section className="roadmap-section">
           <div className="container roadmap-container">
-            <h2 className="section-title">Un día en el PyCamp</h2>
+            <h2 id="un-dia" className="section-title">
+              Un día en el PyCamp
+            </h2>
             <p className="section-subtitle">
               Llegamos el primer día por la mañana y nos vamos el último por la
               tarde. Los días son más o menos así, y nada es obligatorio: cada
@@ -430,7 +441,7 @@ function Event() {
             </p>
             <div className="day-schedule">
               {daySchedule.map((part) => (
-                <div key={part.time} className="card day-part">
+                <div key={part.time} id={part.id} className="card day-part">
                   <img src={part.photo} alt={part.alt} loading="lazy" />
                   <span className="day-part-time">{part.time}</span>
                   <h3>{part.title}</h3>
@@ -448,12 +459,14 @@ function Event() {
           </div>
         </section>
 
-        <section id="project-idea" className="project-idea-section">
+        <section className="project-idea-section">
           <div className="card project-idea-container">
             <div className="idea-icon">
               <img src={iconBulb} alt="" />
             </div>
-            <h2 className="section-title">¿Tienes una idea de proyecto?</h2>
+            <h2 id="idea-de-proyecto" className="section-title">
+              ¿Tienes una idea de proyecto?
+            </h2>
             <p className="section-description">
               PyCamp es el lugar perfecto para desarrollar tu idea con ayuda de
               la comunidad. Propón tu proyecto para la próxima edición y
@@ -477,6 +490,7 @@ function Event() {
         </section>
 
         <CTA
+          id="apuntate"
           title="¿Te apuntas al PyCamp 2027?"
           description={
             <>
