@@ -329,9 +329,10 @@ function Home() {
               ))}
             </ul>
 
-            <Button to="/previous-editions" variant="secondary">
+            <Link to="/previous-editions" className="home-editions-all">
               Ver todas las ediciones
-            </Button>
+              <img src={iconArrowRight} alt="" />
+            </Link>
           </div>
         </section>
 

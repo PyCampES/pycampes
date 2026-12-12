@@ -539,6 +539,27 @@
   }
 }
 
+.home-editions-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--text-inverse);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+
+  /* The arrow is green: white here, on the green band */
+  & img {
+    width: 1.25rem;
+    filter: brightness(0) invert(1);
+    transition: transform 0.2s;
+  }
+
+  &:hover img {
+    transform: translateX(4px);
+  }
+}
+
 /* Sponsors Section */
 .sponsors {
   background: var(--surface-background);

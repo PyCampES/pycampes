@@ -46,7 +46,9 @@ function CTA({
           </div>
         </div>
         {photo && (
-          <img src={photo} alt="" className="cta-photo" loading="lazy" />
+          <div className="cta-photo">
+            <img src={photo} alt="" loading="lazy" />
+          </div>
         )}
       </div>
     </section>
