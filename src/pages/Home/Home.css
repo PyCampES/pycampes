@@ -231,16 +231,17 @@
 
   & h3 {
     font-size: var(--font-size-xl);
+    color: var(--text-muted);
   }
 
   & s {
-    font-weight: 600;
     text-decoration-color: var(--brand-green-medium);
     text-decoration-thickness: 2px;
   }
 
+  /* Darker than the crossed-out title: what it is reads first */
   & p {
-    color: var(--text-muted);
+    color: var(--text-primary);
   }
 }
 
