@@ -212,14 +212,21 @@ function Faqs() {
       id: "habitaciones",
       question: "¿Cómo son las habitaciones?",
       answer: (
-        <p>
-          Dormimos todos en el venue, en habitaciones compartidas con otras
-          personas asistentes. La organización reparte las habitaciones antes
-          del evento y en la puerta de cada una ponemos un cartel con quiénes
-          duermen ahí. Si roncas, o necesitas dormir en un sitio tranquilo,
-          avísanos y lo tenemos en cuenta al repartirlas. En cualquier caso, te
-          recomendamos traer tapones para los oídos.
-        </p>
+        <>
+          <p>
+            Dormimos todos en el venue, en habitaciones compartidas con otras
+            personas asistentes. La organización reparte las habitaciones antes
+            del evento y en la puerta de cada una ponemos un cartel con quiénes
+            duermen ahí.
+          </p>
+          <p>
+            En el formulario de inscripción puedes pedir una{" "}
+            <strong>habitación de solo mujeres</strong>. También te preguntamos
+            si roncas: quienes roncan duermen juntos, y así el resto descansa
+            tranquilo. En cualquier caso, te recomendamos traer tapones para los
+            oídos.
+          </p>
+        </>
       ),
     },
     {
@@ -424,6 +431,19 @@ function Faqs() {
       ),
     },
     {
+      id: "fotos",
+      question: "¿Voy a salir en las fotos?",
+      answer: (
+        <p>
+          Solo si quieres. Durante el evento sacamos fotos para el álbum de la
+          edición, la web y las redes. En la charla de bienvenida del primer
+          día preguntamos quién prefiere no salir, y lo respetamos. Si después
+          encuentras una foto tuya que quieres quitar, escríbenos a{" "}
+          <a href="mailto:info@pycamp.es">info@pycamp.es</a> y la quitamos.
+        </p>
+      ),
+    },
+    {
       id: "sin-conocer-a-nadie",
       question: "Voy sin conocer a nadie, ¿es raro?",
       answer: (
@@ -481,6 +501,7 @@ function Faqs() {
         "habitaciones",
         "restricciones-alimentarias",
         "comida-y-bebida",
+        "fotos",
         "codigo-de-conducta",
       ],
     },
