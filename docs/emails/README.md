@@ -199,15 +199,27 @@ Los cupones de **beca** son aparte: otra tanda con su propio _Tag_ y un _Price e
 
 Si faltan cupones, crea más con el mismo formulario. Si alguien deja vencer la reserva, **borra** su cupón en pretix (_Vouchers_ → el código → _Delete_): solo se puede borrar si no se ha usado.
 
+### La tienda de pretix
+
+Lo que se configuró en 2027 (tienda `pretix_url`, organizador _python-spain_). Al preparar la edición siguiente, revisa cada punto:
+
+- **Dos entradas**, en este orden: **Entrada normal** (`price`) y **Entrada de apoyo** (`support_price`). Los nombres tienen que coincidir con los del email `04-haz-el-pago`, que habla de «la normal» y «la entrada de apoyo».
+- **Descripciones:** la normal dice qué incluye (alojamiento de 4 días y 3 noches, pensión completa, PyBus de ida y vuelta desde Barcelona) y que PyCamp es sin ánimo de lucro y el precio cubre solo los costes. La de apoyo dice que incluye exactamente lo mismo y que lo que se aporta de más cubre gastos y ayuda a que vengan más personas.
+- **Precios con IVA incluido** (21 %).
+- **Fecha, hora de inicio y fin y lugar** del evento: los de `edition.toml`.
+- **Factura:** se pide en pretix al comprar, no en el formulario de inscripción.
+- **Modo test:** para probar la compra con un cupón. Al terminar, borra los pedidos de prueba (gastan el cupón y ocupan plaza) y pasa la tienda a **producción**. El último paso es activar la venta.
+- **Avisos de pago para el equipo:** pretix solo escribe al comprador. Cada organizador activa en su cuenta (su nombre arriba a la derecha → _Notifications_) los emails de **Order marked as paid** (y, si quiere, **Order placed**) para el evento. Con ese email se cambia el Estado de la persona a `Pagado` en Sender (ver [Proceso de inscripción](#proceso-de-inscripción)).
+
 ## Proceso de inscripción
 
-Se hace a mano en el panel de Sender (_Subscribers_), persona por persona:
+La persona rellena el formulario de Google (desde el botón de reserva de la web), recibe el email «Haz el pago» con su código, pulsa «Comprar mi entrada» (el código ya va en el enlace) y paga en pretix. Lo demás se hace a mano, persona por persona, en el panel de Sender (_Subscribers_). Hay un resumen de estos pasos en una tarjeta de la columna _Info_ del tablero de Trello de la edición.
 
 1. La persona se inscribe en el formulario de Google del PyCamp.
 2. Búscala en Sender. Si no está, créala con su email (y su nombre, si lo tienes) y guárdala **sin** rellenar el Estado.
 3. Rellena su **Cupón** con un código de pretix sin usar (ver [Cupones de pretix](#cupones-de-pretix)) y su **Año** con el de la edición. **Guarda.** En pretix, pon su email en el _Comment_ de ese cupón: así se sabe de quién es cada código y cuáles quedan libres.
 4. Edítala otra vez y cambia su **Estado** a `Inscrito`. **Guarda.** → empieza el workflow _Inscritos sin pagar_ y le llega «Haz el pago» con su código.
-5. Cuando su compra aparezca en pretix, cambia su **Estado** a `Pagado` → sale del workflow anterior y empieza _Pagados_, que la añade al grupo **Asistentes AAAA**.
+5. Cuando su compra aparezca pagada en pretix (_Orders_), cambia su **Estado** a `Pagado` → sale del workflow anterior y empieza _Pagados_, que la añade al grupo **Asistentes AAAA**, le manda «Plaza confirmada» y, al día siguiente, el enlace al grupo de Telegram. Este paso no es automático: mientras la venta esté abierta, mira los pedidos de pretix una vez al día.
 
 Por qué en dos pasos (3 y 4): el workflow se dispara cuando el Estado _cambia_. Si el cupón se carga después, el email sale con el código vacío; y si se crea la persona ya con el Estado puesto, puede que Sender no lo cuente como un cambio y no se envíe nada.
 
