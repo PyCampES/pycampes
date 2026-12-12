@@ -80,8 +80,8 @@ function Diversity() {
   // Quien prefiera no escribir a una dirección compartida puede hablar
   // directamente con una persona del equipo.
   const organizers = [
-    { name: "Manuel", email: "manuel@pycamp.es", photo: photoManuel },
     { name: "Johanna", email: "johanna@pycamp.es", photo: photoJohanna },
+    { name: "Manuel", email: "manuel@pycamp.es", photo: photoManuel },
   ];
 
   return (
