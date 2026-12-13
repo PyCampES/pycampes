@@ -121,7 +121,7 @@ function Event() {
     {
       icon: iconCroissant,
       title: "Pensión completa",
-      subtitle: "Desayuno, comida, merienda y cena",
+      subtitle: "Comida casera: desayuno, comida, merienda y cena",
     },
     {
       icon: iconTrain,
@@ -350,8 +350,9 @@ function Event() {
               Conoce <span className="highlight">Can Masriera</span>
             </h2>
             <p className="section-subtitle">
-              Bosque, vistas al mar y una masía con todo lo necesario para
-              programar a gusto y desconectar entre sesión y sesión.
+              Una masía en el bosque, con vistas al mar y pinos para
+              desconectar entre sesión y sesión. La comida es casera y se
+              cocina en la propia masía: nada de bufé de conferencia.
             </p>
 
             <PhotoGallery photos={venuePhotos} visible={5} />
