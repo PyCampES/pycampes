@@ -566,10 +566,9 @@ function Faqs() {
           title="¿Aún tienes dudas?"
           description={
             <>
-              Te animamos a que revises toda la información sobre el próximo
-              PyCamp.
-              <br />
-              Si no encuentras la respuesta, escríbenos y te respondemos.
+              Escríbenos a{" "}
+              <a href="mailto:info@pycamp.es">info@pycamp.es</a>. Lo leemos
+              Johanna y Manuel, y contestamos nosotros mismos.
             </>
           }
           primaryButton={{
