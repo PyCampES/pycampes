@@ -461,8 +461,13 @@
     font-size: var(--font-size-sm);
   }
 
+  & strong {
+    display: block;
+  }
+
   & a {
     color: var(--brand-green-medium);
+    white-space: nowrap;
   }
 }
 
