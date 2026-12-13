@@ -94,22 +94,6 @@ function readContent(path) {
   return { frontMatter, body: parts[2] };
 }
 
-// The button is plain HTML and not <mj-button>, to keep its colors in the
-// Gmail app in dark mode. Gmail lightens dark text there: green text on the
-// yellow button could not be read. Light text on a dark background is left as
-// it is, and Gmail never changes background images, so the green also goes as
-// a linear-gradient().
-function buttonMjml(href, text) {
-  const background = "#2d5c23";
-  const color = "#edbf59";
-  return `<mj-text align="center" padding="20px 50px">
-<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:separate;margin:0 auto;"><tr>
-<td align="center" bgcolor="${background}" style="border-radius:12px;mso-padding-alt:13px 27px;background-color:${background};background-image:linear-gradient(${background},${background});">
-<a href="${href}" target="_blank" style="display:inline-block;padding:13px 27px;mso-padding-alt:0;border-radius:12px;color:${color};font-size:16px;font-weight:bold;line-height:120%;text-decoration:none;">${text}</a>
-</td></tr></table>
-</mj-text>`;
-}
-
 function bodyToMjml(body, image) {
   const blocks = [];
   if (image) {
@@ -129,7 +113,7 @@ function bodyToMjml(body, image) {
     const button = line.match(BUTTON);
     if (button) {
       flushText();
-      blocks.push(buttonMjml(button[2], button[1]));
+      blocks.push(`<mj-button href="${button[2]}">${button[1]}</mj-button>`);
     } else {
       markdown.push(line);
     }

@@ -18,6 +18,20 @@
       <mj-all font-family="'Inter', Helvetica, Arial, sans-serif" />
       <mj-section padding="0" />
       <mj-text color="#515856" font-size="16px" line-height="165%" padding="0 50px" />
+      <!--
+        Green with yellow text, the other way round from the web: the Gmail app
+        in dark mode lightens dark text, and green on yellow could not be read.
+        It leaves light text on a dark background as it is.
+      -->
+      <mj-button
+        background-color="#2d5c23"
+        color="#edbf59"
+        font-weight="bold"
+        border-radius="12px"
+        font-size="16px"
+        inner-padding="13px 27px"
+        padding="20px 50px"
+      />
     </mj-attributes>
     <mj-style inline="inline">
       h1 { font-size: 32px; line-height: 125%; font-weight: bold; color: #2d5c23; text-align: center; margin: 0 0 20px; }
