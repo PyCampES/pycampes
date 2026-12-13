@@ -94,28 +94,18 @@ function readContent(path) {
   return { frontMatter, body: parts[2] };
 }
 
-// The button is plain HTML and not <mj-button>, to get it right in the Gmail
-// app in dark mode. Gmail lightens dark text and borders there (the green text
-// became light green on the yellow button and could not be read), but it leaves
-// background images alone:
-// - the colors also go as linear-gradient(), and the border is a green cell
-//   around the button, so the background and the border never change;
-// - in Gmail only (u + .body in template.mjml) the text is drawn with blend
-//   modes over those backgrounds: Gmail sees light text and leaves it, and the
-//   blending turns it back into dark green. Other clients ignore those classes.
-const BUTTON_COLORS = { background: "#edbf59", text: "#2d5c23" };
-
+// The button is plain HTML and not <mj-button>, to keep its colors in the
+// Gmail app in dark mode. Gmail lightens dark text there: green text on the
+// yellow button could not be read. Light text on a dark background is left as
+// it is, and Gmail never changes background images, so the green also goes as
+// a linear-gradient().
 function buttonMjml(href, text) {
-  const { background, text: color } = BUTTON_COLORS;
-  const solid = (value) =>
-    `background-color:${value};background-image:linear-gradient(${value},${value});`;
+  const background = "#2d5c23";
+  const color = "#edbf59";
   return `<mj-text align="center" padding="20px 50px">
-<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:separate;margin:0 auto;">
-<tr><td bgcolor="${color}" style="padding:2px;border-radius:12px;${solid(color)}">
-<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate;"><tr>
-<td align="center" bgcolor="${background}" style="border-radius:10px;mso-padding-alt:11px 25px;${solid(background)}">
-<a href="${href}" target="_blank" style="display:inline-block;padding:11px 25px;mso-padding-alt:0;border-radius:10px;color:${color};font-size:16px;line-height:120%;text-decoration:none;"><span class="gmail-blend-multiply"><span class="gmail-blend-difference">${text}</span></span></a>
-</td></tr></table>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="border-collapse:separate;margin:0 auto;"><tr>
+<td align="center" bgcolor="${background}" style="border-radius:12px;mso-padding-alt:13px 27px;background-color:${background};background-image:linear-gradient(${background},${background});">
+<a href="${href}" target="_blank" style="display:inline-block;padding:13px 27px;mso-padding-alt:0;border-radius:12px;color:${color};font-size:16px;font-weight:bold;line-height:120%;text-decoration:none;">${text}</a>
 </td></tr></table>
 </mj-text>`;
 }
@@ -182,7 +172,7 @@ export async function buildEmails() {
       "template.mjml"
     ).replace("<!-- CONTENT -->", content);
 
-    let { html, errors } = await mjml2html(mjml, {
+    const { html, errors } = await mjml2html(mjml, {
       validationLevel: "strict",
     });
     if (errors?.length) {
@@ -190,9 +180,6 @@ export async function buildEmails() {
         `${name}: ${errors.map((error) => error.formattedMessage).join("\n")}`
       );
     }
-    // Lets template.mjml style Gmail only: Gmail turns the doctype into a <u>
-    // just before the body, so "u + .body" matches nowhere else.
-    html = html.replace("<body ", '<body class="body" ');
     const pending = [...new Set(html.match(/POR DEFINIR[^<"]*/g) || [])];
     emails.push({ name: basename(name, ".md"), values, html, pending });
   }

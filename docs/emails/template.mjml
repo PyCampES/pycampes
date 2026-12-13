@@ -30,16 +30,6 @@
       blockquote p { margin: 0; }
       .footer a { color: #eaeced; }
     </mj-style>
-    <!--
-      Gmail only (see buttonMjml in build.mjs). The button text is light
-      (#d2a3dc, the opposite of #2d5c23), so Gmail in dark mode does not change
-      it; "difference" over white turns it into #2d5c23 and "multiply" lays it
-      over the yellow background.
-    -->
-    <mj-style>
-      u + .body .gmail-blend-multiply { background-image: linear-gradient(#ffffff, #ffffff); mix-blend-mode: multiply; }
-      u + .body .gmail-blend-difference { background-image: linear-gradient(#000000, #000000); mix-blend-mode: difference; color: #d2a3dc; }
-    </mj-style>
   </mj-head>
 
   <mj-body background-color="#f4f7fa" width="640px">
