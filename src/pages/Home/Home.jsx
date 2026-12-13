@@ -125,7 +125,7 @@ function Home() {
   const reassurances = [
     {
       title: "Habitaciones compartidas, repartidas por la organización.",
-      text: "Si roncas o duermes con el sueño ligero, nos avisas y lo tenemos en cuenta.",
+      text: "Puedes pedir una habitación de solo mujeres y, si roncas o duermes con el sueño ligero, nos avisas y lo tenemos en cuenta.",
     },
     {
       title: "No hace falta ser experto.",
