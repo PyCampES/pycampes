@@ -24,7 +24,7 @@ function Event() {
     {
       icon: iconCroissant,
       title: "Pensión completa",
-      subtitle: "Desayuno, comida, merienda y cena",
+      subtitle: "Comida casera: desayuno, comida, merienda y cena",
     },
     {
       icon: iconTrain,
