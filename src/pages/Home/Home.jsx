@@ -299,8 +299,8 @@ function Home() {
                 src={photoSelfie2026}
                 alt="Selfie de tres participantes al aire libre"
                 loading="lazy"
-                // keep the three faces, on the right of the photo, in the crop
-                style={{ objectPosition: "75% center" }}
+                // keep both faces in the part this photo shows behind the other one
+                style={{ objectPosition: "90% center" }}
               />
               <img
                 src={photoSelfieCircle2022}
