@@ -296,16 +296,16 @@ function Home() {
           <div className="container strangers-container">
             <div className="strangers-photos">
               <img
-                src={photoSelfieCircle2022}
-                alt="Selfie de un grupo en círculo, mirando al cielo entre los árboles"
-                loading="lazy"
-              />
-              <img
                 src={photoSelfie2026}
                 alt="Selfie de tres participantes al aire libre"
                 loading="lazy"
                 // keep the three faces, on the right of the photo, in the crop
                 style={{ objectPosition: "75% center" }}
+              />
+              <img
+                src={photoSelfieCircle2022}
+                alt="Selfie de un grupo en círculo, mirando al cielo entre los árboles"
+                loading="lazy"
               />
             </div>
             <div className="strangers-text">
