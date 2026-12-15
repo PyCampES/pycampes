@@ -21,7 +21,7 @@ Casi todo sale de un único archivo, [`emails/edition.toml`](emails/edition.toml
 
 Justo después de cerrar la anterior (ver el paso 7).
 
-- [ ] Duplica el tablero de Trello del año anterior y revisa la sección _Aprendizajes_ de la [guía](guia-organizadores-pycamp.md).
+- [ ] Crea el tablero de Trello del año desde la plantilla (`npm run trello -- crear` y `sync`, ver [`trello/README.md`](trello/README.md)) y revisa la sección _Aprendizajes_ de la [guía](guia-organizadores-pycamp.md).
 - [ ] Google Drive: crea la carpeta `PyCampES <año>`.
 - [ ] `edition.toml`: cambia `year`, `edition` y `drive_folder` (el id de la carpeta nueva). Vuelve a poner en `POR DEFINIR` los datos que eran del año anterior (fechas, venue, enlaces, PyBus, camisetas, fotos, encuesta).
 - [ ] Sender: crea el grupo **Asistentes \<año\>** y, con el MCP, cambia la acción _Copy to group_ del workflow _Pagados_ a ese grupo (ver [Pagados](emails/README.md#pagados)). Crea también el segmento **No inscritos \<año\>** (_Newsletter_ y _Estado_ vacío; ver [Journey «No inscritos»](emails/README.md#journey-no-inscritos-03a-a-03d)). Su nombre va en `not_registered_segment`.

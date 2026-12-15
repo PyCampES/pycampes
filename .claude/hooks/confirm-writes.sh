@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse hook (Bash): asks for confirmation before any command that changes
 # something in Sender.net (campaigns, schedules, subscribers, groups, forms...)
-# or in Google Forms/Drive, so no email is sent and no form is changed by
+# in Google Forms/Drive or in Trello, so no email is sent and no form is changed by
 # mistake. Read-only commands (GET, dry runs) go through without asking.
 
 command=$(jq -r '.tool_input.command // empty')
@@ -16,6 +16,10 @@ elif grep -qE '(forms:api|forms/api\.mjs).*update' <<<"$command"; then
   reason="Cambia un formulario de Google Forms"
 elif grep -qi 'googleapis\.com' <<<"$command" && grep -qE "batchUpdate|$writes" <<<"$command"; then
   reason="Cambia algo en Google Forms o Google Drive"
+elif grep -qE '(npm run (-s |--silent )?trello|trello/trello\.mjs).*(update|crear)' <<<"$command"; then
+  reason="Cambia el tablero de Trello (o crea uno)"
+elif grep -qi 'trello\.com' <<<"$command" && grep -qE "$writes" <<<"$command"; then
+  reason="Cambia algo en Trello"
 fi
 
 if [ -n "$reason" ]; then
