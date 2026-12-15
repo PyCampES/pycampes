@@ -14,6 +14,7 @@ import {
   photoWhiteboard2023,
   photoDemo2024,
   photoSelfie2026,
+  photoSelfieCircle2022,
   photoSharedTable2024,
   photoGroup,
 } from "../../assets";
@@ -295,16 +296,16 @@ function Home() {
           <div className="container strangers-container">
             <div className="strangers-photos">
               <img
-                src={editionPhoto("2024", "06")}
-                alt="Selfie de dos participantes brindando"
-                loading="lazy"
-              />
-              <img
                 src={photoSelfie2026}
                 alt="Selfie de tres participantes al aire libre"
                 loading="lazy"
-                // keep the three faces, on the right of the photo, in the crop
-                style={{ objectPosition: "75% center" }}
+                // keep both faces in the part this photo shows behind the other one
+                style={{ objectPosition: "90% center" }}
+              />
+              <img
+                src={photoSelfieCircle2022}
+                alt="Selfie de un grupo en círculo, mirando al cielo entre los árboles"
+                loading="lazy"
               />
             </div>
             <div className="strangers-text">
