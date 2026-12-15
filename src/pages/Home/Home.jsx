@@ -14,6 +14,7 @@ import {
   photoWhiteboard2023,
   photoDemo2024,
   photoSelfie2026,
+  photoSelfieCircle2022,
   photoSharedTable2024,
   photoGroup,
 } from "../../assets";
@@ -295,8 +296,8 @@ function Home() {
           <div className="container strangers-container">
             <div className="strangers-photos">
               <img
-                src={editionPhoto("2024", "06")}
-                alt="Selfie de dos participantes brindando"
+                src={photoSelfieCircle2022}
+                alt="Selfie de un grupo en círculo, mirando al cielo entre los árboles"
                 loading="lazy"
               />
               <img
