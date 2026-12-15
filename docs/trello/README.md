@@ -12,30 +12,30 @@ El tablero de Trello de cada edición se puede bajar a Markdown y, al revés, un
 ## Comandos
 
 ```sh
-npm run trello -- volcar <tablero> <carpeta>   # baja el tablero, con los adjuntos
-npm run trello -- sync <carpeta> <tablero>     # muestra qué cambiaría en Trello
+npm run trello -- dump <board> <folder>   # baja el tablero, con los adjuntos
+npm run trello -- sync <folder> <board>     # muestra qué cambiaría en Trello
 npm run trello -- update                       # lo aplica
-npm run trello -- crear "PyCamp 2028"          # crea un tablero vacío
+npm run trello -- create "PyCamp 2028"          # crea un tablero vacío
 ```
 
-`<tablero>` es la URL del tablero (`https://trello.com/b/...`). `<carpeta>` es una carpeta del repositorio privado, por ejemplo `../pycamp-trello-board/plantilla`.
+`<board>` es la URL del tablero (`https://trello.com/b/...`). `<folder>` es una carpeta del repositorio privado, por ejemplo `../pycamp-trello-board/plantilla`.
 
-- `volcar` y `sync` no cambian nada en Trello.
+- `dump` y `sync` no cambian nada en Trello.
 - `sync` guarda los cambios en `build/trello.sync.json`, y `update` aplica ese archivo. Si alguien tocó el tablero después del `sync`, `update` falla: vuelve a ejecutar `sync`.
-- `update` **nunca borra**. Si hay una tarjeta en Trello que no está en la carpeta, `sync` la marca con `BORRA` y `update` solo la archiva con `--con-borrados`. Los ítems de checklist y los adjuntos que sobran se avisan, pero no se tocan.
+- `update` **nunca borra**. Si hay una tarjeta en Trello que no está en la carpeta, `sync` la marca con `DELETES` y `update` solo la archiva con `--with-deletes`. Los ítems de checklist y los adjuntos que sobran se avisan, pero no se tocan.
 - Lo que es de cada año no se toca: qué ítems están tachados, a quién está asignada una tarjeta y los comentarios.
 
-Para crear el tablero de una edición nueva: `crear`, y después `sync` de la plantilla contra el tablero nuevo.
+Para crear el tablero de una edición nueva: `create`, y después `sync` de la plantilla contra el tablero nuevo.
 
 ## Formato
 
 ```
 plantilla/
-  tablero.toml              # listas en orden (carpeta y nombre) y etiquetas con su color
+  board.toml              # listas en orden (carpeta y nombre) y etiquetas con su color
   04-tareas/
     13-compras-supermercado.md
-    adjuntos/13-compras-supermercado/lista.pdf
-  _archivadas/              # solo en los volcados: tarjetas archivadas (sync no las lee)
+    attachments/13-compras-supermercado/lista.pdf
+  _archived/              # solo en los volcados: tarjetas archivadas (sync no las lee)
   .trello/<tablero>.json    # qué archivo es qué tarjeta en cada tablero (lo escribe el script)
 ```
 
@@ -58,9 +58,9 @@ ${venue} no da meriendas: el coffee break lo compramos nosotros.
 - [ ] Café para cafetera italiana, medio kilo
 - [ ] Fruta de temporada
 
-## 📎 Adjuntos
+## 📎 Attachments
 
-- [Hoja para anotarse](adjuntos/13-compras-supermercado/hoja.pdf)
+- [Hoja para anotarse](attachments/13-compras-supermercado/hoja.pdf)
 - [Presupuesto](https://docs.google.com/...)
 ```
 
@@ -69,7 +69,7 @@ ${venue} no da meriendas: el coffee break lo compramos nosotros.
 - **Descripción**: lo que hay entre el título y el primer `## ☑`, `## 📎` o `## 💬`.
 - **Checklists**: cada `## ☑ Nombre` es un checklist, con un ítem por línea (`- [ ] ...`).
 - **Adjuntos**: archivos con ruta relativa a la tarjeta (se suben) o enlaces (se añaden como enlace).
-- **`## 💬 Comentarios`**: solo en los volcados. `sync` los ignora.
+- **`## 💬 Comments`**: solo en los volcados. `sync` los ignora.
 
 En los textos se pueden usar los datos de [`edition.toml`](../emails/edition.toml) como `${venue}` o `${year}`, igual que en los emails. `sync` se niega si alguno sigue en `POR DEFINIR`.
 

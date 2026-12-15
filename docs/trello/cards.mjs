@@ -10,7 +10,7 @@
 // an attachment, and never touches what belongs to one year's board (which
 // items are ticked, who a card is assigned to, comments). A card that is on
 // the board but not in the folder is reported, and archived only with
-// --con-borrados.
+// --with-deletes.
 
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -18,8 +18,8 @@ import { parse as parseToml } from "smol-toml";
 import { interpolate } from "../emails/build.mjs";
 
 export const CHECKLIST = "## ☑ ";
-export const ATTACHMENTS = "## 📎 Adjuntos";
-export const COMMENTS = "## 💬 Comentarios";
+export const ATTACHMENTS = "## 📎 Attachments";
+export const COMMENTS = "## 💬 Comments";
 
 // Trello stores the due date as a moment; cards of the template say it
 // relative to the event, like days_before_event in the emails. 08:00 UTC is
@@ -35,7 +35,7 @@ export function slug(text) {
       .replace(/^-|-$/g, "")
       .toLowerCase()
       .slice(0, 60)
-      .replace(/-$/, "") || "tarjeta"
+      .replace(/-$/, "") || "card"
   );
 }
 
@@ -56,7 +56,7 @@ function parseFrontMatter(text, path) {
     if (field) {
       fields[field[1]] = JSON.parse(`"${field[2]}"`);
     } else if (line.trim() && !line.trim().startsWith("#")) {
-      throw new Error(`${path}: no entiendo la línea «${line}» del encabezado`);
+      throw new Error(`${path}: cannot parse the front matter line "${line}"`);
     }
   }
   return { fields, body: parts[2] };
@@ -80,7 +80,7 @@ function dueDate(fields, values, path) {
   const start = values?.event_start;
   const end = values?.event_end || start;
   if (!start || String(start).startsWith("POR DEFINIR")) {
-    throw new Error(`${path}: falta event_start en edition.toml`);
+    throw new Error(`${path}: event_start is missing in edition.toml`);
   }
   return before !== undefined
     ? addDays(start, -Number(before))
@@ -96,7 +96,7 @@ export function parseCard(text, path, values) {
   const lines = body.split("\n");
   const titleAt = lines.findIndex((line) => line.startsWith("# "));
   if (titleAt === -1) {
-    throw new Error(`${path}: falta el título de la tarjeta (# Título)`);
+    throw new Error(`${path}: the card has no title (# Title)`);
   }
   const card = {
     path,
@@ -134,7 +134,7 @@ export function parseCard(text, path, values) {
         });
       } else if (line.trim()) {
         throw new Error(
-          `${path}: en «${card.checklists.at(-1).name}» cada línea tiene que ser «- [ ] ítem»: ${line}`
+          `${path}: in "${card.checklists.at(-1).name}" every line has to be "- [ ] item": ${line}`
         );
       }
     } else if (section === "attachments") {
@@ -149,9 +149,9 @@ export function parseCard(text, path, values) {
 }
 
 export function readBoard(dir, values) {
-  const file = join(dir, "tablero.toml");
+  const file = join(dir, "board.toml");
   if (!existsSync(file)) {
-    throw new Error(`Falta ${file} (las listas y las etiquetas del tablero)`);
+    throw new Error(`${file} is missing (the lists and labels of the board)`);
   }
   const board = parseToml(readFileSync(file, "utf-8"));
   const lists = (board.lists || []).map((list) => {
@@ -186,7 +186,7 @@ export function renderCard(card) {
   if (card.labels.length) head.push(`labels: ${quote(card.labels.join(", "))}`);
   if (card.due) head.push(`due: ${quote(card.due)}`);
   if (card.archived) head.push(`archived: "true"`);
-  head.push(`# Tarjeta en Trello (la usa el volcado, no la plantilla)`);
+  head.push(`# Card in Trello (used by dumps, not by the template)`);
   head.push(`trello: ${quote(card.url)}`);
   const out = ["---", ...head, "---", "", `# ${card.name}`, ""];
   if (card.desc) out.push(card.desc.trim(), "");
@@ -220,7 +220,7 @@ export function renderCard(card) {
 
 export function renderToml(board) {
   const out = [
-    `# Listas del tablero, en orden: la carpeta de cada una y su nombre en Trello.`,
+    `# Lists of the board, in order: the folder of each one and its name in Trello.`,
     `name = ${quote(board.name)}`,
     "",
   ];
@@ -232,7 +232,7 @@ export function renderToml(board) {
       ""
     );
   }
-  out.push("# Etiquetas: nombre = color de Trello.", "[labels]");
+  out.push("# Labels: name = Trello color.", "[labels]");
   for (const [name, color] of Object.entries(board.labels)) {
     out.push(`${quote(name)} = ${quote(color || "")}`);
   }
@@ -366,7 +366,7 @@ export function plan(wanted, current, ids = {}) {
         for (const item of have.items) {
           if (!wantedNames.has(item.name.trim())) {
             notes.push(
-              `${card.path}: «${checklist.name}» tiene en Trello «${item.name}», que no está en el Markdown (no se borra)`
+              `${card.path}: "${checklist.name}" has "${item.name}" in Trello, which is not in the Markdown (not deleted)`
             );
           }
         }
@@ -398,23 +398,23 @@ export function plan(wanted, current, ids = {}) {
 export function describe(op) {
   switch (op.op) {
     case "createLabel":
-      return `+ etiqueta «${op.name}» (${op.color || "sin color"})`;
+      return `+ label "${op.name}" (${op.color || "no color"})`;
     case "createList":
-      return `+ lista «${op.name}»`;
+      return `+ list "${op.name}"`;
     case "createCard":
-      return `+ tarjeta «${op.name}» (${op.path})`;
+      return `+ card "${op.name}" (${op.path})`;
     case "createChecklist":
-      return `+ checklist «${op.name}» con ${op.items.length} ítems en ${op.path}`;
+      return `+ checklist "${op.name}" with ${op.items.length} items in ${op.path}`;
     case "addItems":
-      return `+ ${op.items.length} ítems en «${op.name}» de ${op.path}: ${op.items.join(" · ")}`;
+      return `+ ${op.items.length} items in "${op.name}" of ${op.path}: ${op.items.join(" · ")}`;
     case "attach":
-      return `+ adjunto «${op.name}» en ${op.path}`;
+      return `+ attachment "${op.name}" in ${op.path}`;
     case "updateCard":
-      return `~ ${op.path}: cambia ${Object.keys(op.change).join(", ")}`;
+      return `~ ${op.path}: changes ${Object.keys(op.change).join(", ")}`;
     case "link":
-      return `= ${op.path} es la tarjeta ${op.card} (solo se apunta)`;
+      return `= ${op.path} is card ${op.card} (only recorded)`;
     case "archiveCard":
-      return `BORRA (archiva) la tarjeta «${op.name}» de «${op.list}»: no está en el Markdown`;
+      return `DELETES (archives) card "${op.name}" from "${op.list}": it is not in the Markdown`;
     default:
       return JSON.stringify(op);
   }

@@ -1,23 +1,23 @@
 // Reads and edits a Trello board through the Trello REST API, with the board
 // written as Markdown (one folder per list, one file per card: README.md).
 //
-//   npm run trello -- volcar <tablero> <carpeta>   board -> Markdown, with
+//   npm run trello -- dump <board> <folder>       board -> Markdown, with
 //                                                  the attachments
-//   npm run trello -- sync <carpeta> <tablero>     compares the folder with
+//   npm run trello -- sync <folder> <board>       compares the folder with
 //                                                  the board: shows the
 //                                                  changes and writes
 //                                                  build/trello.sync.json
-//   npm run trello -- update [build/trello.sync.json] [--con-borrados]
+//   npm run trello -- update [build/trello.sync.json] [--with-deletes]
 //                                                  applies them
-//   npm run trello -- crear "<nombre>"             creates an empty board
+//   npm run trello -- create "<nombre>"             creates an empty board
 //
-// <tablero> is the board's URL (trello.com/b/<id>/...) or its id.
-// <carpeta> usually lives in the private repository humitos/pycamp-trello-board:
+// <board> is the board's URL (trello.com/b/<id>/...) or its id.
+// <folder> usually lives in the private repository humitos/pycamp-trello-board:
 // the board has payments, contracts and names that are not for this one.
 //
-// `volcar` and `sync` change nothing in Trello. `update` and `crear` do, and
+// `dump` and `sync` change nothing in Trello. `update` and `create` do, and
 // need a yes first (AGENTS.md). `update` never deletes: a card that is on the
-// board but not in the folder is archived only with --con-borrados, and it
+// board but not in the folder is archived only with --with-deletes, and it
 // refuses a sync file if the board changed after it was written.
 //
 // Needs TRELLO_API_KEY and TRELLO_TOKEN in the environment: the key of a
@@ -150,7 +150,7 @@ async function fetchBoard(board, { closed = false } = {}) {
   return model;
 }
 
-// --- volcar ---------------------------------------------------------------------
+// --- dump -----------------------------------------------------------------------
 
 async function download(url, path) {
   const response = await fetch(url, { headers: { Authorization: AUTH } });
@@ -161,8 +161,8 @@ async function download(url, path) {
   writeFileSync(path, Buffer.from(await response.arrayBuffer()));
 }
 
-async function volcar(board, dir) {
-  if (!board || !dir) fail("Uso: npm run trello -- volcar <tablero> <carpeta>");
+async function dump(board, dir) {
+  if (!board || !dir) fail("Usage: npm run trello -- dump <board> <folder>");
   dir = resolve(dir);
   const model = await fetchBoard(board, { closed: true });
   const comments = await api("GET", `boards/${model.id}/actions`, {
@@ -192,7 +192,7 @@ async function volcar(board, dir) {
   for (const list of lists) {
     for (const archived of [false, true]) {
       const cards = list.cards.filter((c) => c.closed === archived);
-      const listDir = join(dir, archived ? "_archivadas" : "", list.dir);
+      const listDir = join(dir, archived ? "_archived" : "", list.dir);
       rmSync(listDir, { recursive: true, force: true });
       for (const [i, card] of cards.entries()) {
         const base = `${String(i + 1).padStart(2, "0")}-${slug(card.name)}`;
@@ -202,16 +202,12 @@ async function volcar(board, dir) {
             attachments.push({ name: a.name, href: a.url });
             continue;
           }
-          const file = `adjuntos/${base}/${a.fileName || a.name}`;
+          const file = `attachments/${base}/${a.fileName || a.name}`;
           await download(a.url, join(listDir, file));
           attachments.push({ name: a.name, href: file });
           downloads++;
         }
-        const path = join(
-          archived ? "_archivadas" : "",
-          list.dir,
-          `${base}.md`
-        );
+        const path = join(archived ? "_archived" : "", list.dir, `${base}.md`);
         mkdirSync(listDir, { recursive: true });
         writeFileSync(
           join(dir, path),
@@ -229,7 +225,7 @@ async function volcar(board, dir) {
   }
   const labels = Object.fromEntries(model.labels.map((l) => [l.name, l.color]));
   writeFileSync(
-    join(dir, "tablero.toml"),
+    join(dir, "board.toml"),
     renderToml({
       name: model.name,
       labels,
@@ -238,7 +234,7 @@ async function volcar(board, dir) {
   );
   saveIds(dir, model.shortLink, ids);
   console.log(
-    `${model.name}: ${files} tarjetas y ${downloads} adjuntos en ${dir}`
+    `${model.name}: ${files} cards and ${downloads} attachments in ${dir}`
   );
 }
 
@@ -270,13 +266,13 @@ function undefinedValues(board) {
 }
 
 async function sync(dir, board) {
-  if (!dir || !board) fail("Uso: npm run trello -- sync <carpeta> <tablero>");
+  if (!dir || !board) fail("Usage: npm run trello -- sync <folder> <board>");
   dir = resolve(dir);
   const wanted = readBoard(dir, globals);
   const pending = undefinedValues(wanted);
   if (pending.length) {
     fail(
-      `Estas tarjetas tienen datos POR DEFINIR de edition.toml:\n  ${pending.join("\n  ")}`
+      `These cards still have POR DEFINIR values from edition.toml:\n  ${pending.join("\n  ")}`
     );
   }
   const current = await fetchBoard(board);
@@ -294,7 +290,7 @@ async function sync(dir, board) {
   }
   for (const note of notes) console.log(`! ${note}`);
   if (!ops.length) {
-    console.log("No hay cambios.");
+    console.log("No changes.");
     return;
   }
   mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -313,7 +309,7 @@ async function sync(dir, board) {
     )
   );
   console.log(
-    `\n${ops.length} cambios en ${SYNC_FILE}. Para aplicarlos: npm run trello -- update`
+    `\n${ops.length} changes in ${SYNC_FILE}. To apply them: npm run trello -- update`
   );
 }
 
@@ -324,13 +320,13 @@ async function update(file = SYNC_FILE, withDeletes = false) {
   });
   if (info.dateLastActivity !== sync.lastActivity) {
     fail(
-      "El tablero cambió después del sync: vuelve a ejecutar `npm run trello -- sync`."
+      "The board changed after the sync: run `npm run trello -- sync` again."
     );
   }
   const deletes = sync.ops.filter((op) => op.deletes);
   if (deletes.length && !withDeletes) {
     fail(
-      `El sync archiva ${deletes.length} tarjetas que no están en el Markdown. Si es lo que quieres, añade --con-borrados.`
+      `The sync archives ${deletes.length} cards that are not in the Markdown. If that is what you want, add --with-deletes.`
     );
   }
   const ids = loadIds(sync.dir, sync.shortLink);
@@ -350,7 +346,7 @@ async function update(file = SYNC_FILE, withDeletes = false) {
     names
       .map((name) => {
         if (!labels.has(name))
-          throw new Error(`No existe la etiqueta «${name}» en el tablero`);
+          throw new Error(`The board has no label "${name}"`);
         return labels.get(name);
       })
       .join(",");
@@ -446,37 +442,39 @@ async function update(file = SYNC_FILE, withDeletes = false) {
     saveIds(sync.dir, sync.shortLink, ids);
   }
   rmSync(file);
-  console.log("Hecho.");
+  console.log("Done.");
 }
 
-async function crear(name) {
-  if (!name) fail('Uso: npm run trello -- crear "PyCamp 2028"');
+async function create(name) {
+  if (!name) fail('Uso: npm run trello -- create "PyCamp 2028"');
   const board = await api("POST", "boards", {
     name,
     defaultLists: "false",
     defaultLabels: "false",
   });
-  console.log(`Creado «${board.name}»: ${board.url}`);
+  console.log(`Created "${board.name}": ${board.url}`);
 }
 
 // --- main -------------------------------------------------------------------------
 
 const [command, ...args] = process.argv.slice(2);
 const positional = args.filter((a) => !a.startsWith("--"));
-if (!["volcar", "sync", "update", "crear"].includes(command)) {
+if (!["dump", "sync", "update", "create"].includes(command)) {
   fail(
-    "Uso: npm run trello -- volcar|sync|update|crear (ver docs/trello/README.md)"
+    "Usage: npm run trello -- dump|sync|update|create (see docs/trello/README.md)"
   );
 }
 if (!KEY || !TOKEN) {
-  fail("Faltan TRELLO_API_KEY y TRELLO_TOKEN (ver docs/trello/README.md).");
+  fail(
+    "TRELLO_API_KEY and TRELLO_TOKEN are missing (see docs/trello/README.md)."
+  );
 }
 try {
-  if (command === "volcar") await volcar(...positional);
+  if (command === "dump") await dump(...positional);
   if (command === "sync") await sync(...positional);
   if (command === "update")
-    await update(positional[0], args.includes("--con-borrados"));
-  if (command === "crear") await crear(positional[0]);
+    await update(positional[0], args.includes("--with-deletes"));
+  if (command === "create") await create(positional[0]);
 } catch (error) {
   fail(error.message);
 }

@@ -21,7 +21,7 @@ Casi todo sale de un único archivo, [`emails/edition.toml`](emails/edition.toml
 
 Justo después de cerrar la anterior (ver el paso 7).
 
-- [ ] Crea el tablero de Trello del año desde la plantilla (`npm run trello -- crear` y `sync`, ver [`trello/README.md`](trello/README.md)) y revisa la sección _Aprendizajes_ de la [guía](guia-organizadores-pycamp.md).
+- [ ] Crea el tablero de Trello del año desde la plantilla (`npm run trello -- create` y `sync`, ver [`trello/README.md`](trello/README.md)) y revisa la sección _Aprendizajes_ de la [guía](guia-organizadores-pycamp.md).
 - [ ] Google Drive: crea la carpeta `PyCampES <año>`.
 - [ ] `edition.toml`: cambia `year`, `edition` y `drive_folder` (el id de la carpeta nueva). Vuelve a poner en `POR DEFINIR` los datos que eran del año anterior (fechas, venue, enlaces, PyBus, camisetas, fotos, encuesta).
 - [ ] Sender: crea el grupo **Asistentes \<año\>** y, con el MCP, cambia la acción _Copy to group_ del workflow _Pagados_ a ese grupo (ver [Pagados](emails/README.md#pagados)). Crea también el segmento **No inscritos \<año\>** (_Newsletter_ y _Estado_ vacío; ver [Journey «No inscritos»](emails/README.md#journey-no-inscritos-03a-a-03d)). Su nombre va en `not_registered_segment`.
@@ -97,4 +97,4 @@ Además de lo que dice la [guía](guia-organizadores-pycamp.md) en _Cierre de ca
 
 ## Si lo hace una IA
 
-Esta checklist está escrita para que también la pueda seguir un asistente de IA (Claude Code u otro). Las reglas que debe respetar están en [`AGENTS.md`](../AGENTS.md). Resumen: siempre la versión sin aplicar primero, y un sí explícito de una persona antes de cada cambio en Sender o Google Forms. Con el MCP de Sender, la IA puede crear workflows y subir sus emails, siempre con un sí por cada cambio. No puede hacer lo que en esta lista dice «a mano»: crear grupos y segmentos, enviar (_Send_) los borradores y los mensajes y preguntas de subir archivo en Google Forms. Eso lo hace una persona, y la IA solo prepara lo necesario y dice qué falta.
+Esta checklist está escrita para que también la pueda seguir un asistente de IA (Claude Code u otro). Las reglas que debe respetar están en [`AGENTS.md`](../AGENTS.md). Resumen: siempre la versión sin aplicar primero, y un sí explícito de una persona antes de cada cambio en Sender, Google Forms o Trello. Con el MCP de Sender, la IA puede crear workflows y subir sus emails, siempre con un sí por cada cambio. No puede hacer lo que en esta lista dice «a mano»: crear grupos y segmentos, enviar (_Send_) los borradores y los mensajes y preguntas de subir archivo en Google Forms. Eso lo hace una persona, y la IA solo prepara lo necesario y dice qué falta.

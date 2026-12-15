@@ -16,7 +16,7 @@ elif grep -qE '(forms:api|forms/api\.mjs).*update' <<<"$command"; then
   reason="Cambia un formulario de Google Forms"
 elif grep -qi 'googleapis\.com' <<<"$command" && grep -qE "batchUpdate|$writes" <<<"$command"; then
   reason="Cambia algo en Google Forms o Google Drive"
-elif grep -qE '(npm run (-s |--silent )?trello|trello/trello\.mjs).*(update|crear)' <<<"$command"; then
+elif grep -qE '(npm run (-s |--silent )?trello|trello/trello\.mjs).*(update|create)' <<<"$command"; then
   reason="Cambia el tablero de Trello (o crea uno)"
 elif grep -qi 'trello\.com' <<<"$command" && grep -qE "$writes" <<<"$command"; then
   reason="Cambia algo en Trello"
