@@ -6,7 +6,19 @@
       "Bash(npm run --silent forms:api -- update *)",
       "Bash(node docs/forms/api.mjs update *)",
       "Bash(npm run emails:schedule -- --apply*)",
-      "Bash(node docs/emails/schedule.mjs --apply*)"
+      "Bash(node docs/emails/schedule.mjs --apply*)",
+      "Bash(npm run trello -- update*)",
+      "Bash(npm run trello -- create*)",
+      "Bash(node docs/trello/trello.mjs update*)",
+      "Bash(node docs/trello/trello.mjs create*)",
+      "mcp__Trello__trelloWriteBoard",
+      "mcp__Trello__trelloWriteCard",
+      "mcp__Trello__trelloWriteChecklist",
+      "mcp__Trello__trelloWriteList",
+      "mcp__claude_ai_Trello__trelloWriteBoard",
+      "mcp__claude_ai_Trello__trelloWriteCard",
+      "mcp__claude_ai_Trello__trelloWriteChecklist",
+      "mcp__claude_ai_Trello__trelloWriteList"
     ],
     "deny": [
       "mcp__sender__create_subscriber",

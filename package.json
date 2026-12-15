@@ -15,7 +15,8 @@
     "emails:schedule": "node docs/emails/schedule.mjs",
     "forms": "node docs/forms/forms.mjs",
     "forms:check": "node docs/forms/forms.mjs check",
-    "forms:api": "node docs/forms/api.mjs"
+    "forms:api": "node docs/forms/api.mjs",
+    "trello": "node docs/trello/trello.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
