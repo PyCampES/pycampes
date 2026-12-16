@@ -1,6 +1,7 @@
 // The edition being organized: the only data that changes every year. The
 // event page (Event.full.jsx) and the home page read it. Most values are also
-// in docs/emails/edition.toml (in brackets).
+// in docs/emails/edition.toml (in brackets): `npm run edition:check` checks
+// that both say the same.
 // - ticketForm and projectsForm (registration_form_url, projects_form_url):
 //   while ticketForm is null, the page shows the newsletter form instead of
 //   the registration buttons. Never leave the previous edition's forms.

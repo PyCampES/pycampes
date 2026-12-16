@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "emails": "node docs/emails/build.mjs",
     "emails:schedule": "node docs/emails/schedule.mjs",
+    "edition:check": "node docs/emails/check-edition.mjs",
     "forms": "node docs/forms/forms.mjs",
     "forms:check": "node docs/forms/forms.mjs check",
     "forms:api": "node docs/forms/api.mjs"
